@@ -15,8 +15,9 @@ tables: []
 liens_internes: [trace, odata-activate, caches, fiori-arch]
 sources:
   - https://help.sap.com/docs/SAP_FIORI_OVERVIEW/47d8a2e60bf2442c8e0675961953eef6/900486cbf1234b638289d41d5fbb5366.html?version=5_OVERVIEW
-confiance: a-verifier
-# À confirmer: outils d'analyse SAP Fiori (App Support dans le menu utilisateur, erreurs d'autorisation/passerelle/exécution, analyseur d'intentions /UI2/FLIA, gestionnaire de contenu /UI2/FLPCM_*, sap-statistics=true) lus sur l'aide SAP ; table des symptômes (403/404/500/503, alias système, index d'application, F12 → Réseau) : conservée de la version précédente, non confirmée
+  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/explaining-sap-fiori-authorization-model
+confiance: recherche
+# À confirmer: outils d'analyse Fiori (App Support, /UI2/FLIA, gestionnaire de contenu, sap-statistics=true) lus sur l'aide SAP ; modèle d'autorisation Fiori (rôle PFCG avec catalogue et espace, front-end embarqué ou autonome) lu dans le cours SAP Learning ; table des symptômes 403/404/500/503, alias système, index d'application et F12 → Réseau : conservée, non confirmée par une page lue
 last_reviewed: '2026-12-07'
 ---
 
@@ -30,6 +31,7 @@ Quand la tuile s’affiche dans le lanceur Fiori, mais que l’application ne s�
 - L’analyseur d’intentions `/UI2/FLIA` indique si une intention (objet sémantique + action) se résout.
 - Le gestionnaire de contenu (`/UI2/FLPCM_CONF`, `/UI2/FLPCM_CUST`) signale les références de tuiles et de mappages de cible non résolues.
 - Ajouter `sap-statistics=true&` à l’URL renvoie le temps passé sur le front-end, le back-end et l’appel RFC.
+- Droits nécessaires (cours SAP Learning lu) : pour voir la tuile, lancer l’application et lire les données, il faut une autorisation OData fournie par un rôle PFCG contenant un catalogue et un espace. Avec le serveur front-end embarqué, un seul rôle PFCG est nécessaire dans le système S/4HANA ; en front-end autonome, il faut un rôle front-end (catalogue et groupe, avec l’autorisation de démarrage OData) et un rôle back-end (exécution et accès au service). Ajouter le catalogue au menu du rôle détermine automatiquement les services OData et leurs autorisations.
 
 ## Procédure pas à pas
 

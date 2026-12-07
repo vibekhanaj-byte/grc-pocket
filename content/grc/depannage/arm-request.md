@@ -13,9 +13,10 @@ tcodes: [SWI1, SWIA, SLG1, SWU3, SM59, NWBC]
 objets: []
 tables: []
 liens_internes: [msmp, connectors, grc-overview]
-sources: []
-confiance: a-verifier
-# À confirmer: aucune source publique lue ne confirme cette procédure ; journal d'audit de la demande, agents MSMP, SWI1/SWIA/SLG1/SWU3, connecteur de provisionnement et statut « production » du rôle à confirmer sur le guide de votre version
+sources:
+  - https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/89f1e44fc5c54a59e10000000a445394.html
+confiance: recherche
+# À confirmer: statut de la demande, MSMP Instance Status, journal d'audit et journaux de provisionnement lus dans l'aide SAP Access Control 12.0 ; « aucun approbateur trouvé » et règles d'agent MSMP, SWI1/SWIA/SLG1/SWU3, connecteur de provisionnement et statut « production » du rôle : conservés, non confirmés par une page lue
 last_reviewed: '2026-12-07'
 ---
 
@@ -25,7 +26,7 @@ Quand une demande d’accès (par exemple pour TEST_USER01) reste bloquée dans 
 
 ## Diagnostic rapide
 
-- Le journal d’audit de la demande montre le chemin, l’étape, l’approbateur et les erreurs.
+- Le journal d’audit de la demande montre le chemin, l’étape, l’approbateur et les erreurs. L’aide SAP lue décrit : Mon accueil → Request Status → sélection de la demande → Instance Status (écran MSMP Instance Status : créateur, date de création, statut du chemin, approbateurs du chemin sélectionné, journal d’audit) ; les statuts de tri sont Approved, Rejected, Decision Pending et Hold ; l’action View Provisioning Logs ouvre les journaux de provisionnement.
 - « Aucun approbateur trouvé » : problème de règle d’agent (responsable ou propriétaire de rôle manquant).
 - Les erreurs de workflow se lisent avec `SWI1` / `SWIA` (éléments de travail) et `SLG1` (journal applicatif) ; configuration du workflow : `SWU3`.
 - Approuvée mais non provisionnée : problème de connecteur ou de scénario de provisionnement.

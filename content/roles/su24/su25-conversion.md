@@ -15,7 +15,9 @@ tables: []
 liens_internes: [su24, su22-vs-su24, pfcg-single, role-from-usage]
 sources:
   - https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf
-confiance: a-verifier
+  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/investigating-installation-and-upgrade-tasks
+confiance: recherche
+# À confirmer: étapes SU25 (comparaison automatique et des modifications SU22, applications obsolètes, groupes d'applications, rôles à contrôler, transport des tables client, interdiction de refaire le remplissage initial) lues dans le cours SAP Learning ; guide de conversion (PDF) non lu ; rapport d'échange des transactions obsolètes, SUPC, PFUD et ordre exact des étapes 2a à 2d dans votre release : conservés, non confirmés
 last_reviewed: '2026-12-07'
 ---
 
@@ -28,6 +30,8 @@ Après la conversion technique d’un système ECC vers S/4HANA (outil SUM), qua
 - Des rôles existants ne proposent plus les bons objets après conversion : les propositions SU24 sont obsolètes.
 - Des menus de rôles contiennent des transactions remplacées par une autre (voir [[s4-obsolete-tcodes]]).
 - Des utilisateurs reçoivent des erreurs d’autorisation sur des applications dont les contrôles ont changé.
+- Cours SAP Learning lu : après une montée de release, de nouveaux contrôles peuvent protéger des transactions déjà présentes dans les menus de rôles ; les tables `USOBX_C` et `USOBT_C` et les rôles doivent alors être mis à jour avec `SU25`. Les étapes décrites sont la comparaison automatique avec les données `SU22`, la comparaison des modifications, la recherche des applications obsolètes, la mise à jour des groupes d’applications du menu de rôle, la liste des rôles à contrôler et le transport des tables client.
+- Attention (cours SAP lu) : l’étape de remplissage initial des tables client (« Initially Fill the Customer Tables ») écraserait vos modifications de `SU24` ; elle ne doit pas être relancée après une conversion. Les étapes de comparaison modifient les tables client : pour transporter ces changements, utilisez l’étape de transport des tables client de `SU25`.
 
 ## Procédure pas à pas
 

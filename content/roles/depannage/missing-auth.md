@@ -14,9 +14,10 @@ objets: [S_USER_GRP]
 tables: []
 liens_internes: [trace, who-has, role-not-working, ref-check-flow]
 sources:
-  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/identifying-authorization-checks-in-the-sap-system
-confiance: a-verifier
-# À confirmer: codes retour 4/12 et tampon utilisateur confirmés par le cours SAP Learning lu ; SU53 (dernier contrôle échoué), « Valeurs d'autorisation → afficher pour un autre utilisateur » avec S_USER_GRP, filtrage de STAUTHTRACE, SUIM par valeurs d'autorisation, simulation GRC ARA : conservés, non confirmés par une page lue
+  - https://help.sap.com/docs/ABAP_PLATFORM_NEW/ad77b44570314f6d8c3a8a807273084c/526716b3439b11d1896f0000e8322d00.html
+  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/troubleshouting-authorization-checks
+confiance: recherche
+# À confirmer: SU53 (contenu, session quelconque, chemin de menu, 100 contrôles/3 h, tampon circulaire, auth/su53_buffer_entries, SU56), trace STAUTHTRACE/ST01 et codes retour lus dans l'aide SAP et le cours SAP Learning ; affichage de SU53 pour un autre utilisateur (S_USER_GRP en consultation, release récente), S_USER_AUT cité par un résumé de recherche, SUIM par valeurs d'autorisation, PFUD, simulation dans l'analyse de risques GRC : conservés, non confirmés par une page lue
 last_reviewed: '2026-12-07'
 ---
 
@@ -26,9 +27,10 @@ Chaque fois qu’un utilisateur (par exemple TEST_USER01) signale un message d�
 
 ## Diagnostic rapide
 
-- `SU53` montre le dernier contrôle d’autorisation échoué : objet, champ, valeur demandée et valeurs de l’utilisateur.
+- `SU53` montre le dernier contrôle d’autorisation échoué : objet, champ, valeur demandée et valeurs de l’utilisateur. Il se lance depuis n’importe quelle session (menu Système → Utilitaires → Afficher le contrôle d’autorisation), pas seulement celle de l’erreur. D’après le cours SAP lu, il affiche au plus 100 contrôles échoués par utilisateur, sur trois heures au plus (tampon circulaire en mémoire partagée, taille liée au nombre de processus de travail et réglable par `auth/su53_buffer_entries`).
+- `SU56` affiche les autorisations actuellement présentes dans le tampon de l’utilisateur.
 - Un programme peut échouer à plusieurs contrôles sans le dire : la trace les voit tous.
-- Code retour 4 : l’objet existe mais pas la valeur ; 12 : aucune autorisation pour l’objet (cours SAP Learning).
+- Code retour 4 : l’objet existe mais pas la valeur ; 12 : aucune autorisation pour l’objet (cours SAP Learning). Code 0 : contrôle réussi ; tout autre résultat signale une anomalie dont la cause dépend de la programmation (le cours renvoie à la note SAP 209899).
 - Ajouter `*` pour aller vite est la pire réponse : on ouvre toute la valeur.
 
 ## Procédure pas à pas
@@ -43,7 +45,7 @@ Chaque fois qu’un utilisateur (par exemple TEST_USER01) signale un message d�
 
 ## Pièges fréquents
 
-- Se fier à `SU53` seul : il ne montre que le dernier contrôle échoué.
+- Se fier à `SU53` seul : il ne montre que des contrôles échoués récents (le cours en indique jusqu’à 100 sur trois heures) ; la trace donne le tableau complet.
 - Ajouter `*` pour clore vite le ticket : ajoutez la valeur exacte vue dans la trace.
 - Modifier le rôle directement en production.
 - Oublier la reconnexion : le tampon utilisateur est construit à la connexion.

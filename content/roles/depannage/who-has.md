@@ -13,9 +13,10 @@ tcodes: [SUIM, RSUSR002, RSUSR008_009_NEW, ST03N]
 objets: [S_TCODE, F_BKPF_BUK]
 tables: []
 liens_internes: [missing-auth, compare-users, critical]
-sources: []
-confiance: a-verifier
-# À confirmer: rapports SUIM (RSUSR002, RSUSR070), RSUSR008_009_NEW et ST03N : conservés de la version précédente, aucune page publique lue ne les confirme ; chemins de menu à confirmer dans votre release
+sources:
+  - https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/evaluate-users-and-authorizations
+confiance: recherche
+# À confirmer: SUIM (listes disponibles, lancement depuis SU01, transactions exécutables par rôle) lu dans le cours SAP Learning ; le cours cite RSUSR070 pour afficher les rôles modèles livrés par SAP, ce qui n'est pas contradictoire avec la sélection des rôles par critères complexes ; RSUSR002, RSUSR008_009_NEW et ST03N conservés, non confirmés par une page lue ; chemins de menu à confirmer dans votre release
 last_reviewed: '2026-12-07'
 ---
 
@@ -25,6 +26,7 @@ Quand un auditeur ou un responsable demande qui détient une transaction ou une 
 
 ## Diagnostic rapide
 
+- `SUIM` est le système d’information utilisateur ; il se lance aussi depuis `SU01` (Information → Information System). Le cours SAP lu cite parmi ses listes : utilisateurs verrouillés, dernière connexion, modifications du profil d’un utilisateur, rôles contenant une transaction, utilisateurs détenant des autorisations critiques. Il recommande de contrôler régulièrement ces listes et de définir ce qui est critique. Exemple lu : Transactions → Executable for Role.
 - Utilisateurs par transaction : `SUIM` → Utilisateurs → par critères complexes (`RSUSR002`).
 - Rôles par transaction : `SUIM` → Rôles → par critères complexes (`RSUSR070`).
 - Combinaisons critiques : `RSUSR008_009_NEW` (contrôle de base ; la vraie réponse vient de l’outil d’analyse des risques GRC).

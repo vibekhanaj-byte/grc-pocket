@@ -15,8 +15,9 @@ tables: []
 liens_internes: [su24, odata-activate, fiori-arch]
 sources:
   - https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/fa9344533d2e6757e10000000a44538d.html
-confiance: a-verifier
-# À confirmer: IWSG pour le menu de rôle PFCG confirmé dans l'aide SAP (page lue) ; IWSV côté back-end non confirmé ; format du nom IWSG et propositions livrées par SAP pour les services standard : conservés, non confirmés
+  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/explaining-sap-fiori-authorization-model
+confiance: recherche
+# À confirmer: IWSG pour le menu de rôle PFCG et logique catalogue → services OData → autorisations lus dans l'aide et le cours SAP ; IWSV côté back-end, format du nom IWSG et propositions livrées par SAP pour les services standard : conservés, non confirmés
 last_reviewed: '2026-12-07'
 ---
 
@@ -30,6 +31,7 @@ Quand un rôle Fiori ne propose pas les bonnes autorisations back-end pour un se
 - Format du nom IWSG : `<nom technique>_<version sur quatre chiffres avec zéros>`.
 - SAP livre des propositions pour les services standard ; les services Z demandent que vous les maintenez à partir d’une trace.
 - Dans `PFCG`, ajouter le service au menu récupère ces propositions, comme pour une transaction.
+- Selon le cours SAP Learning lu, les services OData portent les valeurs par défaut des autorisations métier proposées par SAP ; ajouter un catalogue au menu du rôle détermine les services OData du catalogue et inclut leurs autorisations (autorisation de démarrage du fournisseur de données et du fournisseur de modèle, plus les autorisations métier). SAP recommande d’ajouter le catalogue : les autorisations suivent ses évolutions. Pour une application héritée, ajouter la transaction ou l’application Web Dynpro au menu a le même effet, mais le catalogue est plus efficace.
 
 ## Procédure pas à pas
 

@@ -165,3 +165,21 @@ Nouvelle information issue d'une page lue : STAUTHTRACE/ST01 = trace de courte d
 - Sources : codes retour 0/4/12/16 = fiche ref-check-flow (aide SAP lue) ; UFLAG 32/64/128 = aide SAP « How to find which ABAP users are locked and why » (https://help.sap.com/docs/SUPPORT_CONTENT/basis/3354611488.html), via résumé de recherche ; USTYP = fiche user-types ; codes HTTP = signification standard, pistes SAP présentées comme « à vérifier selon votre contexte ».
 - Points non confirmés : le format exact de l'écran SU53 varie selon la langue et la release ; l'analyseur est heuristique (objets/champs/valeurs reconnus ligne à ligne, tests FR/EN). Les pistes HTTP (403, 404…) ne sont pas issues d'une page lue.
 - Corrections (source qui contredit) : aucune.
+
+### Lot V4 — 10 fiches (SU53, SU24, nommage, qui a accès, Fiori, connecteurs, SU25, ACTVT, RM, ARM)
+Niveau avant → après (sources lues en entier avec Playwright) :
+- missing-auth : à vérifier → recherche (aide « Analyzing Authorization Checks » + cours « Troubleshooting Authorization Checks »)
+- su24-custom-tcode : à vérifier → recherche (aide « Modifying Authorization Defaults for Data Delivered by SAP »)
+- naming : à vérifier → recherche (cours « Creating Standard Roles »)
+- who-has : à vérifier → recherche (cours « Evaluate Users and Authorizations »)
+- app-fails, fiori-su24 : à vérifier → recherche (cours « Explaining SAP Fiori Authorization Model »)
+- su25-conversion : à vérifier → recherche (cours « Investigating Installation and Upgrade Tasks »)
+- ref-actvt : à vérifier → recherche (cours « Explaining Elements and Terminology of the ABAP Authorization Concept »)
+- arm-request : à vérifier → recherche (aide Access Control « Viewing Your Request Status »)
+- connectors : à vérifier (inchangé) : destinations SM59 de type G pour IAG ajoutées ; scénarios AM/SUPMG toujours non confirmés
+- grc-rm-risk-assessment : à vérifier (inchangé) : processus RM lu, « campagne d'évaluation » toujours non confirmée
+
+Corrections (source qui contredit) : aucune.
+Nuances ajoutées (pas des corrections) : SU53 conserve jusqu'à 100 contrôles échoués sur trois heures (la fiche disait « le dernier ») ; sens de ACTVT dépendant de l'objet (22 = ajouter des utilisateurs à des rôles pour S_USER_GRP) ; le cours cite RSUSR070 pour les rôles modèles SAP.
+Points non confirmés : affichage de SU53 pour un autre utilisateur (S_USER_AUT cité par un résumé de recherche et par le cours), RSUSR002 / RSUSR008_009_NEW / ST03N, table des symptômes HTTP, IWSV, SCOPE de SUPC/PFUD, SWI1/SLG1 pour GRC, étapes 2c/2d de SU25, valeurs ACTVT 07/10/43/70/A9.
+Sources illisibles : guides PDF (conversion S/4HANA, guides GRC), blogs/communauté.

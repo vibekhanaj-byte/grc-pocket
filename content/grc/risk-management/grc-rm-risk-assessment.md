@@ -15,8 +15,9 @@ tables: []
 liens_internes: [grc-rm-overview, msmp]
 sources:
   - https://help.sap.com/docs/SAP_RISK_MANAGEMENT/51bbedc6646d4ff5b35b9d883be390a6/88e20c58b7b345e09f30e74e6eac04ff.html
+  - https://help.sap.com/docs/SAP_RISK_MANAGEMENT/51bbedc6646d4ff5b35b9d883be390a6/42ebb279dec54989ac412b848c429ffd.html
 confiance: a-verifier
-# À confirmer: la notion de « campagne d'évaluation » et les étapes de dépannage (SWI1/SLG1) n'ont pas été retrouvées dans les sources publiques ; à confirmer sur le guide de votre version
+# À confirmer: la notion de « campagne d'évaluation » et les étapes de dépannage (SWI1/SLG1) n'ont pas été retrouvées dans les sources publiques ; à confirmer sur le guide de votre version ; processus de gestion des risques (phases planification, identification, analyse, réponse, surveillance) lu dans l'aide SAP Risk Management 12.0 SP29
 last_reviewed: '2026-12-07'
 ---
 
@@ -27,6 +28,7 @@ Lorsqu’une campagne d’évaluation est lancée et que des évaluateurs ne re�
 ## Diagnostic rapide
 
 - Une campagne cible des risques et des évaluateurs sur une période.
+- Le processus de gestion des risques décrit par l’aide SAP (12.0) comprend la planification, l’identification, l’analyse (probabilité et impact, qualitatif ou quantitatif), la réponse (mesures, propriétaire, cycles de revue) et la surveillance (rapports, indicateurs de risque clés). Les réponses peuvent s’appuyer sur des contrôles de SAP Process Control si l’application est installée et sous licence.
 - Un évaluateur sans rôle ou sans périmètre ne voit aucune tâche.
 - Les erreurs de workflow se lisent dans les journaux techniques.
 

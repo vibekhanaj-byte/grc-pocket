@@ -13,9 +13,10 @@ tcodes: [SM59, SPRO]
 objets: []
 tables: []
 liens_internes: [sync-jobs, grc-overview, arm-request]
-sources: []
+sources:
+  - https://learning.sap.com/courses/sap-cloud-identity-access-governance-implementation-and-configuration/exploring-hybrid-landscape-scenarios
 confiance: a-verifier
-# À confirmer: PROV, AUTH et ROLMG vus dans un guide d'intégration SAP (résumé de recherche) ; AM et SUPMG, chemin SPRO exact, installation du plug-in GRC et test par synchronisation : conservés de la version précédente, non confirmés
+# À confirmer: destinations SM59 de type G pour IAG et cibles cloud lues dans le cours SAP Learning ; scénarios PROV, AUTH et ROLMG vus dans un guide d'intégration (résumé de recherche) ; AM et SUPMG, chemin SPRO exact, installation du plug-in GRC et test par synchronisation : conservés, non confirmés par une page lue
 last_reviewed: '2026-12-07'
 ---
 
@@ -28,6 +29,7 @@ Quand GRC n’analyse pas, ne synchronise pas ou ne provisionne pas dans un syst
 - Les connecteurs reposent sur des destinations RFC `SM59` ; chaque connecteur est rattaché à des scénarios d’intégration.
 - Scénarios courants : AM (analyse de risques), AUTH (synchronisation des autorisations), PROV (provisionnement), ROLMG (gestion des rôles), SUPMG (accès d’urgence) — PROV, AUTH et ROLMG confirmés par résumé de recherche ; AM et SUPMG à confirmer.
 - Le système cible a besoin du plug-in GRC installé et d’un utilisateur RFC autorisé.
+- Avec l’offre cloud (IAG), le cours SAP Learning lu décrit des destinations `SM59` de type G (connexions HTTP vers un serveur externe) côté Access Control : deux pour dialoguer avec IAG (authentification et contrôles SoD, noms libres, ensuite déclarés dans les paramètres de configuration) et une par système cible cloud.
 - Chemin de configuration : `SPRO` → GRC → Paramètres de composants communs → Cadre d’intégration (à confirmer).
 
 ## Procédure pas à pas

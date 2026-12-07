@@ -15,8 +15,9 @@ tables: []
 liens_internes: [ref-objects, display-role]
 sources:
   - https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/48/8d1c05ae444e6ee10000000a421937/content.htm
-confiance: a-verifier
-# À confirmer: 01 créer, 02 modifier, 03 afficher, 06 supprimer confirmés par l'aide de l'objet S_RFC_ADM (résumé de recherche) ; les autres valeurs (05, 07, 08, 10, 16, 22, 24, 43, 70, A9, F4) ne sont pas confirmées par une page lue : à confirmer (SU21 / table TACT)
+  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/explaining-elements-and-terminology-of-the-abap-authorization-concept
+confiance: recherche
+# À confirmer: 01, 02, 03, 05, 06, 08, 24 et F4 confirmés par le cours SAP Learning lu (valeurs de S_USER_GRP) ; 16 (exécuter) par l'aide de S_RFC (résumé de recherche) ; 07, 10, 43, 70 et A9 : conservés, non confirmés par une page lue (consulter SU21 / table TACT) ; le sens exact de 22 et 70 varie selon l'objet
 last_reviewed: '2026-12-07'
 ---
 
@@ -39,4 +40,4 @@ last_reviewed: '2026-12-07'
 | F4 | Aide à la saisie |
 
 > [!NOTE]
-> Chaque objet n’accepte que certaines valeurs : consultez la documentation de l’objet dans `SU21`.
+> Chaque objet n’accepte que certaines valeurs : consultez la documentation de l’objet dans `SU21`. Selon le cours SAP Learning lu, la table `TACT` (visible par `SM30`) contient toutes les activités possibles et la table `TACTZ` (visible par `SE16`) les activités valides pour chaque objet. Le sens d’une valeur peut dépendre de l’objet : pour `S_USER_GRP`, le cours donne 22 = ajouter des utilisateurs à des rôles, 78 = affecter, 36 = maintenance étendue, 50 = déplacer, 68 = modéliser, PP = définir un mot de passe productif.

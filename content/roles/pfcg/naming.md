@@ -15,8 +15,9 @@ tables: []
 liens_internes: [pfcg-single, composite, role-design-principles]
 sources:
   - https://help.sap.com/docs/SAP_NETWEAVER_740/c6e6d078ab99452db94ed7b3b7bbcccf/42271d24d86211d2961a0000e82de14a.html
-confiance: a-verifier
-# À confirmer: la page lue confirme seulement que SAP ne distingue pas les noms de rôles simples et composites et qu'il faut une convention propre ; le modèle ci-dessous est un exemple fictif de pratique, longueur maximale de 30 caractères à confirmer
+  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/creating-standard-roles
+confiance: recherche
+# À confirmer: absence de distinction SAP entre rôles simples et composites, longueur de 30 caractères, préfixe SAP_ réservé et écrasement à la mise à niveau lus dans l'aide et le cours SAP ; le modèle de segments (Z, S/D/C/M, domaine, fonction, accès, valeur organisationnelle) est un exemple fictif de pratique, à valider avec votre gouvernance
 last_reviewed: '2026-12-07'
 ---
 
@@ -29,7 +30,8 @@ Quand vous définissez ou assainissez la convention de nommage des rôles, ou qu
 - SAP ne distingue pas les noms de rôles simples et composites : c’est à vous de les distinguer par convention (aide SAP).
 - Un nom lisible indique le type, le domaine fonctionnel, la tâche, l’accès et l’éventuelle valeur organisationnelle.
 - Le préfixe Z (ou Y) place le rôle dans l’espace client.
-- La longueur maximale d’un nom de rôle est de 30 caractères (à confirmer).
+- La longueur maximale d’un nom de rôle est de 30 caractères, et le nom n’est pas dépendant de la langue (cours SAP Learning lu).
+- Les rôles livrés par SAP commencent par `SAP_` : n’utilisez pas cet espace pour vos rôles. Ils peuvent être écrasés lors d’une mise à niveau ou de l’import de Support Packages : copiez-les dans l’espace client avant de les adapter. Le cours recommande aussi d’inclure une abréviation du système dans la convention.
 
 ## Procédure pas à pas
 
