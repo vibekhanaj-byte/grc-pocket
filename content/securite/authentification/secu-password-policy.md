@@ -12,8 +12,10 @@ tcodes: [RZ11, SU01, SM04]
 objets: []
 tables: [USR02, USR40]
 liens_internes: [ref-params, locked, secu-standard-users]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/SAP_NETWEAVER_750/f7dd32926c1c4fcf889a4303d833a22b/4ac3f18f8c352470e10000000a42189c.html
+confiance: recherche
+# À confirmer: noms, effets et valeurs par défaut des cinq paramètres lus dans l'aide NetWeaver 7.50 (défauts variables selon la release ; l'aide indique aussi des stratégies de sécurité par utilisateur qui remplacent ces paramètres) ; table USR40 (mots de passe interdits), modification via RZ11 retombant à la valeur du profil au redémarrage et complexité multi-paramètres : conservés, non confirmés
 last_reviewed: '2026-12-07'
 ---
 
@@ -25,11 +27,11 @@ Pour cadrer ou auditer les règles de mot de passe d’un système AS ABAP, et r
 
 | Besoin | Paramètre |
 |---|---|
-| Longueur minimale | `login/min_password_lng` |
-| Verrouillage après échecs | `login/fails_to_user_lock` |
-| Déverrouillage automatique à minuit | `login/failed_user_auto_unlock` |
-| Durée de validité | `login/password_expiration_time` |
-| Connexions parallèles | `login/disable_multi_gui_login` |
+| Longueur minimale | `login/min_password_lng` (défaut 6, valeurs 3 à 40 dans l’aide NetWeaver 7.50) |
+| Verrouillage après échecs | `login/fails_to_user_lock` (défaut 5, valeurs 1 à 99 ; l’aide SU01 de l’autre release mentionne douze échecs) |
+| Déverrouillage automatique à minuit | `login/failed_user_auto_unlock` (défaut 0 : verrou illimité ; 1 : levé à minuit) |
+| Durée de validité | `login/password_expiration_time` (jours ; défaut 0, valeurs 0 à 1000) |
+| Connexions parallèles | `login/disable_multi_gui_login` (défaut 0 ; 1 bloque les connexions multiples dans le même mandant) |
 
 ## Procédure pas à pas
 

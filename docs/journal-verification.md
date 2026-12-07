@@ -85,3 +85,17 @@ Corrections (source qui contredit) : aucune.
 Ajouts issus des pages lues : les versions récentes de GRC Access Control (cours SAP Learning) décrivent l'UAR avec les applications Fiori « Background Scheduler », « Request Review », « Work Inbox », « Manage Rejections » ; la procédure NWBC d'origine est conservée en parallèle (à confirmer).
 
 Points non confirmés (conservés) : détails de ARA/NWBC (types de rapports), nombre de fonctions par risque (2–5), niveaux de risque, SM59/connecteurs et scénarios AM/SUPMG, procédure complète de dépannage ARM (SWI1/SWIA/SLG1/SWU3), import de masse de rôles BRM, réouverture des risques à l'expiration d'une mitigation.
+
+### Lot R5 — sécurité : paramètres, mots de passe, utilisateurs standard, journal d'audit (5 fiches) + correctif locked
+Niveau avant → après (sources) :
+- ref-audit-log : à vérifier → recherche (aide RSAU_CONFIG lue)
+- secu-password-policy : à vérifier → recherche (aide « Profile Parameters for Logon and Password » NW 7.50 lue)
+- secu-standard-users : à vérifier → recherche (aide « Protecting Standard Users » lue ; page des paramètres lue)
+- ref-params : à vérifier → à vérifier (sept paramètres login/* et auth/rfc_authority_check confirmés ; les autres non)
+- locked : recherche (inchangé) — ajout de la nuance de release ci-dessous
+
+Corrections (source qui contredit) : aucune. Écart de valeurs entre deux pages SAP lues, signalé dans les fiches `locked`, `secu-password-policy` et `ref-params` : l'aide SU01 indique douze échecs avant verrouillage par défaut, l'aide « Login Parameters » NW 7.50 indique `login/fails_to_user_lock` = 5 (et `login/failed_user_auto_unlock` = 0). Ce sont deux releases différentes : les fiches conseillent de lire la valeur avec RZ11.
+
+Points non confirmés (conservés) : USR40, comportement dynamique de RZ11 au redémarrage, TMSADM comme utilisateur prédéfini à protéger (cité par une autre page d'aide), `auth/object_disabling_active`, `auth/check/calltransaction`, `rdisp/gui_auto_logout`, `rsau/enable`, SM19/SM04/AL08.
+
+Remarque : l'aide « Protecting Standard Users » mentionne des mots de passe par défaut des utilisateurs livrés ; je ne les ai volontairement pas reproduits dans les fiches.

@@ -12,8 +12,11 @@ tcodes: [SU01, RSUSR003, SUIM, RZ11]
 objets: [S_USER_GRP]
 tables: []
 liens_internes: [user-types, locked, critical, secu-password-policy]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/SAP_NETWEAVER_700/12a2bc096c53101493cef874af478673/3ecdaccbedc411d3a6510000e835363f.html
+  - https://help.sap.com/docs/SAP_NETWEAVER_750/f7dd32926c1c4fcf889a4303d833a22b/4ac3f18f8c352470e10000000a42189c.html
+confiance: recherche
+# À confirmer: SAP*, DDIC, EARLYWATCH, groupe SUPER, RSUSR003 et login/no_automatic_user_sapstar lus dans l'aide SAP ; TMSADM cité par l'aide parmi les utilisateurs RFC prédéfinis (autre page) ; usage du Security Audit Log pour surveiller ces comptes et restauration/copie de système rétablissant les valeurs par défaut : conservés, non confirmés
 last_reviewed: '2026-12-07'
 ---
 
@@ -24,8 +27,9 @@ last_reviewed: '2026-12-07'
 ## Diagnostic rapide
 
 - Les utilisateurs livrés (`SAP*`, `DDIC`, `EARLYWATCH`, `TMSADM`, `SAPCPIC`) existent dans tous les systèmes et sont connus des attaquants.
-- Le rapport `RSUSR003` vérifie si leurs mots de passe sont encore ceux par défaut, dans les clients du système.
-- Le paramètre `login/no_automatic_user_sapstar` règle le comportement de `SAP*` lorsqu’il n’existe pas dans un client.
+- Le rapport `RSUSR003` vérifie si leurs mots de passe sont encore ceux par défaut, dans les clients du système. D’après l’aide SAP, il sert à s’assurer que `SAP*` existe dans tous les clients et que les mots de passe standard de `SAP*`, `DDIC` et `SAPCPIC` ont été changés (l’aide renvoie à une note SAP numérotée 40689, citée par l’aide).
+- Recommandations de l’aide SAP : définir un nouveau super-utilisateur et désactiver `SAP*` ; changer tous les mots de passe par défaut ; affecter ces utilisateurs au groupe `SUPER` ; verrouiller `DDIC` et `EARLYWATCH`, à déverrouiller seulement si nécessaire ; ne pas supprimer `DDIC` ni ses profils (nécessaire aux installations, mises à niveau et au dictionnaire ABAP). Les clients du système se lisent dans la table `T000`.
+- Le paramètre `login/no_automatic_user_sapstar` règle le comportement de `SAP*` lorsqu’il n’existe pas dans un client (défaut 1 dans l’aide NetWeaver 7.50 : l’utilisateur d’urgence doit être activé explicitement).
 
 ## Procédure pas à pas
 

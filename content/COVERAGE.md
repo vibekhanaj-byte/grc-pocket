@@ -24,11 +24,11 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 
 | Domaine | Fiches | Format 6 sections | Vérifiée | Confirmée par recherche | À vérifier | État |
 |---|---|---|---|---|---|---|
-| Authentification | 1 | 1 | 0 | 0 | 1 | partiel |
-| Utilisateurs critiques | 4 | 4 | 0 | 3 | 1 | ok |
+| Authentification | 1 | 1 | 0 | 1 | 0 | partiel |
+| Utilisateurs critiques | 4 | 4 | 0 | 4 | 0 | ok |
 | Durcissement | 2 | 1 | 0 | 1 | 1 | partiel |
 | Communication | 5 | 5 | 0 | 5 | 0 | ok |
-| Journalisation | 3 | 2 | 0 | 2 | 1 | à réécrire |
+| Journalisation | 3 | 2 | 0 | 3 | 0 | à réécrire |
 | Correctifs | 1 | 1 | 0 | 1 | 0 | partiel |
 | Sécurité du code | 2 | 2 | 0 | 2 | 0 | partiel |
 | HANA et BTP | 2 | 2 | 0 | 2 | 0 | partiel |
@@ -67,6 +67,6 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | équivalences ECC → S/4 | ≥ 100 | 18 |
 | risques SoD génériques | ≥ 60 | 0 |
 
-**Total** : 102 fiches (72 au format complet). Confiance : 0 vérifiées (page lue), 54 confirmées par recherche, 48 à vérifier.
+**Total** : 102 fiches (72 au format complet). Confiance : 0 vérifiées (page lue), 57 confirmées par recherche, 45 à vérifier.
 
 Règle : aucune entrée sans certitude ; sans source lue ou confirmée, `confiance: a-verifier`.

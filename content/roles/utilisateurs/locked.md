@@ -25,7 +25,7 @@ Quand un utilisateur (par exemple TEST_USER01) ne peut plus se connecter : verro
 
 ## Diagnostic rapide
 
-- Par défaut, le système verrouille l’utilisateur après douze tentatives de connexion échouées ; ce verrou automatique est levé à minuit (aide SAP).
+- Selon l’aide SU01 lue, le système verrouille l’utilisateur après douze tentatives de connexion échouées par défaut, et ce verrou automatique est levé à minuit. L’aide NetWeaver 7.50 sur les paramètres donne d’autres valeurs par défaut (`login/fails_to_user_lock` = 5, `login/failed_user_auto_unlock` = 0) : les valeurs dépendent de la release, lisez-les avec `RZ11`.
 - Un verrou posé explicitement par un administrateur reste en vigueur jusqu’à ce que vous l’enlevez.
 - Le verrouillage ou déverrouillage ne prend effet qu’à la prochaine connexion de l’utilisateur.
 - Une date « Valide jusqu’au » dépassée ressemble à un verrou pour l’utilisateur.
