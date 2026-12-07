@@ -1,5 +1,6 @@
 ---
 id: secu-btp-role-collections
+type: procedure
 lang: fr
 modes: [securite]
 domaine: hana-btp

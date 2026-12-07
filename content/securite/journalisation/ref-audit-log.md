@@ -1,5 +1,6 @@
 ---
 id: ref-audit-log
+type: reference
 lang: fr
 modes: [securite, roles]
 domaine: journalisation

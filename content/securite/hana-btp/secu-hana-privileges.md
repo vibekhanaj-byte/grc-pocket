@@ -1,5 +1,6 @@
 ---
 id: secu-hana-privileges
+type: procedure
 lang: fr
 modes: [securite]
 domaine: hana-btp

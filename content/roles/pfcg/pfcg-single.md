@@ -1,5 +1,6 @@
 ---
 id: pfcg-single
+type: procedure
 lang: fr
 modes: [roles]
 domaine: pfcg

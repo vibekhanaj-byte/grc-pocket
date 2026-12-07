@@ -1,5 +1,6 @@
 ---
 id: naming
+type: procedure
 lang: fr
 modes: [roles]
 domaine: pfcg

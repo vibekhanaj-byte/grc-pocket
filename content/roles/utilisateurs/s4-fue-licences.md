@@ -1,5 +1,6 @@
 ---
 id: s4-fue-licences
+type: procedure
 lang: fr
 modes: [roles]
 domaine: utilisateurs

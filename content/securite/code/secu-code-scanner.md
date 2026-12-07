@@ -1,5 +1,6 @@
 ---
 id: secu-code-scanner
+type: procedure
 lang: fr
 modes: [securite]
 domaine: code

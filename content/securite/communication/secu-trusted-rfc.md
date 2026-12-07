@@ -1,5 +1,6 @@
 ---
 id: secu-trusted-rfc
+type: procedure
 lang: fr
 modes: [securite]
 domaine: communication

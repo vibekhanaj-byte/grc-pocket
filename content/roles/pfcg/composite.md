@@ -1,5 +1,6 @@
 ---
 id: composite
+type: procedure
 lang: fr
 modes: [roles]
 domaine: pfcg

@@ -1,5 +1,6 @@
 ---
 id: rfc-auth
+type: procedure
 lang: fr
 modes: [roles, securite]
 domaine: depannage

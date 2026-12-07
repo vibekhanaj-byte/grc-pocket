@@ -2,7 +2,7 @@ export type Mode = 'roles' | 'securite' | 'grc'
 export type Confiance = 'lue' | 'recherche' | 'a-verifier'
 export type Lang = 'en' | 'fr'
 export interface Fiche {
-  id: string; lang: Lang; modes: Mode[]; domaine: string; titre: string; resume: string
+  id: string; type?: 'procedure' | 'reference' | 'methode' | 'modele'; lang: Lang; modes: Mode[]; domaine: string; titre: string; resume: string
   mots_cles: string[]; niveau: 'debutant' | 'intermediaire' | 'avance'; releases: string[]
   tcodes: string[]; objets: string[]; tables: string[]; liens_internes: string[]; sources: string[]
   confiance: Confiance; last_reviewed: string; html: string; text: string; sections?: { id: string; title: string }[]

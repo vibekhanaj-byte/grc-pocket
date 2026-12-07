@@ -1,5 +1,6 @@
 ---
 id: grc-pc-control-testing
+type: procedure
 lang: fr
 modes: [grc]
 domaine: process-control

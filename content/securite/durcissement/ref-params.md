@@ -1,5 +1,6 @@
 ---
 id: ref-params
+type: reference
 lang: fr
 modes: [securite, roles]
 domaine: durcissement

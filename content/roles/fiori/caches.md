@@ -1,5 +1,6 @@
 ---
 id: caches
+type: procedure
 lang: fr
 modes: [roles]
 domaine: fiori

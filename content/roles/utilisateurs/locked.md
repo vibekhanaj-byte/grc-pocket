@@ -1,5 +1,6 @@
 ---
 id: locked
+type: procedure
 lang: fr
 modes: [roles]
 domaine: utilisateurs

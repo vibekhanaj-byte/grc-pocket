@@ -1,5 +1,6 @@
 ---
 id: secu-rfc-hardening
+type: procedure
 lang: fr
 modes: [securite]
 domaine: communication

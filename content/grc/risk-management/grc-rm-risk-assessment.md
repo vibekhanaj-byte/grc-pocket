@@ -1,5 +1,6 @@
 ---
 id: grc-rm-risk-assessment
+type: procedure
 lang: fr
 modes: [grc]
 domaine: risk-management

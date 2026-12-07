@@ -1,5 +1,6 @@
 ---
 id: sap-br-roles
+type: procedure
 lang: fr
 modes: [roles]
 domaine: roles-standard

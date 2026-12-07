@@ -1,5 +1,6 @@
 ---
 id: roles-hr-structural
+type: procedure
 lang: fr
 modes: [roles]
 domaine: specialises

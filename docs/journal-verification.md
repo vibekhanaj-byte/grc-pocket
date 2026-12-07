@@ -151,3 +151,9 @@ Nouvelle information issue d'une page lue : STAUTHTRACE/ST01 = trace de courte d
 - 102 fiches : 0 lue · 68 recherche · 34 à vérifier. Validate, build et 24 tests au vert. Dernier lot : V3 (commit 2d7f099), poussé sur main.
 - À vérifier restantes, par priorité de vérification web possible : su24-custom-tcode, missing-auth (SU53), who-has, app-fails, fiori-su24, connectors, arm-request, display-role, naming, role-design-principles, compare-users, critical, grc-rm-risk-assessment, su25-conversion (PDF), fiori-first-redesign, projet-greenfield-brownfield (sources communauté seulement), ref-actvt/ref-tables/ref-objects/ref-glossary/ref-params, et les 12 ws-*/tpl-* (méthode, pas de source SAP attendue).
 - Prochaine étape : poursuivre ces fiches avec Playwright (scripts/read-page.mjs), règle « absence ≠ erreur ».
+
+### Lot T1 — champ `type` (décision de l'utilisateur)
+- Frontmatter : `type: procedure | reference | methode | modele` (obligatoire). Validate contrôle la structure par type : procedure = 6 sections (≥5 étapes, ≥3 pièges, ≥2 liens) ; reference = tableau ou liste, sans sections ; methode = Objectif / Préparation / Déroulé minuté / Livrables / Pièges (≥3) ; modele = Contexte d'usage / Texte FR / Texte EN (2 blocs template).
+- Répartition : 10 reference, 6 methode (ws-*), 6 modele (tpl-*), le reste procedure.
+- Les 6 modèles tpl-* ont reçu une version anglaise (texte de message, aucune affirmation SAP nouvelle) ; les 6 ateliers ws-* ont été restructurés (déroulé minuté, livrables, pièges). Contenu de méthode : niveau « à vérifier » conservé, aucune source SAP applicable.
+- Corrections (source qui contredit) : aucune. Questions « ref-* » et « méthode » : résolues.

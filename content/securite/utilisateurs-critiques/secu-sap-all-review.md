@@ -1,5 +1,6 @@
 ---
 id: secu-sap-all-review
+type: procedure
 lang: fr
 modes: [securite, roles]
 domaine: utilisateurs-critiques

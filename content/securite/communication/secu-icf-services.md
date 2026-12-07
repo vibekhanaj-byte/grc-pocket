@@ -1,5 +1,6 @@
 ---
 id: secu-icf-services
+type: procedure
 lang: fr
 modes: [securite]
 domaine: communication

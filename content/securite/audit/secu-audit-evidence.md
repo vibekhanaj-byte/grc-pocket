@@ -1,5 +1,6 @@
 ---
 id: secu-audit-evidence
+type: procedure
 lang: fr
 modes: [securite]
 domaine: audit

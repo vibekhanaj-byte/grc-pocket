@@ -1,5 +1,6 @@
 ---
 id: tpl-info
+type: modele
 lang: fr
 modes: [roles]
 domaine: modeles
@@ -18,6 +19,12 @@ confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 
+## Contexte d’usage
+
+Premier message à un utilisateur qui signale un refus d’autorisation sans fournir de détail. À envoyer avant toute analyse.
+
+## Texte FR
+
 ```template
 Bonjour,
 
@@ -29,4 +36,19 @@ Merci pour votre demande. Pour analyser le problème d’autorisation, merci de 
 Dès réception, nous analyserons et reviendrons vers vous.
 
 Cordialement,
+```
+
+## Texte EN
+
+```template
+Hello,
+
+Thank you for your request. To analyse the authorization issue, please:
+1. Reproduce the error.
+2. Right after it, type /nSU53 in the command field and send us a screenshot.
+3. Tell us the transaction or Fiori app, the system and client, what you wanted to do (create, change, display) and for which company code or plant.
+
+Once we have it, we will analyse and get back to you.
+
+Kind regards,
 ```

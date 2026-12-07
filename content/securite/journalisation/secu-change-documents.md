@@ -1,5 +1,6 @@
 ---
 id: secu-change-documents
+type: procedure
 lang: fr
 modes: [securite, roles]
 domaine: journalisation

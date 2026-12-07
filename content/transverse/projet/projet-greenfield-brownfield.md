@@ -1,5 +1,6 @@
 ---
 id: projet-greenfield-brownfield
+type: procedure
 lang: fr
 modes: [roles, securite, grc]
 domaine: projet

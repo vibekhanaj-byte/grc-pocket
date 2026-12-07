@@ -1,5 +1,6 @@
 ---
 id: secu-password-policy
+type: procedure
 lang: fr
 modes: [securite]
 domaine: authentification

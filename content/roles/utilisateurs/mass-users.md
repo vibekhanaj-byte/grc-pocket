@@ -1,5 +1,6 @@
 ---
 id: mass-users
+type: procedure
 lang: fr
 modes: [roles]
 domaine: utilisateurs

@@ -1,5 +1,6 @@
 ---
 id: odata-activate
+type: procedure
 lang: fr
 modes: [roles]
 domaine: fiori

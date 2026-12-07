@@ -1,5 +1,6 @@
 ---
 id: roles-hr-porgin
+type: procedure
 lang: fr
 modes: [roles]
 domaine: specialises

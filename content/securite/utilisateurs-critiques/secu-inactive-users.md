@@ -1,5 +1,6 @@
 ---
 id: secu-inactive-users
+type: procedure
 lang: fr
 modes: [securite, roles]
 domaine: utilisateurs-critiques

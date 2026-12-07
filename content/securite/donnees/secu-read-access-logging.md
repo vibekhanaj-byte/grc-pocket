@@ -1,5 +1,6 @@
 ---
 id: secu-read-access-logging
+type: procedure
 lang: fr
 modes: [securite]
 domaine: donnees

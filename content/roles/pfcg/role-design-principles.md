@@ -1,5 +1,6 @@
 ---
 id: role-design-principles
+type: procedure
 lang: fr
 modes: [roles]
 domaine: pfcg

@@ -1,5 +1,6 @@
 ---
 id: app-fails
+type: procedure
 lang: fr
 modes: [roles]
 domaine: fiori

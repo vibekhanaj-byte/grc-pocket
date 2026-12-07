@@ -1,5 +1,6 @@
 ---
 id: display-role
+type: procedure
 lang: fr
 modes: [roles]
 domaine: pfcg

@@ -1,5 +1,6 @@
 ---
 id: critical
+type: reference
 lang: fr
 modes: [roles, securite]
 domaine: fondamentaux

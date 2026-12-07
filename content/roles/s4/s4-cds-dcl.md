@@ -1,5 +1,6 @@
 ---
 id: s4-cds-dcl
+type: procedure
 lang: fr
 modes: [roles]
 domaine: s4

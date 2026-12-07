@@ -1,5 +1,6 @@
 ---
 id: secu-custom-code-auth
+type: procedure
 lang: fr
 modes: [securite, roles]
 domaine: code

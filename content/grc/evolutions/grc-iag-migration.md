@@ -1,5 +1,6 @@
 ---
 id: grc-iag-migration
+type: procedure
 lang: fr
 modes: [grc]
 domaine: evolutions

@@ -1,5 +1,6 @@
 ---
 id: tpl-approval
+type: modele
 lang: fr
 modes: [roles, grc]
 domaine: modeles
@@ -18,6 +19,12 @@ confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 
+## Contexte d’usage
+
+L’autorisation manquante est identifiée, mais son attribution demande une approbation (rôle sensible, propriétaire de rôle, workflow d’accès).
+
+## Texte FR
+
 ```template
 Bonjour,
 
@@ -26,4 +33,16 @@ Nous avons identifié l’autorisation manquante : [objet / activité / valeur o
 Son attribution demande une approbation. Merci de soumettre une demande d’accès pour ce rôle dans GRC (ou de demander à votre responsable de l’approuver ici). Une fois approuvée, l’accès sera provisionné sous [DÉLAI].
 
 Cordialement,
+```
+
+## Texte EN
+
+```template
+Hello,
+
+We identified the missing authorization: [object / activity / organizational value]. It belongs to the role [ROLE NAME], owned by [ROLE OWNER].
+
+Granting it requires approval. Please submit an access request for this role in GRC (or ask your manager to approve it here). Once approved, access will be provisioned within [TIMEFRAME].
+
+Kind regards,
 ```

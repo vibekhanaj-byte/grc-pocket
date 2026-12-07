@@ -1,5 +1,6 @@
 ---
 id: grc-rm-overview
+type: procedure
 lang: fr
 modes: [grc]
 domaine: risk-management

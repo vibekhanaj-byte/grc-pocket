@@ -1,5 +1,6 @@
 ---
 id: secu-security-notes
+type: procedure
 lang: fr
 modes: [securite]
 domaine: correctifs

@@ -1,5 +1,6 @@
 ---
 id: connectors
+type: procedure
 lang: fr
 modes: [grc]
 domaine: architecture

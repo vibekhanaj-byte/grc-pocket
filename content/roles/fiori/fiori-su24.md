@@ -1,5 +1,6 @@
 ---
 id: fiori-su24
+type: procedure
 lang: fr
 modes: [roles]
 domaine: fiori

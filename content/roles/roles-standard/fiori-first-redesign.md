@@ -1,5 +1,6 @@
 ---
 id: fiori-first-redesign
+type: procedure
 lang: fr
 modes: [roles]
 domaine: roles-standard

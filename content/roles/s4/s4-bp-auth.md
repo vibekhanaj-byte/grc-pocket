@@ -1,5 +1,6 @@
 ---
 id: s4-bp-auth
+type: procedure
 lang: fr
 modes: [roles]
 domaine: s4

@@ -1,5 +1,6 @@
 ---
 id: role-not-working
+type: procedure
 lang: fr
 modes: [roles]
 domaine: depannage

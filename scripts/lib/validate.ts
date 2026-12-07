@@ -1,4 +1,4 @@
-import { loadFiches, loadData, REQUIRED, MODES, LEVELS, RELEASES } from './compile'
+import { loadFiches, loadData, REQUIRED, TYPES, MODES, LEVELS, RELEASES } from './compile'
 
 const ALLOWED_HOSTS = /^(https:\/\/)?([a-z0-9-]+\.)*sap\.com(\/|$)/i
 const PATTERNS: [string, RegExp][] = [
@@ -38,16 +38,28 @@ export function validateAll(root: string) {
     if (!['lue', 'recherche', 'a-verifier'].includes(f.confiance)) at(`confiance invalide « ${f.confiance} » (lue | recherche | a-verifier)`)
     if ((f.confiance === 'lue' || f.confiance === 'recherche') && !f.sources?.length) at(`confiance « ${f.confiance} » exige au moins une source`)
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(f.last_reviewed))) at('last_reviewed doit être AAAA-MM-JJ')
-    // Depth gate for cards written in the 6-section format
-    if (/^## /m.test(f.body)) {
-      const sec = (re: RegExp) => { const parts = f.body.split(/^## /m).slice(1); const p = parts.find((x) => re.test(x.split('\n')[0])); return p ?? '' }
-      const need: [string, RegExp][] = [['Quand utiliser', /quand|when/i], ['Diagnostic rapide', /diagnostic|quick/i], ['Procédure', /proc[ée]dure|steps/i], ['Pièges', /pi[èe]ges|pitfalls/i], ['Vérification', /v[ée]rification|verification/i], ['Fiches liées', /li[ée]es|related/i]]
-      for (const [n, re] of need) if (!sec(re)) at(`section manquante « ${n} »`)
-      const steps = (sec(/proc[ée]dure|steps/i).match(/^\d+\. /gm) ?? []).length
+    // Structure par type
+    if (!(TYPES as readonly string[]).includes(f.type)) at(`type invalide « ${f.type} » (procedure | reference | methode | modele)`)
+    const parts = f.body.split(/^## /m).slice(1)
+    const sec = (re: RegExp) => parts.find((x) => re.test(x.split('\n')[0])) ?? ''
+    const count = (s: string, re: RegExp) => (s.match(re) ?? []).length
+    const need = (list: [string, RegExp][]) => { for (const [n, re] of list) if (!sec(re)) at(`[${f.type}] section manquante « ${n} »`) }
+    if (f.type === 'procedure') {
+      need([['Quand utiliser', /quand|when/i], ['Diagnostic rapide', /diagnostic|quick/i], ['Procédure', /proc[ée]dure|steps/i], ['Pièges', /pi[èe]ges|pitfalls/i], ['Vérification', /v[ée]rification|verification/i], ['Fiches liées', /li[ée]es|related/i]])
+      const steps = count(sec(/proc[ée]dure|steps/i), /^\d+\. /gm)
       if (steps < 5) at(`procédure : ${steps} étape(s), minimum 5`)
-      const traps = (sec(/pi[èe]ges|pitfalls/i).match(/^- /gm) ?? []).length
-      if (traps < 3) at(`pièges : ${traps}, minimum 3`)
+      if (count(sec(/pi[èe]ges|pitfalls/i), /^- /gm) < 3) at('pièges : minimum 3')
       if ((f.liens_internes?.length ?? 0) < 2) at('au moins 2 liens_internes requis')
+    } else if (f.type === 'reference') {
+      if (!/^\|.+\|\s*$/m.test(f.body) && !/^(- |\d+\. )/m.test(f.body)) at('[reference] doit contenir un tableau ou une liste')
+      if (/^## /m.test(f.body)) at('[reference] ne doit pas avoir de sections ## (utiliser le type procedure)')
+    } else if (f.type === 'methode') {
+      need([['Objectif', /objectif/i], ['Préparation', /pr[ée]paration/i], ['Déroulé', /d[ée]roul[ée]/i], ['Livrables', /livrables/i], ['Pièges', /pi[èe]ges/i]])
+      if (!/\d+\s*min/i.test(sec(/d[ée]roul[ée]/i))) at('[methode] le déroulé doit être minuté (ex. « 10 min »)')
+      if (count(sec(/pi[èe]ges/i), /^- /gm) < 3) at('[methode] pièges : minimum 3')
+    } else if (f.type === 'modele') {
+      need([['Contexte d’usage', /contexte/i], ['Texte FR', /texte fr/i], ['Texte EN', /texte en/i]])
+      if (count(f.body, /^```template/gm) < 2) at('[modele] deux blocs template requis (FR et EN)')
     }
     for (const l of f.liens_internes ?? []) if (!ids.has(l)) at(`lien interne cassé « ${l} »`)
     for (const m of f.body.matchAll(/\[\[([a-z0-9-]+)\]\]/g)) if (!ids.has(m[1])) at(`lien [[${m[1]}]] cassé`)

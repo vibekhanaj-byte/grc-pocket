@@ -1,5 +1,6 @@
 ---
 id: user-types
+type: procedure
 lang: fr
 modes: [roles]
 domaine: utilisateurs

@@ -1,5 +1,6 @@
 ---
 id: derived
+type: procedure
 lang: fr
 modes: [roles]
 domaine: pfcg

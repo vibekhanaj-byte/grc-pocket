@@ -1,5 +1,6 @@
 ---
 id: s4-obsolete-tcodes
+type: procedure
 lang: fr
 modes: [roles]
 domaine: s4

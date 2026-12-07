@@ -1,5 +1,6 @@
 ---
 id: tpl-fiori
+type: modele
 lang: fr
 modes: [roles]
 domaine: modeles
@@ -18,6 +19,12 @@ confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 
+## Contexte d’usage
+
+Une tuile ou une application Fiori n’apparaît pas ou ne s’ouvre pas pour l’utilisateur ; premiers gestes avant d’ouvrir l’analyse technique.
+
+## Texte FR
+
 ```template
 Bonjour,
 
@@ -29,4 +36,19 @@ Merci d’essayer ceci :
 Si l’application n’est toujours pas visible, envoyez-nous : le nom de l’application, une capture d’écran et, si elle s’ouvre avec une erreur, le texte de l’erreur ou une capture de « Afficher les détails ».
 
 Cordialement,
+```
+
+## Texte EN
+
+```template
+Hello,
+
+Please try the following:
+1. Close all browser tabs that contain the launcher.
+2. Clear the browser cache (or open a private window).
+3. Log on again and search for the app name with the search icon at the top of the page.
+
+If the app is still not visible, send us: the app name, a screenshot and, if it opens with an error, the error text or a screenshot of “Show details”.
+
+Kind regards,
 ```

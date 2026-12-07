@@ -1,5 +1,6 @@
 ---
 id: su25-conversion
+type: procedure
 lang: fr
 modes: [roles]
 domaine: su24

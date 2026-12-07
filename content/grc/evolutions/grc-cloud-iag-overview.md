@@ -1,5 +1,6 @@
 ---
 id: grc-cloud-iag-overview
+type: procedure
 lang: fr
 modes: [grc]
 domaine: evolutions

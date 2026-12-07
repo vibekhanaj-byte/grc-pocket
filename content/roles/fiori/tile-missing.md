@@ -1,5 +1,6 @@
 ---
 id: tile-missing
+type: procedure
 lang: fr
 modes: [roles]
 domaine: fiori

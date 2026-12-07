@@ -1,5 +1,6 @@
 ---
 id: fiori-arch
+type: reference
 lang: fr
 modes: [roles]
 domaine: fiori

@@ -1,5 +1,6 @@
 ---
 id: ref-actvt
+type: reference
 lang: fr
 modes: [roles]
 domaine: fondamentaux

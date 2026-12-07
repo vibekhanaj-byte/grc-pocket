@@ -1,5 +1,6 @@
 ---
 id: table-access
+type: procedure
 lang: fr
 modes: [roles]
 domaine: fondamentaux

@@ -1,5 +1,6 @@
 ---
 id: ws-raci
+type: methode
 lang: fr
 modes: [roles, grc]
 domaine: equipe
@@ -18,6 +19,23 @@ confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 
+## Objectif
+
+Clarifier qui décide, qui construit et qui contrôle dans la gestion des autorisations.
+
+## Préparation
+
+- Organigramme des équipes métier, sécurité et contrôle interne.
+- Liste des activités courantes : définition des rôles, demandes d’accès, SoD, revues d’accès.
+- Le modèle de gouvernance existant, à confronter à la matrice d’exemple ci-dessous.
+
+## Déroulé minuté
+
+1. **10 min** : présenter les activités et la légende (R = réalise, A = rend compte, C = consulté, I = informé).
+2. **20 min** : remplir la matrice activité par activité avec les trois parties.
+3. **10 min** : trancher les activités sans « A » unique ou sans « R ».
+4. **5 min** : planifier la publication et la revue annuelle de la matrice.
+
 | Activité | Responsable métier | Équipe sécurité | Contrôle interne |
 | --- | --- | --- | --- |
 | Définir le contenu des rôles | A | R | C |
@@ -28,4 +46,15 @@ last_reviewed: '2026-12-07'
 | Revues d’accès | R | R (administration) | A |
 
 > [!NOTE]
-> Répartition d’exemple : alignez-la sur votre modèle de gouvernance. (R = réalise, A = rend compte, C = consulté, I = informé.)
+> Répartition d’exemple : alignez-la sur votre modèle de gouvernance.
+
+## Livrables
+
+- Matrice RACI validée par les trois parties.
+- Liste des activités sans responsable à traiter.
+
+## Pièges
+
+- Deux « A » sur la même ligne : personne ne rend vraiment compte.
+- Placer l’équipe sécurité comme approbateur des accès métier : elle ne connaît pas le besoin.
+- Ne pas publier la matrice : elle n’est consultée qu’en cas de litige.

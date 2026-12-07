@@ -1,5 +1,6 @@
 ---
 id: ref-tables
+type: reference
 lang: fr
 modes: [roles]
 domaine: fondamentaux

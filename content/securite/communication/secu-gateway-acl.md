@@ -1,5 +1,6 @@
 ---
 id: secu-gateway-acl
+type: procedure
 lang: fr
 modes: [securite]
 domaine: communication

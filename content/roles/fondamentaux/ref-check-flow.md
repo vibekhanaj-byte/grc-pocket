@@ -1,5 +1,6 @@
 ---
 id: ref-check-flow
+type: reference
 lang: fr
 modes: [roles]
 domaine: fondamentaux

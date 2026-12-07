@@ -1,5 +1,6 @@
 ---
 id: add-tile
+type: procedure
 lang: fr
 modes: [roles]
 domaine: fiori

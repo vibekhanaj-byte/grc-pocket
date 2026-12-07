@@ -1,5 +1,6 @@
 ---
 id: ref-glossary
+type: reference
 lang: fr
 modes: [roles]
 domaine: fondamentaux

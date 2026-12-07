@@ -6,11 +6,12 @@ import { Marked } from 'marked'
 export const MODES = ['roles', 'securite', 'grc'] as const
 export const LEVELS = ['debutant', 'intermediaire', 'avance'] as const
 export const RELEASES = ['S/4 on-prem', 'RISE', 'Public Cloud', 'ECC', 'GRC 12.0', 'BTP'] as const
-export const REQUIRED = ['id', 'lang', 'modes', 'domaine', 'titre', 'resume', 'mots_cles', 'niveau', 'releases', 'tcodes', 'objets', 'tables', 'liens_internes', 'sources', 'confiance', 'last_reviewed'] as const
+export const TYPES = ['procedure', 'reference', 'methode', 'modele'] as const
+export const REQUIRED = ['id', 'type', 'lang', 'modes', 'domaine', 'titre', 'resume', 'mots_cles', 'niveau', 'releases', 'tcodes', 'objets', 'tables', 'liens_internes', 'sources', 'confiance', 'last_reviewed'] as const
 
 export type Section = { id: string; title: string }
 export type Fiche = {
-  id: string; lang: string; modes: string[]; domaine: string; titre: string; resume: string
+  id: string; type: string; lang: string; modes: string[]; domaine: string; titre: string; resume: string
   mots_cles: string[]; niveau: string; releases: string[]; tcodes: string[]; objets: string[]; tables: string[]
   liens_internes: string[]; sources: string[]; confiance: 'lue' | 'recherche' | 'a-verifier'; last_reviewed: string
   html: string; text: string; file: string; body: string; sections: Section[]

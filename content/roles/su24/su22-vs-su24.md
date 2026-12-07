@@ -1,5 +1,6 @@
 ---
 id: su22-vs-su24
+type: procedure
 lang: fr
 modes: [roles]
 domaine: su24

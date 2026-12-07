@@ -1,5 +1,6 @@
 ---
 id: spaces
+type: procedure
 lang: fr
 modes: [roles]
 domaine: fiori

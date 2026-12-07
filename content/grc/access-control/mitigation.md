@@ -1,5 +1,6 @@
 ---
 id: mitigation
+type: procedure
 lang: fr
 modes: [grc]
 domaine: access-control

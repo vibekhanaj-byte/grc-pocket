@@ -1,5 +1,6 @@
 ---
 id: secu-audit-log-setup
+type: procedure
 lang: fr
 modes: [securite]
 domaine: journalisation

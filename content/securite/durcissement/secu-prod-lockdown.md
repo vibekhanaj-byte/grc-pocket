@@ -1,5 +1,6 @@
 ---
 id: secu-prod-lockdown
+type: procedure
 lang: fr
 modes: [securite]
 domaine: durcissement

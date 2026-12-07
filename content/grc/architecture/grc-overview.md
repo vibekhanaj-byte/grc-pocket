@@ -1,5 +1,6 @@
 ---
 id: grc-overview
+type: reference
 lang: fr
 modes: [grc]
 domaine: architecture

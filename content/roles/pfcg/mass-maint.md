@@ -1,5 +1,6 @@
 ---
 id: mass-maint
+type: procedure
 lang: fr
 modes: [roles]
 domaine: pfcg

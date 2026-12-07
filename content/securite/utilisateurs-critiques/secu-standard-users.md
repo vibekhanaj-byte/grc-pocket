@@ -1,5 +1,6 @@
 ---
 id: secu-standard-users
+type: procedure
 lang: fr
 modes: [securite]
 domaine: utilisateurs-critiques

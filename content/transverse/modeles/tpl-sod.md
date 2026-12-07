@@ -1,5 +1,6 @@
 ---
 id: tpl-sod
+type: modele
 lang: fr
 modes: [roles, grc]
 domaine: modeles
@@ -18,6 +19,12 @@ confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 
+## Contexte d’usage
+
+Une demande d’accès crée un conflit de séparation des tâches ; on présente les options au demandeur et à son responsable.
+
+## Texte FR
+
 ```template
 Bonjour,
 
@@ -31,4 +38,21 @@ Options :
 Merci de nous dire quelle option votre responsable approuve.
 
 Cordialement,
+```
+
+## Texte EN
+
+```template
+Hello,
+
+Before granting this access, we ran a risk analysis. Adding [ROLE] would let you both [FUNCTION A] and [FUNCTION B], which is a segregation-of-duties risk ([RISK ID], level [LEVEL]).
+
+Options:
+1. Another team member performs [FUNCTION B].
+2. Time-limited access with a compensating control approved by [CONTROL OWNER].
+3. Emergency (firefighter) access for a one-off task, with log review.
+
+Please tell us which option your manager approves.
+
+Kind regards,
 ```

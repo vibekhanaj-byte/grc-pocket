@@ -1,5 +1,6 @@
 ---
 id: tpl-done
+type: modele
 lang: fr
 modes: [roles]
 domaine: modeles
@@ -18,6 +19,12 @@ confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 
+## Contexte d’usage
+
+Clôture d’un ticket une fois l’autorisation ajoutée (rôle modifié ou transport importé).
+
+## Texte FR
+
 ```template
 Bonjour,
 
@@ -26,4 +33,16 @@ L’autorisation a été ajoutée via [rôle / transport]. Merci de vous déconn
 Si le problème persiste, répondez avec une nouvelle capture de SU53 et nous rouvrirons le ticket.
 
 Cordialement,
+```
+
+## Texte EN
+
+```template
+Hello,
+
+The authorization has been added via [role / transport]. Please log off and log on again (or refresh the launcher and clear the browser cache), then try again.
+
+If the problem persists, reply with a new SU53 screenshot and we will reopen the ticket.
+
+Kind regards,
 ```

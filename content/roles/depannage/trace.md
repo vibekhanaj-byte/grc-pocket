@@ -1,5 +1,6 @@
 ---
 id: trace
+type: procedure
 lang: fr
 modes: [roles]
 domaine: depannage

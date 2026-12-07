@@ -1,5 +1,6 @@
 ---
 id: fiori-debug
+type: procedure
 lang: fr
 modes: [roles]
 domaine: fiori

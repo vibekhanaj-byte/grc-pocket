@@ -1,5 +1,6 @@
 ---
 id: secu-tls-strust
+type: procedure
 lang: fr
 modes: [securite]
 domaine: communication

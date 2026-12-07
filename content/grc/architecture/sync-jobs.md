@@ -1,5 +1,6 @@
 ---
 id: sync-jobs
+type: procedure
 lang: fr
 modes: [grc]
 domaine: architecture

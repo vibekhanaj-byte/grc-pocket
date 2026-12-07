@@ -1,5 +1,6 @@
 ---
 id: arm-request
+type: procedure
 lang: fr
 modes: [grc]
 domaine: depannage

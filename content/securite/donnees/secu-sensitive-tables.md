@@ -1,5 +1,6 @@
 ---
 id: secu-sensitive-tables
+type: procedure
 lang: fr
 modes: [securite, roles]
 domaine: donnees

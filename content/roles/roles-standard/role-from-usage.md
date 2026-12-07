@@ -1,5 +1,6 @@
 ---
 id: role-from-usage
+type: procedure
 lang: fr
 modes: [roles]
 domaine: roles-standard

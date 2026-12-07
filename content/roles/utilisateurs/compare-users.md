@@ -1,5 +1,6 @@
 ---
 id: compare-users
+type: procedure
 lang: fr
 modes: [roles]
 domaine: utilisateurs

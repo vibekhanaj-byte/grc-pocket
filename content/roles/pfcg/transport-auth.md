@@ -1,5 +1,6 @@
 ---
 id: transport-auth
+type: procedure
 lang: fr
 modes: [roles]
 domaine: pfcg

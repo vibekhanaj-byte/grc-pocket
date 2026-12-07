@@ -1,5 +1,6 @@
 ---
 id: missing-auth
+type: procedure
 lang: fr
 modes: [roles]
 domaine: depannage
