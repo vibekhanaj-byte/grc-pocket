@@ -146,3 +146,8 @@ Niveau avant → après (sources) :
 Corrections (source qui contredit) : aucune.
 Nuance ajoutée (pas une contradiction) : les catalogues métier ont la forme `SAP_<domaine>_BC_…` (exemple lu), la fiche disait « SAP_BC_ par convention » ; le texte d'origine est conservé et complété.
 Nouvelle information issue d'une page lue : STAUTHTRACE/ST01 = trace de courte durée, dépendante du mandant et limitée au serveur d'application courant (fiche trace).
+
+### État de reprise (fin de session)
+- 102 fiches : 0 lue · 68 recherche · 34 à vérifier. Validate, build et 24 tests au vert. Dernier lot : V3 (commit 2d7f099), poussé sur main.
+- À vérifier restantes, par priorité de vérification web possible : su24-custom-tcode, missing-auth (SU53), who-has, app-fails, fiori-su24, connectors, arm-request, display-role, naming, role-design-principles, compare-users, critical, grc-rm-risk-assessment, su25-conversion (PDF), fiori-first-redesign, projet-greenfield-brownfield (sources communauté seulement), ref-actvt/ref-tables/ref-objects/ref-glossary/ref-params, et les 12 ws-*/tpl-* (méthode, pas de source SAP attendue).
+- Prochaine étape : poursuivre ces fiches avec Playwright (scripts/read-page.mjs), règle « absence ≠ erreur ».
