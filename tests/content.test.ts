@@ -30,7 +30,7 @@ describe('prototype migration loses nothing', () => {
   })
   it('template blocks keep their line breaks', () => {
     const f = fiches.find((x) => x.id === 'tpl-info')!
-    expect(f.html).toContain('class="tpl"'); expect(f.html).toMatch(/Hello,\n\nThanks/)
+    expect(f.html).toContain('class="tpl"'); expect(f.html).toMatch(/Bonjour,\n\nMerci/)
   })
   it('validation passes on the shipped content', () => { const r = validateAll(ROOT); expect(r.errors).toEqual([]) })
 })

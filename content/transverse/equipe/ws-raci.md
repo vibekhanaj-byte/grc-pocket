@@ -1,38 +1,31 @@
 ---
 id: ws-raci
-lang: en
-modes:
-  - roles
-  - grc
+lang: fr
+modes: [roles, grc]
 domaine: equipe
-titre: RACI for authorization management
-resume: 'Who decides, who builds, who checks.'
-mots_cles:
-  - raci
-  - responsibilities
-  - governance
-  - owner
-  - approver
+titre: "RACI de la gestion des autorisations"
+resume: "Qui décide, qui construit, qui contrôle."
+mots_cles: ["RACI", "gouvernance", "responsabilités", "contrôle interne", "autorisations"]
 niveau: intermediaire
-releases:
-  - S/4 on-prem
-  - RISE
+releases: [S/4 on-prem, RISE]
 tcodes: []
 objets: []
 tables: []
-liens_internes: []
+liens_internes: [ws-role-design, uar]
 sources: []
 confiance: a-verifier
+# À confirmer: contenu de méthode (aucune affirmation technique SAP) : pas de source SAP applicable
 last_reviewed: '2026-12-07'
 ---
-| Activity | Business owner | Security team | Internal control |
+
+| Activité | Responsable métier | Équipe sécurité | Contrôle interne |
 | --- | --- | --- | --- |
-| Define role content | A | R | C |
-| Build & test role | C | A/R | I |
-| Approve access request | A/R | C | I |
-| SoD ruleset | C | R | A |
-| Mitigating controls | A/R | C | C |
-| Access reviews | R | R (admin) | A |
+| Définir le contenu des rôles | A | R | C |
+| Construire et tester les rôles | C | A/R | I |
+| Approuver une demande d’accès | A/R | C | I |
+| Jeu de règles SoD | C | R | A |
+| Contrôles compensatoires | A/R | C | C |
+| Revues d’accès | R | R (administration) | A |
 
 > [!NOTE]
-> Sample split — align with your governance model.
+> Répartition d’exemple : alignez-la sur votre modèle de gouvernance. (R = réalise, A = rend compte, C = consulté, I = informé.)

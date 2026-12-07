@@ -1,44 +1,34 @@
 ---
 id: tpl-sod
-lang: en
-modes:
-  - roles
-  - grc
+lang: fr
+modes: [roles, grc]
 domaine: modeles
-titre: SoD conflict detected
-resume: Explain the risk without jargon.
-mots_cles:
-  - template
-  - sod
-  - conflict
-  - risk
-  - rejected
-  - mitigation
+titre: "Conflit de séparation des tâches détecté"
+resume: "Expliquer le risque sans jargon."
+mots_cles: ["modèle de message", "SoD", "conflit", "mitigation", "accès d'urgence"]
 niveau: intermediaire
-releases:
-  - S/4 on-prem
-  - RISE
+releases: [S/4 on-prem, RISE]
 tcodes: []
 objets: []
 tables: []
-liens_internes:
-  - ara-run
-  - mitigation
+liens_internes: [mitigation, ara-run, tpl-reject]
 sources: []
 confiance: a-verifier
+# À confirmer: modèle de message : aucune affirmation technique SAP, pas de source applicable
 last_reviewed: '2026-12-07'
 ---
+
 ```template
-Hello,
+Bonjour,
 
-Before granting this access we ran a risk analysis. Adding [ROLE] would allow you to both [FUNCTION A] and [FUNCTION B], which is a segregation-of-duties risk ([RISK ID], level [LEVEL]).
+Avant d’accorder cet accès, nous avons lancé une analyse de risques. Ajouter [RÔLE] vous permettrait à la fois de [FONCTION A] et de [FONCTION B], ce qui constitue un risque de séparation des tâches ([ID DU RISQUE], niveau [NIVEAU]).
 
-Options:
-1. Another team member performs [FUNCTION B].
-2. Time-limited access with a mitigating control approved by [CONTROL OWNER].
-3. Emergency (firefighter) access for a one-off task, with log review.
+Options :
+1. Un autre membre de l’équipe réalise [FONCTION B].
+2. Accès limité dans le temps, avec un contrôle compensatoire approuvé par [PROPRIÉTAIRE DU CONTRÔLE].
+3. Accès d’urgence (firefighter) pour une tâche ponctuelle, avec revue des journaux.
 
-Please let us know which option your manager approves.
+Merci de nous dire quelle option votre responsable approuve.
 
-Best regards,
+Cordialement,
 ```

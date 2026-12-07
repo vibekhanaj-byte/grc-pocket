@@ -1,38 +1,29 @@
 ---
 id: tpl-reject
-lang: en
-modes:
-  - roles
+lang: fr
+modes: [roles]
 domaine: modeles
-titre: Request rejected (policy)
-resume: 'Say no politely, offer the path.'
-mots_cles:
-  - template
-  - rejected
-  - not
-  - allowed
-  - policy
-  - sap_all
-  - debug
-  - production
+titre: "Demande refusée (politique)"
+resume: "Refuser poliment et proposer une voie."
+mots_cles: ["modèle de message", "refus", "politique", "accès d'urgence", "critique"]
 niveau: intermediaire
-releases:
-  - S/4 on-prem
-  - RISE
+releases: [S/4 on-prem, RISE]
 tcodes: []
 objets: []
 tables: []
-liens_internes: []
+liens_internes: [tpl-sod, critical]
 sources: []
 confiance: a-verifier
+# À confirmer: modèle de message : aucune affirmation technique SAP, pas de source applicable
 last_reviewed: '2026-12-07'
 ---
+
 ```template
-Hello,
+Bonjour,
 
-We can't grant [ACCESS] in production because it is classified as critical under our authorization policy ([reason, e.g. allows changing data in debug]).
+Nous ne pouvons pas accorder [ACCÈS] en production, car il est classé critique par notre politique d’autorisation ([raison, par exemple : permet de modifier des données en débogage]).
 
-If you need it for an urgent fix, please request emergency (firefighter) access, which is time-limited and logged. For ongoing needs, we can review your requirement with your manager and the role owner.
+Si vous en avez besoin pour une correction urgente, demandez un accès d’urgence (firefighter), limité dans le temps et journalisé. Pour un besoin durable, nous pouvons étudier votre demande avec votre responsable et le propriétaire du rôle.
 
-Best regards,
+Cordialement,
 ```

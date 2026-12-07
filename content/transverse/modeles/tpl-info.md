@@ -1,39 +1,32 @@
 ---
 id: tpl-info
-lang: en
-modes:
-  - roles
+lang: fr
+modes: [roles]
 domaine: modeles
-titre: Need more information
-resume: Ask for exactly what you need.
-mots_cles:
-  - template
-  - reply
-  - more
-  - info
-  - su53
-  - screenshot
+titre: "Informations complémentaires nécessaires"
+resume: "Demander exactement ce qu’il vous faut."
+mots_cles: ["modèle de message", "informations", "SU53", "diagnostic"]
 niveau: intermediaire
-releases:
-  - S/4 on-prem
-  - RISE
+releases: [S/4 on-prem, RISE]
 tcodes: []
 objets: []
 tables: []
-liens_internes: []
+liens_internes: [missing-auth, tpl-done]
 sources: []
 confiance: a-verifier
+# À confirmer: modèle de message : aucune affirmation technique SAP, pas de source applicable
 last_reviewed: '2026-12-07'
 ---
+
 ```template
-Hello,
+Bonjour,
 
-Thanks for your request. To analyse the authorization issue, please:
-1. Reproduce the error.
-2. Immediately after, enter /nSU53 in the command field and send us a screenshot.
-3. Tell us the transaction or Fiori app name, the system/client, and what you were trying to do (e.g. create, change, display) and for which company code/plant.
+Merci pour votre demande. Pour analyser le problème d’autorisation, merci de :
+1. Reproduire l’erreur.
+2. Juste après, saisir /nSU53 dans le champ de commande et nous envoyer une capture d’écran.
+3. Nous indiquer la transaction ou l’application Fiori, le système et le mandant, ce que vous vouliez faire (créer, modifier, afficher) et pour quelle société ou division.
 
-As soon as we have this, we'll analyse and come back to you.
+Dès réception, nous analyserons et reviendrons vers vous.
 
-Best regards,
+Cordialement,
 ```

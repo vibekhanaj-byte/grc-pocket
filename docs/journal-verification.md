@@ -7,6 +7,8 @@
 ## Questions pour moi
 - Les fiches de référence (ref-actvt, ref-objects, ref-tables, ref-glossary, ref-check-flow, critical) sont des tableaux : je les ai traduites en français sans imposer les 6 sections (procédure, pièges). Dis-moi si tu veux les convertir quand même.
 
+- Les 12 fiches de méthode (ws-*, tpl-*) sont en « À vérifier » faute de source SAP applicable. Veux-tu un niveau « méthode » (sans source SAP attendue) pour ne pas les compter parmi les fiches à vérifier ?
+
 ## Lots
 
 ### Lot V1 — fiches B2 Sécurité restantes (7) + HANA/BTP (2)
@@ -116,3 +118,12 @@ Corrections (source qui contredit) : aucune.
 Points non confirmés (conservés) : V_KNA1_VKO/V_KNA1_BRG/M_LFM1_EKO ; limite de B_BUPA_FDG à la transaction BP ; effet de #NOT_REQUIRED (documentation ABAP citée) ; S_SERVICE et /IWFND/V4_ADMIN pour RAP ; HRP1000/HRP1001 ; correspondances ECC→BP détaillées ; ratios FUE à revérifier dans le guide en vigueur.
 
 Sources illisibles : blogs SAP Community cités par s4-bp-auth, sap-br-roles, role-from-usage (HTTP 403) ; PDF de la liste de simplification, de la conversion (CONV_OP2025.pdf) et des guides RISE non lus.
+
+### Lot R6 — réécriture FR : ateliers, équipe, modèles de message (12 fiches)
+Niveau avant → après : toutes restent « à vérifier » : ce sont des contenus de méthode (questions, ordre du jour, RACI, plan d'intégration, modèles de messages) sans affirmation technique SAP ; aucune source SAP ne s'applique. Traduction en français uniquement. Seule exception conceptuelle : `ws-sod` (remédier / mitiger) est cohérente avec l'aide « Mitigating Controls » lue.
+
+Corrections (source qui contredit) : aucune. Points non confirmés : sans objet (méthode).
+
+Test modifié : le modèle testé commence désormais par « Bonjour, Merci » (version française).
+
+Question pour toi (voir plus haut) : faut-il un quatrième niveau « méthode » (sans source SAP attendue) pour ne pas compter ces 12 fiches parmi les « À vérifier » ?

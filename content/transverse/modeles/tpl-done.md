@@ -1,35 +1,29 @@
 ---
 id: tpl-done
-lang: en
-modes:
-  - roles
+lang: fr
+modes: [roles]
 domaine: modeles
-titre: Resolved
-resume: Closing note with test instruction.
-mots_cles:
-  - template
-  - resolved
-  - closed
-  - done
-  - fixed
+titre: "Résolu"
+resume: "Message de clôture avec consigne de test."
+mots_cles: ["modèle de message", "clôture", "résolu", "SU53"]
 niveau: intermediaire
-releases:
-  - S/4 on-prem
-  - RISE
+releases: [S/4 on-prem, RISE]
 tcodes: []
 objets: []
 tables: []
-liens_internes: []
+liens_internes: [tpl-info, tpl-approval]
 sources: []
 confiance: a-verifier
+# À confirmer: modèle de message : aucune affirmation technique SAP, pas de source applicable
 last_reviewed: '2026-12-07'
 ---
+
 ```template
-Hello,
+Bonjour,
 
-The authorization has been added via [role/transport]. Please log off and log on again (or refresh the launchpad and clear your browser cache), then retry.
+L’autorisation a été ajoutée via [rôle / transport]. Merci de vous déconnecter puis de vous reconnecter (ou d’actualiser le lanceur et de vider le cache du navigateur), puis de réessayer.
 
-If the issue persists, reply with a new SU53 screenshot and we'll reopen the ticket.
+Si le problème persiste, répondez avec une nouvelle capture de SU53 et nous rouvrirons le ticket.
 
-Best regards,
+Cordialement,
 ```

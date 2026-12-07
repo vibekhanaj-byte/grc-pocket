@@ -1,36 +1,29 @@
 ---
 id: ws-questions
-lang: en
-modes:
-  - roles
-  - grc
+lang: fr
+modes: [roles, grc]
 domaine: ateliers
-titre: Discovery questions for business owners
-resume: Questions that surface the real requirements.
-mots_cles:
-  - questions
-  - workshop
-  - business
-  - requirements
-  - interview
+titre: "Questions de découverte pour les responsables métier"
+resume: "Les questions qui font apparaître les vrais besoins."
+mots_cles: ["atelier", "questions", "responsable métier", "besoins", "rôles"]
 niveau: intermediaire
-releases:
-  - S/4 on-prem
-  - RISE
+releases: [S/4 on-prem, RISE]
 tcodes: []
 objets: []
 tables: []
-liens_internes: []
+liens_internes: [ws-role-design, ws-sod]
 sources: []
 confiance: a-verifier
+# À confirmer: contenu de méthode (aucune affirmation technique SAP) : pas de source SAP applicable
 last_reviewed: '2026-12-07'
 ---
--   Which tasks does this job do daily / monthly / at year-end?
--   Which company codes, plants, sales orgs, cost centers are in scope?
--   Who needs to **create**, who only **displays**, who **approves/releases**?
--   Which tasks must never be done by the same person?
--   Are there temporary needs (closing, audits, projects)? → time-limited access or firefighter.
--   Which reports do you really use? (Usage data beats memory.)
--   Fiori, GUI, or both? Mobile use?
--   Who owns this role and approves future changes?
--   Any regulatory constraints (SOX, GDPR, local law)?
+
+- Quelles tâches ce poste réalise-t-il chaque jour, chaque mois, à la clôture annuelle ?
+- Quelles sociétés, divisions, organisations commerciales, centres de coûts sont concernés ?
+- Qui doit **créer**, qui doit seulement **consulter**, qui **approuve ou libère** ?
+- Quelles tâches ne doivent jamais être faites par la même personne ?
+- Y a-t-il des besoins temporaires (clôture, audits, projets) ? → accès limité dans le temps ou accès d’urgence.
+- Quels rapports utilisez-vous vraiment ? (Les données d’usage valent mieux que la mémoire.)
+- Fiori, SAP GUI, ou les deux ? Usage mobile ?
+- Qui est propriétaire de ce rôle et approuve les changements futurs ?
+- Y a-t-il des contraintes réglementaires (SOX, RGPD, droit local) ?

@@ -1,38 +1,30 @@
 ---
 id: ws-role-design
-lang: en
-modes:
-  - roles
-  - grc
+lang: fr
+modes: [roles, grc]
 domaine: ateliers
-titre: Role design workshop – 2-hour agenda
-resume: 'Run it like a pro, leave with decisions.'
-mots_cles:
-  - workshop
-  - agenda
-  - role
-  - design
-  - business
-  - discovery
+titre: "Atelier de conception de rôles : ordre du jour de 2 heures"
+resume: "Mener l’atelier proprement et repartir avec des décisions."
+mots_cles: ["atelier", "conception de rôles", "ordre du jour", "SoD", "matrice"]
 niveau: intermediaire
-releases:
-  - S/4 on-prem
-  - RISE
+releases: [S/4 on-prem, RISE]
 tcodes: []
 objets: []
 tables: []
-liens_internes: []
+liens_internes: [ws-questions, ws-sod, role-design-principles]
 sources: []
 confiance: a-verifier
+# À confirmer: contenu de méthode (aucune affirmation technique SAP) : pas de source SAP applicable
 last_reviewed: '2026-12-07'
 ---
-1.  **10'** Purpose, scope, decisions expected today.
-2.  **15'** Authorization concept in 5 slides: roles, org levels, SoD, Fiori vs GUI.
-3.  **40'** Walk the process (e.g. Procure-to-Pay): tasks per job, who does what, in which org units.
-4.  **20'** Map tasks → candidate roles (task-based singles, job composites).
-5.  **20'** SoD review of the proposed jobs: conflicts, who will own mitigations.
-6.  **15'** Decisions, open points, owners, next dates.
 
-**Bring:** process list, current role catalogue, org structure, SoD ruleset extract, user list per job.
+1. **10 min** : objectif, périmètre, décisions attendues aujourd’hui.
+2. **15 min** : le concept d’autorisation en 5 diapositives : rôles, niveaux organisationnels, séparation des tâches, Fiori contre SAP GUI.
+3. **40 min** : parcourir le processus (par exemple Procure-to-Pay) : tâches par poste, qui fait quoi, dans quelles unités organisationnelles.
+4. **20 min** : rattacher les tâches à des rôles candidats (rôles simples par tâche, composites par poste).
+5. **20 min** : revue de séparation des tâches des postes proposés : conflits, qui portera les mitigations.
+6. **15 min** : décisions, points ouverts, responsables, prochaines dates.
 
-**Leave with:** job-to-role matrix draft, list of conflicts and owners, sign-off date.
+**À apporter :** liste des processus, catalogue de rôles actuel, structure organisationnelle, extrait du jeu de règles SoD, liste des utilisateurs par poste.
+
+**À emporter :** projet de matrice poste → rôle, liste des conflits et de leurs responsables, date de validation.
