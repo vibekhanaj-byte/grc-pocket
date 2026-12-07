@@ -1,0 +1,155 @@
+[
+{ "id": "t-sapgui-auth", "titre": "Message « pas d’autorisation » dans SAP GUI", "resume": "Du message d’erreur au rôle à corriger.", "modes": ["roles"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "L’utilisateur peut-il reproduire l’erreur maintenant ?", "o": [["Oui", "q2"], ["Non, c’était ponctuel", "r_nolog"]] },
+    "q2": { "q": "Avez-vous une capture de SU53 prise juste après l’erreur ?", "o": [["Oui", "q3"], ["Non", "r_su53"]] },
+    "q3": { "q": "SU53 montre-t-il un objet, des champs et des valeurs manquants ?", "o": [["Oui, c’est clair", "r_fix"], ["Non, vide ou peu lisible", "r_trace"]] },
+    "r_nolog": { "r": "Sans reproduction, rien n’est prouvable. Demandez à l’utilisateur de refaire l’action et d’envoyer la capture ; sinon fermez le ticket en notant l’absence d’éléments.", "fiches": ["missing-auth", "tpl-info"], "tcodes": ["SU53"] },
+    "r_su53": { "r": "Demandez à l’utilisateur de reproduire l’erreur, puis de saisir /nSU53 aussitôt après et de joindre la capture. Le modèle de message est prêt.", "fiches": ["tpl-info", "missing-auth"], "tcodes": ["SU53"] },
+    "r_fix": { "r": "Repérez l’objet et la valeur manquante, trouvez le rôle qui doit porter l’autorisation, corrigez-le en développement puis transportez. Vérifiez la séparation des tâches avant d’ajouter.", "fiches": ["missing-auth", "role-not-working", "su24"], "tcodes": ["SU53", "PFCG"] },
+    "r_trace": { "r": "Lancez une trace d’autorisation pendant que l’utilisateur reproduit l’action, puis lisez les contrôles en échec (RC 4 ou 12).", "fiches": ["trace", "missing-auth"], "tcodes": ["STAUTHTRACE"] }
+  } },
+{ "id": "t-fiori-app", "titre": "Tuile ou application Fiori en échec", "resume": "Tuile absente, ou application qui ne s’ouvre pas.", "modes": ["roles"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "La tuile est-elle visible dans le lanceur ?", "o": [["Non, elle manque", "q2"], ["Oui, mais l’application échoue", "q3"]] },
+    "q2": { "q": "Après avoir vidé le cache du navigateur et rouvert une session, la tuile manque-t-elle encore ?", "o": [["Elle apparaît", "r_cache"], ["Toujours absente", "r_tile"]] },
+    "q3": { "q": "L’erreur est-elle un refus d’autorisation (403) ou une erreur technique de service ?", "o": [["Refus / 403", "r_403"], ["Service introuvable ou erreur", "r_odata"], ["Je ne sais pas", "r_debug"]] },
+    "r_cache": { "r": "Il s’agissait d’un cache. Expliquez à l’utilisateur ; si cela se répète après un changement de rôle, consultez la fiche sur les caches.", "fiches": ["caches", "tpl-fiori"], "tcodes": [] },
+    "r_tile": { "r": "Vérifiez que le catalogue et l’espace/page contenant la tuile sont bien affectés par un rôle de l’utilisateur.", "fiches": ["tile-missing", "catalogs", "spaces"], "tcodes": ["PFCG"] },
+    "r_403": { "r": "Cherchez le contrôle en échec : trace d’autorisation, puis valeurs par défaut de l’application dans SU24 et rôle porteur.", "fiches": ["app-fails", "trace", "fiori-su24"], "tcodes": ["STAUTHTRACE"] },
+    "r_odata": { "r": "Vérifiez que le service OData de l’application est activé, puis lisez le journal d’erreurs de la passerelle.", "fiches": ["odata-activate", "app-fails"], "tcodes": ["/IWFND/MAINT_SERVICE", "/IWFND/ERROR_LOG"] },
+    "r_debug": { "r": "Ouvrez la boîte à outils de débogage du navigateur (onglet Réseau) pour voir la requête en échec et son code HTTP.", "fiches": ["fiori-debug", "app-fails"], "tcodes": [] }
+  } },
+{ "id": "t-role-not-working", "titre": "Rôle affecté mais l’utilisateur ne peut toujours pas agir", "resume": "Les causes possibles, de la plus simple à la plus rare.", "modes": ["roles"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "L’utilisateur s’est-il reconnecté depuis l’affectation du rôle ?", "o": [["Non", "r_relog"], ["Oui", "q2"]] },
+    "q2": { "q": "Le rôle est-il généré (profil généré) et la période de validité de l’affectation en cours ?", "o": [["Je ne sais pas / non", "r_gen"], ["Oui", "q3"]] },
+    "q3": { "q": "L’erreur concerne-t-elle une valeur organisationnelle (société, division…) ?", "o": [["Oui", "r_org"], ["Non, un objet entier manque", "r_obj"]] },
+    "r_relog": { "r": "Le tampon d’autorisations se construit à la connexion : demandez une déconnexion puis une reconnexion avant toute autre analyse.", "fiches": ["role-not-working", "tpl-done"], "tcodes": ["SU56"] },
+    "r_gen": { "r": "Vérifiez dans PFCG que le profil est généré et que les dates de validité de l’affectation sont valides, puis réalisez la comparaison utilisateur si nécessaire.", "fiches": ["role-not-working", "pfcg-single"], "tcodes": ["PFCG", "PFUD"] },
+    "r_org": { "r": "Comparez la valeur du niveau organisationnel dans le rôle à celle demandée par le contrôle (SU53). Un rôle dérivé peut porter une autre valeur.", "fiches": ["derived", "missing-auth"], "tcodes": ["SU53", "PFCG"] },
+    "r_obj": { "r": "Lancez une trace pour voir tous les contrôles, pas seulement le dernier, puis complétez le rôle porteur.", "fiches": ["trace", "su24"], "tcodes": ["STAUTHTRACE", "SU24"] }
+  } },
+{ "id": "t-who-has", "titre": "Qui a accès à telle transaction ou valeur ?", "resume": "Choisir l’outil de recherche selon la question.", "modes": ["roles", "securite"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "Que cherchez-vous ?", "o": [["Les utilisateurs d’un rôle", "r_role"], ["Les utilisateurs ayant une transaction ou un objet", "r_obj"], ["Les droits d’un seul utilisateur", "r_user"], ["Comparer deux utilisateurs", "r_cmp"]] },
+    "r_role": { "r": "Utilisez la recherche des utilisateurs par rôle dans SUIM.", "fiches": ["who-has"], "tcodes": ["SUIM"] },
+    "r_obj": { "r": "Utilisez la recherche d’utilisateurs par valeur d’autorisation (objet, champ, valeur) dans SUIM ; pour une transaction, cherchez l’objet S_TCODE avec la valeur de champ TCD.", "fiches": ["who-has", "ref-check-flow"], "tcodes": ["SUIM"] },
+    "r_user": { "r": "Affichez l’utilisateur (SU01) et ses rôles, ou le tampon d’autorisations de la session (SU56).", "fiches": ["who-has"], "tcodes": ["SU01", "SU56"] },
+    "r_cmp": { "r": "Utilisez la comparaison d’utilisateurs (rôles et profils).", "fiches": ["compare-users"], "tcodes": ["SUIM"] }
+  } },
+{ "id": "t-rfc-auth", "titre": "Appel RFC refusé", "resume": "Distinguer un refus d’autorisation d’un problème de connexion.", "modes": ["roles", "securite"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "L’appelant arrive-t-il à ouvrir la connexion (le test de connexion de la destination fonctionne) ?", "o": [["Oui", "q2"], ["Non", "r_conn"]] },
+    "q2": { "q": "Le message parle-t-il d’une autorisation manquante pour l’utilisateur de la destination ?", "o": [["Oui", "r_auth"], ["Non, autre message", "r_log"]] },
+    "r_conn": { "r": "Problème de destination ou de réseau avant l’autorisation : vérifiez la destination RFC, ses certificats et la passerelle.", "fiches": ["secu-rfc-hardening", "secu-gateway-acl", "secu-tls-strust"], "tcodes": ["SM59", "SMGW"] },
+    "r_auth": { "r": "Lancez une trace côté système appelé pendant l’appel : cherchez le contrôle S_RFC (groupe de fonctions) ou S_RFCACL en échec, puis corrigez l’utilisateur de la destination, pas un utilisateur de dialogue.", "fiches": ["rfc-auth", "trace", "secu-trusted-rfc"], "tcodes": ["STAUTHTRACE"] },
+    "r_log": { "r": "Consultez le journal système et les journaux d’application pour le détail de l’erreur.", "fiches": ["rfc-auth", "secu-audit-log-setup"], "tcodes": ["SM21", "SLG1"] }
+  } },
+{ "id": "t-modify-role", "titre": "Modifier un rôle : où faire le changement ?", "resume": "Rôle simple, composite ou dérivé : choisir le bon niveau.", "modes": ["roles"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "Le rôle à modifier est-il un rôle dérivé ?", "o": [["Oui", "r_derived"], ["Non", "q2"]] },
+    "q2": { "q": "Le rôle est-il un rôle composite ?", "o": [["Oui", "r_comp"], ["Non, rôle simple", "q3"]] },
+    "q3": { "q": "Le changement touche-t-il de nombreux rôles à la fois ?", "o": [["Oui", "r_mass"], ["Non", "r_single"]] },
+    "r_derived": { "r": "Modifiez le rôle parent (les menus et objets suivent) ; les valeurs organisationnelles se règlent dans le rôle dérivé.", "fiches": ["derived", "pfcg-single"], "tcodes": ["PFCG"] },
+    "r_comp": { "r": "Un rôle composite ne porte pas d’autorisations propres : modifiez le rôle simple concerné ou la liste de rôles du composite.", "fiches": ["composite", "pfcg-single"], "tcodes": ["PFCG"] },
+    "r_mass": { "r": "Utilisez la maintenance en masse plutôt que de répéter la modification rôle par rôle ; testez sur un rôle d’abord.", "fiches": ["mass-maint", "transport-auth"], "tcodes": ["PFCG"] },
+    "r_single": { "r": "Modifiez le rôle en développement, générez le profil, puis transportez le rôle et vérifiez après import.", "fiches": ["pfcg-single", "role-transport", "transport-auth"], "tcodes": ["PFCG"] }
+  } },
+{ "id": "t-new-service", "titre": "Nouvelle application ou nouveau service à exposer", "resume": "Activer, rattacher au lanceur, autoriser.", "modes": ["roles"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "Le service OData de l’application est-il activé sur la passerelle ?", "o": [["Non / je ne sais pas", "r_odata"], ["Oui", "q2"]] },
+    "q2": { "q": "La tuile existe-t-elle dans un catalogue et un espace/page affectés à un rôle ?", "o": [["Non", "r_tile"], ["Oui", "r_auth"]] },
+    "r_odata": { "r": "Activez le service dans la maintenance des services de la passerelle, puis revenez à cet arbre.", "fiches": ["odata-activate"], "tcodes": ["/IWFND/MAINT_SERVICE"] },
+    "r_tile": { "r": "Ajoutez la tuile au catalogue, puis le catalogue et l’espace au rôle ; videz ensuite les caches avant de tester.", "fiches": ["add-tile", "catalogs", "spaces", "caches"], "tcodes": ["PFCG"] },
+    "r_auth": { "r": "Vérifiez les valeurs par défaut d’autorisation de l’application (SU24) puis testez avec un utilisateur de test.", "fiches": ["fiori-su24", "su24", "ws-uat"], "tcodes": ["SU24"] }
+  } },
+{ "id": "t-critical-account", "titre": "Compte critique à contrôler", "resume": "Standard, technique, très large ou inactif.", "modes": ["securite"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "De quel type de compte s’agit-il ?", "o": [["Utilisateur standard livré par SAP", "r_std"], ["Compte technique ou de service", "r_tech"], ["Compte avec droits très larges (SAP_ALL…)", "r_all"], ["Compte qui ne se connecte plus", "r_inactive"]] },
+    "r_std": { "r": "Vérifiez les mots de passe par défaut et le verrouillage des comptes standard dans tous les mandants.", "fiches": ["secu-standard-users", "user-types"], "tcodes": [] },
+    "r_tech": { "r": "Exigez un propriétaire, un type d’utilisateur adapté (pas de dialogue) et des droits minimaux.", "fiches": ["secu-technical-users", "user-types"], "tcodes": ["SU01"] },
+    "r_all": { "r": "Listez les détenteurs, justifiez ou retirez ; surveillez-les dans le journal d’audit.", "fiches": ["secu-sap-all-review", "critical"], "tcodes": ["SUIM"] },
+    "r_inactive": { "r": "Détectez les comptes inactifs, verrouillez puis supprimez selon une règle documentée.", "fiches": ["secu-inactive-users", "locked"], "tcodes": ["SUIM"] }
+  } },
+{ "id": "t-interface-hardening", "titre": "Interface à durcir", "resume": "RFC, passerelle, services web, certificats.", "modes": ["securite"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "Quelle surface d’attaque examinez-vous ?", "o": [["Appels RFC entrants", "r_rfc"], ["Passerelle RFC (réseau)", "r_gw"], ["Services web (ICF)", "r_icf"], ["Certificats / chiffrement", "r_tls"], ["Relation de confiance entre systèmes", "r_trust"]] },
+    "r_rfc": { "r": "Contrôlez S_RFC, les destinations et les utilisateurs techniques derrière elles.", "fiches": ["secu-rfc-hardening", "rfc-auth"], "tcodes": ["SM59"] },
+    "r_gw": { "r": "Revoyez les fichiers de contrôle d’accès de la passerelle (secinfo, reginfo).", "fiches": ["secu-gateway-acl"], "tcodes": ["SMGW"] },
+    "r_icf": { "r": "Désactivez les services ICF inutiles et vérifiez ceux exposés.", "fiches": ["secu-icf-services"], "tcodes": ["SICF"] },
+    "r_tls": { "r": "Contrôlez les certificats dans STRUST et les paramètres de chiffrement du serveur d’applications.", "fiches": ["secu-tls-strust"], "tcodes": ["STRUST", "SMICM"] },
+    "r_trust": { "r": "Auditez les relations de confiance et les droits S_RFCACL.", "fiches": ["secu-trusted-rfc"], "tcodes": ["SM59"] }
+  } },
+{ "id": "t-audit-evidence", "titre": "Que consigner et prouver à l’audit ?", "resume": "Journaux, historique des modifications, preuves.", "modes": ["securite", "grc"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "Que doit-on démontrer ?", "o": [["Qui a fait quoi dans le système", "r_log"], ["Qui a modifié un utilisateur ou un rôle", "r_chg"], ["Qui a lu des données sensibles", "r_ral"], ["Un dossier complet pour l’auditeur", "r_dossier"]] },
+    "r_log": { "r": "Configurez et exploitez le journal d’audit de sécurité.", "fiches": ["secu-audit-log-setup", "ref-audit-log"], "tcodes": ["RSAU_CONFIG", "RSAU_READ_LOG"] },
+    "r_chg": { "r": "Utilisez les documents de modification des utilisateurs, rôles et profils.", "fiches": ["secu-change-documents"], "tcodes": ["SUIM"] },
+    "r_ral": { "r": "Activez la journalisation des accès en lecture pour les champs sensibles.", "fiches": ["secu-read-access-logging", "secu-sensitive-tables"], "tcodes": [] },
+    "r_dossier": { "r": "Constituez le dossier de preuves : périmètre, date, extraction, reproductibilité.", "fiches": ["secu-audit-evidence", "ws-uat"], "tcodes": [] }
+  } },
+{ "id": "t-login-password", "titre": "Problème de connexion ou de mot de passe", "resume": "Verrouillage, politique de mot de passe, comptes standard.", "modes": ["securite", "roles"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "Quelle est la situation ?", "o": [["Un utilisateur est verrouillé", "r_locked"], ["Définir ou revoir la politique de mot de passe", "r_policy"], ["Mots de passe par défaut de comptes standard", "r_std"]] },
+    "r_locked": { "r": "Identifiez la cause du verrou (échecs de connexion ou verrou administrateur) avant de déverrouiller.", "fiches": ["locked", "secu-password-policy"], "tcodes": ["SU01"] },
+    "r_policy": { "r": "Vérifiez les paramètres login/* avec RZ11 ; les valeurs par défaut varient selon la release.", "fiches": ["secu-password-policy", "ref-params"], "tcodes": ["RZ11"] },
+    "r_std": { "r": "Contrôlez SAP*, DDIC, EARLYWATCH dans chaque mandant.", "fiches": ["secu-standard-users"], "tcodes": [] }
+  } },
+{ "id": "t-custom-code", "titre": "Code spécifique et sécurité", "resume": "Analyser et protéger le code développé en interne.", "modes": ["securite"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "Que voulez-vous faire ?", "o": [["Détecter des failles dans le code existant", "r_scan"], ["Vérifier les contrôles d’autorisation du code", "r_chk"]] },
+    "r_scan": { "r": "Utilisez l’analyse ATC / Code Inspector pour les contrôles de sécurité.", "fiches": ["secu-code-scanner"], "tcodes": [] },
+    "r_chk": { "r": "Vérifiez la présence d’AUTHORITY-CHECK, l’usage de CALL TRANSACTION et les droits S_DEVELOP.", "fiches": ["secu-custom-code-auth", "su24-custom-tcode"], "tcodes": ["SU24"] }
+  } },
+{ "id": "t-cloud-db", "titre": "Cloud et base de données", "resume": "BTP ou HANA : où se gèrent les droits ?", "modes": ["securite"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "Quel composant ?", "o": [["SAP BTP (applications cloud)", "r_btp"], ["Base de données SAP HANA", "r_hana"]] },
+    "r_btp": { "r": "Les droits passent par rôles, collections de rôles et le fournisseur d’identité.", "fiches": ["secu-btp-role-collections"], "tcodes": [] },
+    "r_hana": { "r": "Utilisateurs, rôles et privilèges se gèrent au niveau de la base ; limitez les privilèges larges.", "fiches": ["secu-hana-privileges"], "tcodes": [] }
+  } },
+{ "id": "t-prod-notes", "titre": "Sécuriser la production et suivre les notes", "resume": "Options de verrouillage et traitement des notes de sécurité.", "modes": ["securite"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "Que traitez-vous ?", "o": [["Une note de sécurité SAP à évaluer", "r_note"], ["Verrouiller la production contre les modifications", "r_lock"]] },
+    "r_note": { "r": "Suivez le processus : évaluer, tester, transporter, documenter.", "fiches": ["secu-security-notes"], "tcodes": [] },
+    "r_lock": { "r": "Passez en revue les options de client et de système qui protègent la production.", "fiches": ["secu-prod-lockdown", "ref-params"], "tcodes": ["RZ11"] }
+  } },
+{ "id": "t-grc-request", "titre": "Demande d’accès GRC bloquée ou non provisionnée", "resume": "Où chercher quand une demande reste en suspens.", "modes": ["grc"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "Où la demande est-elle bloquée ?", "o": [["Pas d’approbateur / étape introuvable", "r_msmp"], ["Approuvée mais accès non créé", "r_prov"], ["Erreur de workflow", "r_wf"], ["Données incohérentes", "r_sync"]] },
+    "r_msmp": { "r": "Contrôlez la configuration MSMP : processus, étapes et règles d’agent.", "fiches": ["msmp", "arm-request"], "tcodes": [] },
+    "r_prov": { "r": "Vérifiez le connecteur vers le système cible et ses journaux de provisionnement.", "fiches": ["connectors", "arm-request"], "tcodes": ["SM59"] },
+    "r_wf": { "r": "Lisez le journal de workflow et le journal d’application.", "fiches": ["arm-request", "msmp"], "tcodes": ["SWI1", "SLG1"] },
+    "r_sync": { "r": "Les travaux de synchronisation conditionnent les données de l’analyse : contrôlez leur dernière exécution.", "fiches": ["sync-jobs", "connectors"], "tcodes": ["SM37"] }
+  } },
+{ "id": "t-grc-analysis", "titre": "Résultat d’analyse de risques surprenant", "resume": "Faux positifs, risque absent, utilisateurs manquants.", "modes": ["grc"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "Que constatez-vous ?", "o": [["Aucun risque alors qu’il devrait y en avoir", "r_data"], ["Trop de risques", "r_rules"], ["Je ne sais pas lire le résultat", "r_read"]] },
+    "r_data": { "r": "Vérifiez d’abord que les données d’autorisation sont synchronisées, puis que le jeu de règles est actif.", "fiches": ["sync-jobs", "ruleset", "ara-run"], "tcodes": [] },
+    "r_rules": { "r": "Revoyez la granularité des fonctions et des permissions du jeu de règles.", "fiches": ["ruleset", "ara-run"], "tcodes": [] },
+    "r_read": { "r": "Lancez l’analyse et lisez le résultat risque par risque.", "fiches": ["ara-run", "ruleset"], "tcodes": [] }
+  } },
+{ "id": "t-sod-conflict", "titre": "Conflit de séparation des tâches à traiter", "resume": "Remédier, redessiner ou mitiger.", "modes": ["grc", "roles"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "L’utilisateur a-t-il réellement besoin des deux accès ?", "o": [["Non", "r_remove"], ["Oui, de façon permanente", "q2"], ["Oui, ponctuellement", "r_ff"]] },
+    "q2": { "q": "Le conflit vient-il d’un rôle trop large ?", "o": [["Oui", "r_redesign"], ["Non, les rôles sont justes", "r_mit"]] },
+    "r_remove": { "r": "Retirez l’accès superflu : c’est la remédiation, la meilleure option.", "fiches": ["ara-run", "tpl-sod"], "tcodes": [] },
+    "r_redesign": { "r": "Redessinez le rôle pour séparer les fonctions, puis relancez l’analyse.", "fiches": ["role-design-principles", "ws-role-design"], "tcodes": ["PFCG"] },
+    "r_mit": { "r": "Mitigez : contrôle compensatoire nommé, avec moniteur, fréquence et preuve.", "fiches": ["mitigation", "ws-sod"], "tcodes": [] },
+    "r_ff": { "r": "Un accès d’urgence (firefighter) limité dans le temps et journalisé convient au besoin ponctuel.", "fiches": ["eam", "tpl-sod"], "tcodes": [] }
+  } },
+{ "id": "t-grc-modules", "titre": "Quel module GRC pour quel besoin ?", "resume": "Contrôle d’accès, contrôles de processus, gestion des risques.", "modes": ["grc"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "Quel est le besoin principal ?", "o": [["Accès, rôles, séparation des tâches", "r_ac"], ["Tester des contrôles métier", "r_pc"], ["Évaluer et suivre des risques", "r_rm"], ["Passer au cloud", "r_cloud"]] },
+    "r_ac": { "r": "Contrôle d’accès : analyse de risques, demandes d’accès, cycle de vie des rôles, accès d’urgence, revue des accès.", "fiches": ["grc-overview", "ara-run", "brm", "eam", "uar"], "tcodes": [] },
+    "r_pc": { "r": "Contrôle des processus : tests et suivi des contrôles.", "fiches": ["grc-pc-overview", "grc-pc-control-testing"], "tcodes": [] },
+    "r_rm": { "r": "Gestion des risques : évaluation et suivi.", "fiches": ["grc-rm-overview", "grc-rm-risk-assessment"], "tcodes": [] },
+    "r_cloud": { "r": "Comparez avec l’offre cloud et préparez la migration.", "fiches": ["grc-cloud-iag-overview", "grc-iag-migration"], "tcodes": [] }
+  } },
+{ "id": "t-access-review", "titre": "Préparer une revue des accès", "resume": "Campagne périodique, preuve et suites.", "modes": ["grc", "securite"], "start": "q1",
+  "nodes": {
+    "q1": { "q": "Disposez-vous de GRC pour la campagne ?", "o": [["Oui", "r_uar"], ["Non, revue manuelle", "r_manual"]] },
+    "r_uar": { "r": "Lancez une campagne UAR, suivez les rejets et conservez la preuve.", "fiches": ["uar", "secu-audit-evidence"], "tcodes": [] },
+    "r_manual": { "r": "Extrayez les accès par utilisateur et par rôle, faites valider par le responsable, consignez les retraits.", "fiches": ["who-has", "secu-audit-evidence", "ws-raci"], "tcodes": ["SUIM"] }
+  } }
+]

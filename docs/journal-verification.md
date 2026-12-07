@@ -157,3 +157,11 @@ Nouvelle information issue d'une page lue : STAUTHTRACE/ST01 = trace de courte d
 - Répartition : 10 reference, 6 methode (ws-*), 6 modele (tpl-*), le reste procedure.
 - Les 6 modèles tpl-* ont reçu une version anglaise (texte de message, aucune affirmation SAP nouvelle) ; les 6 ateliers ws-* ont été restructurés (déroulé minuté, livrables, pièges). Contenu de méthode : niveau « à vérifier » conservé, aucune source SAP applicable.
 - Corrections (source qui contredit) : aucune. Questions « ref-* » et « méthode » : résolues.
+
+### Lot T2 — outils du quotidien
+- Arbres de décision : 19 arbres (content/data/arbres.json), 10 pour Sécurité, 9 pour Rôles, 6 pour GRC ; chaque conclusion cite des fiches et des t-codes existants (validé). Les arbres orientent vers les fiches : ils n'ajoutent pas d'information technique absente des fiches.
+- Checklists cochables : 12 (content/data/checklists.json), état stocké localement (checks).
+- Décodeurs (/tools) : SU53 / STAUTHTRACE (texte collé, analyse locale, jamais stocké : le smoke test le vérifie) ; valeurs ACTVT, USR02-UFLAG, USR02-USTYP, codes HTTP, codes retour d'autorisation.
+- Sources : codes retour 0/4/12/16 = fiche ref-check-flow (aide SAP lue) ; UFLAG 32/64/128 = aide SAP « How to find which ABAP users are locked and why » (https://help.sap.com/docs/SUPPORT_CONTENT/basis/3354611488.html), via résumé de recherche ; USTYP = fiche user-types ; codes HTTP = signification standard, pistes SAP présentées comme « à vérifier selon votre contexte ».
+- Points non confirmés : le format exact de l'écran SU53 varie selon la langue et la release ; l'analyseur est heuristique (objets/champs/valeurs reconnus ligne à ligne, tests FR/EN). Les pistes HTTP (403, 404…) ne sont pas issues d'une page lue.
+- Corrections (source qui contredit) : aucune.

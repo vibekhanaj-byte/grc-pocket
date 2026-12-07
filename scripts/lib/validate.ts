@@ -70,6 +70,34 @@ export function validateAll(root: string) {
     const hay = [f.titre, f.resume, f.body].join('\n')
     for (const [name, re] of PATTERNS) { const m = hay.match(re); if (m) at(`motif de donnée réelle (${name}) : « ${m[0]} »`) }
   }
+  // Arbres de décision et checklists
+  const ficheIds = ids
+  const refs = (what: string, id: string, fl: string[] = [], tl: string[] = []) => {
+    for (const x of fl) if (!ficheIds.has(x)) errors.push(`${what} ${id}: fiche inconnue « ${x} »`)
+    for (const x of tl) if (!tc.has(x)) errors.push(`${what} ${id}: t-code absent de tcodes.json « ${x} »`)
+  }
+  const tid = new Set<string>()
+  for (const a of data.arbres as any[]) {
+    if (tid.has(a.id)) errors.push('arbre dupliqué ' + a.id); tid.add(a.id)
+    if (!a.modes?.length || a.modes.some((m: string) => !(MODES as readonly string[]).includes(m))) errors.push('arbre ' + a.id + ': modes invalides')
+    if (!a.nodes?.[a.start]) errors.push('arbre ' + a.id + ': départ introuvable')
+    const reach = new Set<string>(); const walkN = (k: string) => { if (reach.has(k)) return; reach.add(k); for (const [, n] of a.nodes[k]?.o ?? []) walkN(n) }; walkN(a.start)
+    for (const [k, n] of Object.entries<any>(a.nodes)) {
+      if (!reach.has(k)) errors.push(`arbre ${a.id}: nœud inaccessible « ${k} »`)
+      if (n.q) { if (!n.o?.length || n.o.length < 2) errors.push(`arbre ${a.id}/${k}: au moins 2 réponses`); for (const [, nx] of n.o ?? []) if (!a.nodes[nx]) errors.push(`arbre ${a.id}/${k}: suite inconnue « ${nx} »`) }
+      else if (n.r) { if (!n.fiches?.length) errors.push(`arbre ${a.id}/${k}: une conclusion cite au moins une fiche`); refs('arbre', a.id + '/' + k, n.fiches, n.tcodes) }
+      else errors.push(`arbre ${a.id}/${k}: nœud sans question ni conclusion`)
+      for (const [name, re] of PATTERNS) { const m = JSON.stringify(n).match(re); if (m) errors.push(`arbre ${a.id}: motif de donnée réelle (${name}) « ${m[0]} »`) }
+    }
+  }
+  for (const m of MODES) if ((data.arbres as any[]).filter((a) => a.modes.includes(m)).length < 6) errors.push(`moins de 6 arbres de décision pour le mode ${m}`)
+  const cid = new Set<string>()
+  for (const c of data.checklists as any[]) {
+    if (cid.has(c.id)) errors.push('checklist dupliquée ' + c.id); cid.add(c.id)
+    if (!c.items?.length || c.items.length < 5) errors.push('checklist ' + c.id + ': au moins 5 éléments')
+    refs('checklist', c.id, c.fiches)
+    if (!c.modes?.length || c.modes.some((m: string) => !(MODES as readonly string[]).includes(m))) errors.push('checklist ' + c.id + ': modes invalides')
+  }
   for (const t of data.tcodes) if (!t.code || !t.desc) errors.push('tcodes.json: entrée incomplète ' + JSON.stringify(t))
   const dup = (arr: string[], what: string) => { const s = new Set<string>(); for (const a of arr) { if (s.has(a)) errors.push(`${what} dupliqué « ${a} »`); s.add(a) } }
   dup(data.tcodes.map((x: any) => x.code), 't-code'); dup(data.objets.map((x: any) => x.name), 'objet'); dup(data.tables.map((x: any) => x.name), 'table')

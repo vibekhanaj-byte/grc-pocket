@@ -224,3 +224,11 @@ mark{background:none;color:var(--acc2);font-weight:600}
 .snav a.dim{opacity:.55}.snav a.dim b{font-family:inherit;font-style:italic}
 .pill.lue{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
 .pill.a-verifier{color:var(--ko);background:color-mix(in srgb,var(--ko) 12%,transparent);border-color:color-mix(in srgb,var(--ko) 35%,transparent)}
+
+/* Outils : arbres, checklists, décodeurs */
+.tpath{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:4px}.tpath li{font-size:.9rem;color:var(--mut)}.tpath b{color:var(--ink)}
+.card.tq h2,.card.tr h2{margin:0 0 10px;font-size:1.1rem}.opts{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.btn.opt{text-align:left;white-space:normal;padding:12px 14px}
+.lk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.lk a.chip{text-decoration:none;white-space:normal;text-align:left;max-width:100%;height:auto;min-height:44px;line-height:1.3;padding-top:8px;padding-bottom:8px}
+.chk{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:12px 0}.chk label{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--ln);border-radius:10px;cursor:pointer}.chk label.on{opacity:.65}.chk label.on span{text-decoration:line-through}.chk input{margin-top:3px;width:18px;height:18px;flex:none}
+.dblock h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.card ul{margin:6px 0 6px 18px}.acts{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+a.dom.tool{text-decoration:none;color:inherit}

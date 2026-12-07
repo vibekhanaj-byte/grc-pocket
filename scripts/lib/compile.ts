@@ -99,6 +99,6 @@ export function loadFiches(root: string): Fiche[] {
 
 export function loadData(root: string) {
   const j = (n: string) => JSON.parse(fs.readFileSync(path.join(root, 'content/data', n), 'utf8'))
-  return { tcodes: j('tcodes.json'), objets: j('objets.json'), tables: j('tables.json'), parametres: j('parametres.json'), actvt: j('actvt.json'), domaines: j('domaines.json') }
+  return { tcodes: j('tcodes.json'), objets: j('objets.json'), tables: j('tables.json'), parametres: j('parametres.json'), actvt: j('actvt.json'), domaines: j('domaines.json'), arbres: j('arbres.json'), checklists: j('checklists.json') }
 }
 export { esc }

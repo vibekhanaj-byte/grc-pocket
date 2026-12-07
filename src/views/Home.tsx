@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'preact/hooks'
-import { DATA, domainsFor, domLabel, domDesc } from '../data'
+import { DATA, ARBRES, CHECKLISTS, domainsFor, domLabel, domDesc } from '../data'
 import { useUser } from '../store'
 import { TRACE, ui } from '../ui'
 import type { Fiche, Mode } from '../types'
@@ -55,6 +55,15 @@ export function Home({ fiches, byId }: { fiches: Fiche[]; byId: Map<string, Fich
           <div class="thead"><span><b>STAUTHTRACE</b> · TEST_USER01</span><span class="live"><i></i>{s.traceLive}</span></div>
           <Trace mode={mode} />
           <div class="tfoot"><span><span class="rc rc0">RC 0</span>{s.rc0}</span><span><span class="rc rc4">RC 4</span>{s.rc4}</span><span><span class="rc rc12">RC 12</span>{s.rc12}</span></div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2>Outils</h2><p>Arbres de décision, checklists, décodeurs.</p>
+        <div class="doms">
+          <a class="dom tool" href="#/trees"><span class="dh"><DomIcon name="tree" /><span><b>Arbres de décision</b><small>{ARBRES.filter((a) => a.modes.includes(mode)).length} pour ce mode</small></span></span></a>
+          <a class="dom tool" href="#/checklists"><span class="dh"><DomIcon name="checklist" /><span><b>Checklists</b><small>{CHECKLISTS.filter((a) => a.modes.includes(mode)).length} cochables</small></span></span></a>
+          <a class="dom tool" href="#/tools"><span class="dh"><DomIcon name="code" /><span><b>Décodeurs</b><small>SU53, trace, ACTVT, UFLAG, HTTP</small></span></span></a>
         </div>
       </section>
 

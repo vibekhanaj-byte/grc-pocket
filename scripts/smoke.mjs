@@ -17,10 +17,24 @@ await page.waitForSelector('.modal')
 await page.click('.modal .btn')
 const overflow = async (name) => { const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (o > 0) fails.push(`${name}: horizontal overflow ${o}px`) }
 const small = async (name) => { const bad = await page.evaluate(() => [...document.querySelectorAll('a,button,input,select,textarea')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.height < 43.5 || r.width < 43.5) && !e.closest('.doc') && !(e.matches('input[type=checkbox]')) && !e.hidden && getComputedStyle(e).visibility !== 'hidden' }).map((e) => (e.textContent || e.id || e.tagName).trim().slice(0, 20) + ' ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height))); if (bad.length) fails.push(`${name}: small targets ${bad.join(' | ')}`) }
-for (const r of ['/home', '/lib', '/codes', '/saved', '/mine', '/settings', '/f/user-types', '/f/tpl-sod', '/f/ref-objects', '/f/critical', '/trees', '/lib/pfcg']) {
+for (const r of ['/home', '/lib', '/codes', '/saved', '/mine', '/settings', '/f/user-types', '/f/tpl-sod', '/f/ref-objects', '/f/critical', '/trees', '/trees/t-sapgui-auth', '/checklists', '/checklists/c-ticket-triage', '/tools', '/lib/pfcg']) {
   await page.evaluate((h) => (location.hash = h), r); await page.waitForTimeout(150)
   await overflow(r); await small(r)
 }
+
+// Outils : arbre, checklist, décodeur
+await page.evaluate(() => (location.hash = '/trees/t-sapgui-auth')); await page.waitForTimeout(200)
+await page.click('.opt >> text=Oui'); await page.click('.opt >> text=Oui'); await page.click('.opt >> text=Oui, c’est clair')
+if (!(await page.locator('.card.tr').count())) fails.push('tree did not reach a conclusion')
+await page.evaluate(() => (location.hash = '/checklists/c-ticket-triage')); await page.waitForTimeout(200)
+await page.locator('.chk input').first().check()
+if (!(await page.locator('.chk label.on').count())) fails.push('checklist item not ticked')
+await page.evaluate(() => (location.hash = '/tools')); await page.waitForTimeout(200)
+await page.fill('textarea', 'F_BKPF_BUK BUKRS=1010 ACTVT=01 RC 4'); await page.waitForTimeout(200)
+if (!(await page.locator('.dblock').count())) fails.push('decoder found no block')
+if (!(await page.locator('text=Créer').count()) && !(await page.locator('text=Create').count())) fails.push('ACTVT not decoded')
+const stored = await page.evaluate(async () => JSON.stringify(await new Promise((res) => { const r = indexedDB.open('keyval-store'); r.onsuccess = () => { try { const g = r.result.transaction('keyval').objectStore('keyval').getAll(); g.onsuccess = () => res(g.result) } catch { res([]) } }; r.onerror = () => res([]) })))
+if (stored.includes('1010')) fails.push('pasted text was stored')
 await page.evaluate(() => (location.hash = '/home')); await page.waitForTimeout(150)
 await page.click('.mtop .ibtn[aria-label="Rechercher"]'); await page.waitForSelector('.pal input')
 await page.fill('.pal input', 'tuile'); await page.waitForTimeout(300)

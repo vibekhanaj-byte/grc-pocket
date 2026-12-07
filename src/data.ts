@@ -6,7 +6,11 @@ export const BUILT: string = c.built
 export const ALL_FICHES: Fiche[] = c.fiches
 export const DATA = c.data as { tcodes: TCode[]; objets: Obj[]; tables: Tbl[]; parametres: Param[]; actvt: Actvt[]; domaines: Domain[] }
 /** Decision trees shipped with the app (filled in a later step). */
-export const TREE_COUNT: number = c.data.arbres?.length ?? 0
+export interface Arbre { id: string; titre: string; resume: string; modes: Mode[]; start: string; nodes: Record<string, any> }
+export interface Checklist { id: string; titre: string; resume: string; modes: Mode[]; fiches: string[]; items: string[] }
+export const ARBRES: Arbre[] = c.data.arbres ?? []
+export const CHECKLISTS: Checklist[] = c.data.checklists ?? []
+export const TREE_COUNT: number = ARBRES.length
 
 /** One fiche per id, in the requested language, falling back to English. */
 export function fichesFor(lang: Lang): Fiche[] {
