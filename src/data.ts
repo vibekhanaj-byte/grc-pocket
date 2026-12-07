@@ -34,6 +34,6 @@ export const CODE_INDEX: Map<string, string[]> = (() => {
 
 export const mineToFiche = (m: Mine): Fiche => ({
   id: m.id, lang: 'en', modes: ['roles', 'securite', 'grc'], domaine: 'mine', titre: m.t, resume: m.s, mots_cles: m.k.split(/[\s,]+/).filter(Boolean),
-  niveau: 'intermediaire', releases: [], tcodes: [], objets: [], tables: [], liens_internes: [], sources: [], verify: false, last_reviewed: '',
+  niveau: 'intermediaire', releases: [], tcodes: [], objets: [], tables: [], liens_internes: [], sources: [], confiance: 'a-verifier', last_reviewed: '',
   html: '', text: m.b, own: true, raw: m.b,
 })

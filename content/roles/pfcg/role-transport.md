@@ -26,7 +26,7 @@ tables:
   - PRGN_CUST
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 -   PFCG → Role → **Transport** (truck icon). Include derived roles together with the master; include singles with the composite if changed.

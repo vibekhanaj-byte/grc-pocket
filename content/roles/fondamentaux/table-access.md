@@ -29,7 +29,7 @@ tables:
   - USR02
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 1.  Prefer a **report or parameter transaction** over raw SE16 for business users.

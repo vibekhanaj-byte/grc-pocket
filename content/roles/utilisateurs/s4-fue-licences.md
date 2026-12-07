@@ -14,7 +14,7 @@ tables: []
 liens_internes: [critical, role-design-principles, user-types, compare-users]
 sources:
   - https://assets.dm.ux.sap.com/webinars/sap-user-groups-k4u/pdfs/210316_rise_with_sap_s4hana_cloud_license_overview.pdf
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

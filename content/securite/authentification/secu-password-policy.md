@@ -13,7 +13,7 @@ objets: []
 tables: [USR02, USR40]
 liens_internes: [ref-params, locked, secu-standard-users]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

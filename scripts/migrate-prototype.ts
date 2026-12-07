@@ -131,7 +131,7 @@ for (const e of E) {
     niveau: BEGINNER.has(e.id) ? 'debutant' : ADVANCED.has(e.id) ? 'avance' : 'intermediaire',
     releases: p.rel ?? ['S/4 on-prem', 'RISE'],
     tcodes: tc, objets: ob, tables: tb,
-    liens_internes: LINKS[e.id] ?? [], sources: [], verify: !!p.verify,
+    liens_internes: LINKS[e.id] ?? [], sources: [], confiance: 'a-verifier',
     last_reviewed: '2026-12-07',
   }
   wr(path.join(out, p.dir, p.dom, e.id + '.md'), matter.stringify(body + '\n', fm))

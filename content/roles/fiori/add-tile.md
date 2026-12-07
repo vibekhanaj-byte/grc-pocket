@@ -33,7 +33,7 @@ liens_internes:
   - spaces
   - tile-missing
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 1.  Look up the app in the **SAP Fiori apps reference library** (search the app name/ID). Note: technical catalog, business catalog, OData services, and required back-end roles.

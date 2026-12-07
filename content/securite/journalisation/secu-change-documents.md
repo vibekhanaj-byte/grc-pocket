@@ -13,7 +13,7 @@ objets: []
 tables: [CDHDR, CDPOS, USH02, USH04]
 liens_internes: [secu-audit-log-setup, who-has]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

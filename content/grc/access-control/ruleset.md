@@ -26,7 +26,7 @@ objets: []
 tables: []
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 -   **Function**: group of actions (tcodes) + permissions that perform a business activity (e.g. "Maintain vendor").

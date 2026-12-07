@@ -13,7 +13,7 @@ objets: [PLOG]
 tables: [HRP1000, HRP1001]
 liens_internes: [roles-hr-porgin, secu-sensitive-tables]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

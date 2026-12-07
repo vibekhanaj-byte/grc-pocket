@@ -32,7 +32,7 @@ liens_internes:
   - tpl-info
   - tpl-done
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 1.  Ask the user to reproduce the error, then immediately run `/nSU53` and send a screenshot. If they can't, run `SU53` yourself → **Authorization Values → Display for other user** (needs S_USER_GRP display + newer release).

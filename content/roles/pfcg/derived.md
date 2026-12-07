@@ -32,7 +32,7 @@ liens_internes:
   - pfcg-single
   - composite
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 -   **Master (imparting) role**: holds menu + all authorizations, with org levels left empty or dummy.

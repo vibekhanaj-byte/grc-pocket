@@ -13,7 +13,7 @@ objets: [S_RFCACL, S_RFC]
 tables: [RFCSYSACL]
 liens_internes: [secu-rfc-hardening, rfc-auth]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

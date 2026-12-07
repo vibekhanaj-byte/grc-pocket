@@ -30,7 +30,7 @@ liens_internes:
   - missing-auth
   - app-fails
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 1.  `STAUTHTRACE` → tick **Authorization check**, enter the user in the filter, and **Activate trace**. Choose "System-wide" if available so all app servers are covered (otherwise the user may land on another server).

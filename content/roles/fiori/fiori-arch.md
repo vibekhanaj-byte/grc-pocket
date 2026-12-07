@@ -30,7 +30,7 @@ objets:
 tables: []
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 | Layer | Lives in | Authorization |

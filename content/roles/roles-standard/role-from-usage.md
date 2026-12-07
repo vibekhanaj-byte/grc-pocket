@@ -14,7 +14,7 @@ tables: []
 liens_internes: [trace, fiori-first-redesign, role-design-principles]
 sources:
   - https://community.sap.com/t5/application-development-and-automation-blog-posts/stusertrace-new-tracing-option-authorization-trace-for-user/ba-p/13501490
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

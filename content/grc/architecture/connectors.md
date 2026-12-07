@@ -27,7 +27,7 @@ objets: []
 tables: []
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 -   SPRO → GRC → Common Component Settings → Integration Framework → **Maintain Connectors and Connection Types** (uses `SM59` RFC destinations).

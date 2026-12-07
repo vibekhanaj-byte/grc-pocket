@@ -31,7 +31,7 @@ objets: []
 tables: []
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 -   Configure: `RSAU_CONFIG` (older: `SM19`). Read: `RSAU_READ_LOG` (older: `SM20`).

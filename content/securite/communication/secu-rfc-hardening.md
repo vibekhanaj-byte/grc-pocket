@@ -13,7 +13,7 @@ objets: [S_RFC, S_RFCACL]
 tables: [RFCDES]
 liens_internes: [rfc-auth, secu-trusted-rfc, critical]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

@@ -35,9 +35,9 @@ export function validateAll(root: string) {
     else if (!f.modes?.some((m) => dom.modes.includes(m))) at(`le domaine « ${f.domaine} » n'existe dans aucun des modes de la fiche`)
     if (!(LEVELS as readonly string[]).includes(f.niveau)) at(`niveau invalide « ${f.niveau} »`)
     for (const r of f.releases ?? []) if (!(RELEASES as readonly string[]).includes(r)) at(`release inconnue « ${r} »`)
-    if (typeof f.verify !== 'boolean') at('verify doit être un booléen')
+    if (!['lue', 'recherche', 'a-verifier'].includes(f.confiance)) at(`confiance invalide « ${f.confiance} » (lue | recherche | a-verifier)`)
+    if ((f.confiance === 'lue' || f.confiance === 'recherche') && !f.sources?.length) at(`confiance « ${f.confiance} » exige au moins une source`)
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(f.last_reviewed))) at('last_reviewed doit être AAAA-MM-JJ')
-    if (!f.verify && !f.sources?.length && f.niveau !== undefined) {/* sources optionnelles pour l'instant */}
     // Depth gate for cards written in the 6-section format
     if (/^## /m.test(f.body)) {
       const sec = (re: RegExp) => { const parts = f.body.split(/^## /m).slice(1); const p = parts.find((x) => re.test(x.split('\n')[0])); return p ?? '' }
@@ -61,5 +61,5 @@ export function validateAll(root: string) {
   for (const t of data.tcodes) if (!t.code || !t.desc) errors.push('tcodes.json: entrée incomplète ' + JSON.stringify(t))
   const dup = (arr: string[], what: string) => { const s = new Set<string>(); for (const a of arr) { if (s.has(a)) errors.push(`${what} dupliqué « ${a} »`); s.add(a) } }
   dup(data.tcodes.map((x: any) => x.code), 't-code'); dup(data.objets.map((x: any) => x.name), 'objet'); dup(data.tables.map((x: any) => x.name), 'table')
-  return { errors, warnings, stats: { fiches: fiches.length, verify: fiches.filter((f) => f.verify).length } }
+  return { errors, warnings, stats: { fiches: fiches.length, lue: fiches.filter((f) => f.confiance === 'lue').length, recherche: fiches.filter((f) => f.confiance === 'recherche').length, verify: fiches.filter((f) => f.confiance === 'a-verifier').length } }
 }

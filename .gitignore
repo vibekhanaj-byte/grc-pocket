@@ -5,3 +5,4 @@ src/generated
 smoke-*.png
 .env
 design/checks/
+sources-cache/

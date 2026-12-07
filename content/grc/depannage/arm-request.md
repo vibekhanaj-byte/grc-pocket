@@ -35,7 +35,7 @@ liens_internes:
   - connectors
   - sync-jobs
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 1.  Open the request in NWBC → **Search Requests** → **Audit log** tab: shows path, stage, approver, errors.

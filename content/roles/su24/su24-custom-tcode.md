@@ -13,7 +13,7 @@ objets: [S_TCODE]
 tables: []
 liens_internes: [su22-vs-su24, trace, pfcg-single]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

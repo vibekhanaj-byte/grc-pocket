@@ -41,7 +41,7 @@ liens_internes:
   - trace
   - odata-activate
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 | Symptom | Likely cause | Check |

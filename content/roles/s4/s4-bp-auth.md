@@ -15,7 +15,7 @@ liens_internes: [s4-obsolete-tcodes, trace, missing-auth, display-role]
 sources:
   - https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d31005aa10649649041a0b205f5f4f7/00673b5856de0846e10000000a441470.html
   - https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/business-partner-authorization-tips-and-tricks/ba-p/13485751
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

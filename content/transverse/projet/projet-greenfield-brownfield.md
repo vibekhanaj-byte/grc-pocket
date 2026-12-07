@@ -13,7 +13,7 @@ objets: []
 tables: []
 liens_internes: [su25-conversion, fiori-first-redesign, ws-role-design, ws-uat]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

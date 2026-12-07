@@ -13,7 +13,7 @@ objets: [S_RFC]
 tables: [USR02]
 liens_internes: [user-types, secu-rfc-hardening, secu-sap-all-review]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

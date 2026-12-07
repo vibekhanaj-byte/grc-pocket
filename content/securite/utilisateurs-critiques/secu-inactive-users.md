@@ -13,7 +13,7 @@ objets: []
 tables: [USR02]
 liens_internes: [locked, mass-users, user-types]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

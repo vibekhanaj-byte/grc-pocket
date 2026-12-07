@@ -13,7 +13,7 @@ objets: [P_ORGIN, P_ORGINCON, P_PERNR, P_TCODE]
 tables: [PA0001]
 liens_internes: [roles-hr-structural, secu-sensitive-tables]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

@@ -27,7 +27,7 @@ objets: []
 tables: []
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 1.  Check `STMS` import queue / log: return code 4 is fine, 8 means errors.

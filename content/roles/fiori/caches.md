@@ -31,7 +31,7 @@ objets: []
 tables: []
 liens_internes: []
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 1.  Browser: hard reload / clear site data, or test in a private window.

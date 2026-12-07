@@ -13,7 +13,7 @@ objets: [S_SECURITY]
 tables: []
 liens_internes: [ref-audit-log, secu-change-documents, secu-audit-evidence]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

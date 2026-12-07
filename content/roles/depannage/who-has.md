@@ -32,7 +32,7 @@ objets:
 tables: []
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 -   **Users with a tcode**: `SUIM` → Users → By complex selection criteria (`RSUSR002`) → enter the tcode in "Transaction". It evaluates S_TCODE _and_ values.

@@ -13,7 +13,7 @@ objets: []
 tables: []
 liens_internes: [grc-overview, grc-rm-risk-assessment]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

@@ -28,7 +28,7 @@ objets: []
 tables: []
 liens_internes: []
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 1.  Enable spaces in launchpad configuration (setting `SPACES` = true, and optionally `SPACES_ENABLE_USER` so users can switch).

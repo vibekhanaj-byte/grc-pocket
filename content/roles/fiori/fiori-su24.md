@@ -25,7 +25,7 @@ objets: []
 tables: []
 liens_internes: []
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 -   In `SU24`, choose type **TADIR Service** → `R3TR IWSG` (gateway, front-end) or `R3TR IWSV` (back-end service).

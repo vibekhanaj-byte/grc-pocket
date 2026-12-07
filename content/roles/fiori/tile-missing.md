@@ -35,7 +35,7 @@ liens_internes:
   - caches
   - catalogs
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 1.  Is the **role with catalog** assigned on the **front-end** system/client, with comparison done?

@@ -222,3 +222,5 @@ mark{background:none;color:var(--acc2);font-weight:600}
 .logo{min-height:44px}.dh{min-height:44px}
 .crumb a{display:inline-flex;align-items:center;min-height:44px}
 .snav a.dim{opacity:.55}.snav a.dim b{font-family:inherit;font-style:italic}
+.pill.lue{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.pill.a-verifier{color:var(--ko);background:color-mix(in srgb,var(--ko) 12%,transparent);border-color:color-mix(in srgb,var(--ko) 35%,transparent)}

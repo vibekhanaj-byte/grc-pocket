@@ -13,7 +13,7 @@ objets: [B_BUPA_RLT]
 tables: []
 liens_internes: [s4-bp-auth, su25-conversion, ref-actvt]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

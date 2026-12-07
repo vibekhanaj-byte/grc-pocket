@@ -13,7 +13,7 @@ objets: [S_TABU_DIS, S_TABU_NAM]
 tables: [TDDAT, USR02]
 liens_internes: [table-access, critical]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

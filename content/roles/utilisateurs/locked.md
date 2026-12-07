@@ -27,7 +27,7 @@ tables:
   - USR02
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 1.  `SU01` → user → **Lock/Unlock** (padlock). The dialog shows the lock reason: incorrect logons, admin lock, global (CUA) lock.

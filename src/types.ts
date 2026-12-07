@@ -1,10 +1,11 @@
 export type Mode = 'roles' | 'securite' | 'grc'
+export type Confiance = 'lue' | 'recherche' | 'a-verifier'
 export type Lang = 'en' | 'fr'
 export interface Fiche {
   id: string; lang: Lang; modes: Mode[]; domaine: string; titre: string; resume: string
   mots_cles: string[]; niveau: 'debutant' | 'intermediaire' | 'avance'; releases: string[]
   tcodes: string[]; objets: string[]; tables: string[]; liens_internes: string[]; sources: string[]
-  verify: boolean; last_reviewed: string; html: string; text: string; sections?: { id: string; title: string }[]
+  confiance: Confiance; last_reviewed: string; html: string; text: string; sections?: { id: string; title: string }[]
   own?: boolean; raw?: string
 }
 export interface TCode { code: string; desc: string; group: string; kind: string; modes: Mode[]; verify?: boolean }

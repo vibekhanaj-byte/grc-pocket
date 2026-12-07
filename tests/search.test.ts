@@ -19,6 +19,6 @@ describe('search', () => {
   it('exact auth object lookup, case-insensitive', () => expect(eng.search('f_bkpf_buk').exact.map((h) => h.id)).toContain('F_BKPF_BUK'))
   it('fiches citing a code are findable by it', () => expect(ids('SU53')).toContain('missing-auth'))
   it('respects the mode filter', () => expect(ids('firefighter', { mode: 'roles' })).not.toContain('eam'))
-  it('verify filter keeps only flagged fiches', () => { const r = ids('tile', { verifyOnly: true }); expect(r.length).toBeGreaterThan(0); for (const i of r) expect(fiches.find((f) => f.id === i).verify).toBe(true) })
+  it('verify filter keeps only flagged fiches', () => { const r = ids('tile', { verifyOnly: true }); expect(r.length).toBeGreaterThan(0); for (const i of r) expect(fiches.find((f) => f.id === i).confiance).toBe('a-verifier') })
   it('returns nothing for an empty query', () => expect(eng.search('  ').hits).toEqual([]))
 })

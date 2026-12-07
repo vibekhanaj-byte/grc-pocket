@@ -13,7 +13,7 @@ objets: []
 tables: []
 liens_internes: [su24, su24-custom-tcode, su25-conversion]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

@@ -15,7 +15,7 @@ liens_internes: [s4-rap-auth, trace, app-fails]
 sources:
   - https://help.sap.com/docs/abap-cloud/abap-data-models/cds-authorization-concept
   - https://help.sap.com/doc/abapdocu_753_index_htm/7.53/en-US/abencds_f1_define_role.htm
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

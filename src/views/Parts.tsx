@@ -12,9 +12,9 @@ export const usefulCodes = (f: Fiche) => [...new Set([...f.tcodes, ...f.objets, 
 export const domIcon = (id: string) => DOMAINS.find((d) => d.id === id)?.icon ?? 'book'
 void ICONS
 
-export function VerifyPill() {
+export function ConfPill({ c }: { c: string }) {
   const s = ui(useUser().settings.lang)
-  return <span class="pill" title={s.verifyHelp}>{s.toVerify}</span>
+  return <span class={'pill ' + c} title={s.confHelp[c]}>{s.conf[c]}</span>
 }
 
 /** Tap-to-copy code chip. */
@@ -37,7 +37,7 @@ export function Row({ f, terms = [] }: { f: Fiche; terms?: string[] }) {
         <div class="meta">
           <span class="cat">{f.own ? s.nav.mine : domLabel(f.domaine, L)}</span>
           {chips.map((c) => <code key={c} data-nocopy>{c}</code>)}
-          {f.verify && <VerifyPill />}
+          {!f.own && <ConfPill c={f.confiance} />}
         </div>
       </div>
     </a>

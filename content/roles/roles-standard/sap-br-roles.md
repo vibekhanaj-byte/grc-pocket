@@ -15,7 +15,7 @@ liens_internes: [fiori-first-redesign, catalogs, add-tile, derived]
 sources:
   - https://community.sap.com/t5/technology-blog-posts-by-sap/sap-fiori-for-sap-s-4hana-understanding-sap-business-roles/ba-p/13470385
   - https://community.sap.com/t5/technology-blog-posts-by-sap/sap-fiori-for-sap-s-4hana-combining-business-catalogs-into-custom-business/ba-p/13474726
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

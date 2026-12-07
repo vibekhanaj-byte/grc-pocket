@@ -14,7 +14,7 @@ tables: []
 liens_internes: [su24, su22-vs-su24, pfcg-single, role-from-usage]
 sources:
   - https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

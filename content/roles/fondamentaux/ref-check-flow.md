@@ -24,7 +24,7 @@ objets:
 tables: []
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 1.  User starts a transaction → kernel checks **S_TCODE** (and TSTCA object if defined for the tcode).

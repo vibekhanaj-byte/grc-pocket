@@ -25,7 +25,7 @@ liens_internes:
   - ara-run
   - mitigation
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 ```template

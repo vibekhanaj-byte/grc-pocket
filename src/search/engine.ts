@@ -89,7 +89,7 @@ export function buildEngine(c: Corpus) {
       if (!h || exact.includes(h)) continue
       if (h.type === 'fiche') {
         if (opts.mode && opts.mode !== 'all' && !h.fiche.modes.includes(opts.mode)) continue
-        if (opts.verifyOnly && !h.fiche.verify) continue
+        if (opts.verifyOnly && h.fiche.confiance !== 'a-verifier') continue
       } else if (opts.verifyOnly) continue
       else if (h.type === 'tcode' && opts.mode && opts.mode !== 'all' && !h.row.modes.includes(opts.mode)) continue
       hits.push({ ...h, score: r.score })

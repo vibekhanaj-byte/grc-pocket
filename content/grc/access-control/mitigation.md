@@ -23,7 +23,7 @@ objets: []
 tables: []
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 -   A mitigating control documents **why** a risk is accepted and **how** it's monitored (control description, owner, monitor, frequency).

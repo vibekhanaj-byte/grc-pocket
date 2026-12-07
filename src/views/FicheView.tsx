@@ -4,7 +4,7 @@ import { update, useUser } from '../store'
 import type { Fiche } from '../types'
 import { copyText, go, toast } from '../lib/util'
 import { ui } from '../ui'
-import { Code, usefulCodes, VerifyPill } from './Parts'
+import { Code, usefulCodes, ConfPill } from './Parts'
 import { RIcon } from './Icon'
 
 export function FicheView({ id, byId }: { id?: string; byId: Map<string, Fiche> }) {
@@ -38,7 +38,7 @@ export function FicheView({ id, byId }: { id?: string; byId: Map<string, Fiche> 
   return (
     <div class="entry">
       <article>
-        <div class="crumb" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">{f.own ? <a href="#/mine">{s.nav.mine}</a> : <a href={'#/lib/' + f.domaine}>{domLabel(f.domaine, L)}</a>}{f.verify && <VerifyPill />}</div>
+        <div class="crumb" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">{f.own ? <a href="#/mine">{s.nav.mine}</a> : <a href={'#/lib/' + f.domaine}>{domLabel(f.domaine, L)}</a>}{!f.own && <ConfPill c={f.confiance} />}</div>
         <div class="ph" style="margin-bottom:0"><h1>{f.titre}</h1>{f.resume && <p>{f.resume}</p>}</div>
         {codes.length > 0 && <div class="codes">{codes.map((c) => <Code key={c} c={c} />)}</div>}
         <div class="acts" style="margin-bottom:18px">

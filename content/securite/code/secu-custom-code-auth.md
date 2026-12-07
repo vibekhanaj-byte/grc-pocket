@@ -13,7 +13,7 @@ objets: [S_DEVELOP, S_TCODE]
 tables: []
 liens_internes: [su24-custom-tcode, secu-code-scanner, critical]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

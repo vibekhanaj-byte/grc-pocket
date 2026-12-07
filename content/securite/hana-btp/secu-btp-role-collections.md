@@ -13,7 +13,7 @@ objets: []
 tables: []
 liens_internes: [user-types, critical]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

@@ -27,7 +27,7 @@ objets:
 tables: []
 liens_internes: []
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 1.  Identify **which user** the RFC runs as: the user in the SM59 destination (calling side) or the current user (trusted RFC).

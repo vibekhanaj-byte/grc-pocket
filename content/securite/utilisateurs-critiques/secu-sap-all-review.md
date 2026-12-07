@@ -13,7 +13,7 @@ objets: [S_USER_PRO]
 tables: [UST04]
 liens_internes: [critical, secu-standard-users, mass-users]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

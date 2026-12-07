@@ -25,7 +25,7 @@ objets:
 tables: []
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 1.  Menu: display transactions only (e.g. FB03, ME23N, VA03).

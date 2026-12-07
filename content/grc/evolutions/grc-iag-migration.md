@@ -13,7 +13,7 @@ objets: []
 tables: []
 liens_internes: [grc-cloud-iag-overview, ruleset, arm-request]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

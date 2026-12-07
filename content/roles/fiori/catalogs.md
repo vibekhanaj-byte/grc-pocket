@@ -32,7 +32,7 @@ objets: []
 tables: []
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 -   **Technical catalog** (SAP-delivered, e.g. SAP_TC_\*): repository of all tiles/target mappings of an area. Not assigned to users.

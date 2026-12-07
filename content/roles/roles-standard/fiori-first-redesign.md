@@ -13,7 +13,7 @@ objets: [S_SERVICE]
 tables: []
 liens_internes: [sap-br-roles, role-from-usage, role-design-principles, projet-greenfield-brownfield]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

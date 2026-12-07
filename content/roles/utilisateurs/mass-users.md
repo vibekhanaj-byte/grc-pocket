@@ -26,7 +26,7 @@ objets: []
 tables: []
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 -   `SU10`: select users (by list or address data) → add/remove roles, lock/unlock, set validity.

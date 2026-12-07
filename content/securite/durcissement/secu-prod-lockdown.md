@@ -13,7 +13,7 @@ objets: [S_CTS_ADMI]
 tables: [T000]
 liens_internes: [transport-auth, ref-params, critical]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

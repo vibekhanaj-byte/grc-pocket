@@ -13,7 +13,7 @@ objets: [S_SERVICE]
 tables: []
 liens_internes: [s4-cds-dcl, trace, app-fails]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

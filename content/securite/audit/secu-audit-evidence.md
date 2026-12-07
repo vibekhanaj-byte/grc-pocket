@@ -13,7 +13,7 @@ objets: []
 tables: []
 liens_internes: [secu-standard-users, secu-password-policy, secu-audit-log-setup]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

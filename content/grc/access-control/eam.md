@@ -29,7 +29,7 @@ liens_internes:
   - sync-jobs
   - ref-audit-log
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 -   Objects: **Firefighter ID** (user in back-end, type often Service/Dialog with broad role), **Owner**, **Controller** (reviews logs), **Firefighter** (the person).

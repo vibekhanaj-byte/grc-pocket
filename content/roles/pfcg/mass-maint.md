@@ -29,7 +29,7 @@ objets: []
 tables: []
 liens_internes: []
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 -   `SUPC`: mass generate profiles (after SU24 changes or imports).

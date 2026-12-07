@@ -37,7 +37,7 @@ objets: []
 tables: []
 liens_internes: []
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 -   **Browser F12**: Network (failed calls, status codes), Console (UI5 errors).

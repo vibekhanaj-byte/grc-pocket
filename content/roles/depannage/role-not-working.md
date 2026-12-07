@@ -31,7 +31,7 @@ liens_internes:
   - missing-auth
   - trace
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 1.  **Validity dates** of the assignment in SU01 → Roles tab. Future-dated or expired?

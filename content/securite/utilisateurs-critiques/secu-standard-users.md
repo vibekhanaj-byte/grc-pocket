@@ -13,7 +13,7 @@ objets: [S_USER_GRP]
 tables: []
 liens_internes: [user-types, locked, critical, secu-password-policy]
 sources: []
-verify: true
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 

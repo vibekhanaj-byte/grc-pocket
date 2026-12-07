@@ -19,7 +19,7 @@ objets: []
 tables: []
 liens_internes: []
 sources: []
-verify: false
+confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 -   **Authorization object**: up to 10 fields that form a check (e.g. company code + activity).
