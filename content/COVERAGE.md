@@ -43,9 +43,9 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 
 | Domaine | Fiches | Format 6 sections | Vérifiée | Confirmée par recherche | À vérifier | État |
 |---|---|---|---|---|---|---|
-| Dépannage | 1 | 0 | 0 | 0 | 1 | partiel |
-| Architecture GRC | 4 | 0 | 0 | 1 | 3 | à réécrire |
-| Access Control | 6 | 0 | 0 | 1 | 5 | à réécrire |
+| Dépannage | 1 | 1 | 0 | 0 | 1 | partiel |
+| Architecture GRC | 4 | 2 | 0 | 3 | 1 | à réécrire |
+| Access Control | 6 | 5 | 0 | 6 | 0 | à réécrire |
 | Process Control | 2 | 2 | 0 | 2 | 0 | partiel |
 | Risk Management | 2 | 2 | 0 | 1 | 1 | partiel |
 | Évolutions | 2 | 2 | 0 | 1 | 1 | partiel |
@@ -67,6 +67,6 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | équivalences ECC → S/4 | ≥ 100 | 18 |
 | risques SoD génériques | ≥ 60 | 0 |
 
-**Total** : 102 fiches (64 au format complet). Confiance : 0 vérifiées (page lue), 47 confirmées par recherche, 55 à vérifier.
+**Total** : 102 fiches (72 au format complet). Confiance : 0 vérifiées (page lue), 54 confirmées par recherche, 48 à vérifier.
 
 Règle : aucune entrée sans certitude ; sans source lue ou confirmée, `confiance: a-verifier`.

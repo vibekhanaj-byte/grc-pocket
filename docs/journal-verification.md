@@ -70,3 +70,18 @@ Points non confirmés (conservés) : SU53 et son affichage pour un autre utilisa
 Précision trouvée dans une page lue : l'aide Fiori décrit les groupes et l'ancienne page d'accueil comme obsolètes au profit des espaces et pages (déjà dans la fiche spaces).
 
 Test modifié : la faute de frappe testée en recherche passe de « authorizaton » à « autorisaton » (fiches désormais en français).
+
+### Lot R4 — réécriture FR : GRC Access Control (9 fiches)
+Niveau avant → après (sources) :
+- grc-overview, ara-run, ruleset : à vérifier → recherche (cours SAP Learning « Describing SAP Access Control » lu)
+- brm : à vérifier → recherche (aide « Role Maintenance » lue)
+- mitigation : à vérifier → recherche (aide « Mitigating Controls » lue)
+- uar : à vérifier → recherche (cours « Performing User Access Review » lu)
+- msmp : à vérifier → recherche (page d'aide SUPPORT_CONTENT citée par la recherche ; résumé de recherche)
+- connectors, arm-request : à vérifier → à vérifier (aucune page lue qui les confirme)
+
+Corrections (source qui contredit) : aucune.
+
+Ajouts issus des pages lues : les versions récentes de GRC Access Control (cours SAP Learning) décrivent l'UAR avec les applications Fiori « Background Scheduler », « Request Review », « Work Inbox », « Manage Rejections » ; la procédure NWBC d'origine est conservée en parallèle (à confirmer).
+
+Points non confirmés (conservés) : détails de ARA/NWBC (types de rapports), nombre de fonctions par risque (2–5), niveaux de risque, SM59/connecteurs et scénarios AM/SUPMG, procédure complète de dépannage ARM (SWI1/SWIA/SLG1/SWU3), import de masse de rôles BRM, réouverture des risques à l'expiration d'une mitigation.

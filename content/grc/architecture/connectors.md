@@ -1,36 +1,56 @@
 ---
 id: connectors
-lang: en
-modes:
-  - grc
+lang: fr
+modes: [grc]
 domaine: architecture
-titre: Connectors & integration scenarios
-resume: Why GRC can't "see" a system.
-mots_cles:
-  - connector
-  - integration
-  - scenario
-  - am
-  - auth
-  - prov
-  - rolmg
-  - supmg
-  - sm59
-  - connection
-  - settings
+titre: "Connecteurs et scénarios d’intégration"
+resume: "Pourquoi GRC ne « voit » pas un système."
+mots_cles: ["connecteur", "intégration", "SM59", "scénario", "AM", "AUTH", "PROV", "ROLMG", "SUPMG"]
 niveau: intermediaire
-releases:
-  - GRC 12.0
-tcodes:
-  - SM59
+releases: [GRC 12.0]
+tcodes: [SM59, SPRO]
 objets: []
 tables: []
-liens_internes: []
+liens_internes: [sync-jobs, grc-overview, arm-request]
 sources: []
 confiance: a-verifier
+# À confirmer: PROV, AUTH et ROLMG vus dans un guide d'intégration SAP (résumé de recherche) ; AM et SUPMG, chemin SPRO exact, installation du plug-in GRC et test par synchronisation : conservés de la version précédente, non confirmés
 last_reviewed: '2026-12-07'
 ---
--   SPRO → GRC → Common Component Settings → Integration Framework → **Maintain Connectors and Connection Types** (uses `SM59` RFC destinations).
--   **Maintain Connection Settings** → assign connector to scenarios: **AM** (risk analysis), **AUTH** (auth sync), **PROV** (provisioning), **ROLMG** (role mgmt), **SUPMG** (firefighter).
--   Back-end needs the GRC plug-in installed and the RFC user authorized.
--   Test: `SM59` connection + authorization test, then a small repository sync.
+
+## Quand utiliser cette fiche
+
+Quand GRC n’analyse pas, ne synchronise pas ou ne provisionne pas dans un système connecté.
+
+## Diagnostic rapide
+
+- Les connecteurs reposent sur des destinations RFC `SM59` ; chaque connecteur est rattaché à des scénarios d’intégration.
+- Scénarios courants : AM (analyse de risques), AUTH (synchronisation des autorisations), PROV (provisionnement), ROLMG (gestion des rôles), SUPMG (accès d’urgence) — PROV, AUTH et ROLMG confirmés par résumé de recherche ; AM et SUPMG à confirmer.
+- Le système cible a besoin du plug-in GRC installé et d’un utilisateur RFC autorisé.
+- Chemin de configuration : `SPRO` → GRC → Paramètres de composants communs → Cadre d’intégration (à confirmer).
+
+## Procédure pas à pas
+
+1. Dans `SPRO`, ouvrez la maintenance des connecteurs et types de connexion et créez le connecteur sur la destination `SM59`.
+2. Dans les paramètres de connexion, affectez le connecteur aux scénarios nécessaires (AM, AUTH, PROV, ROLMG, SUPMG).
+3. Vérifiez que le plug-in GRC est installé dans le système cible et que l’utilisateur RFC a les droits nécessaires.
+4. Testez la destination dans `SM59` (test de connexion et d’autorisation).
+5. Lancez une petite synchronisation de dépôt pour valider de bout en bout ([[sync-jobs]]).
+6. Documentez le connecteur, son utilisateur et ses scénarios.
+
+## Pièges fréquents
+
+- Oublier de rattacher le connecteur à un scénario : le système reste invisible.
+- Utilisateur RFC sans les droits nécessaires : synchronisation partielle sans erreur claire.
+- Mélanger systèmes de test et de production dans un même groupe de connecteurs.
+- Tester la connexion sans tester l’autorisation.
+
+## Vérification
+
+- Le test de connexion `SM59` réussit.
+- Une synchronisation de dépôt ramène des utilisateurs et des rôles du système.
+- Les scénarios attendus sont bien rattachés au connecteur.
+
+## Fiches liées
+
+[[sync-jobs]] · [[grc-overview]] · [[arm-request]]
