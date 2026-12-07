@@ -11,7 +11,7 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | Rôles PFCG | 9 | 0 | 0 | 0 | 9 | à réécrire |
 | SU24 / SU22 / SU25 | 4 | 3 | 0 | 0 | 4 | à réécrire |
 | Rôles standard S/4 | 3 | 3 | 0 | 0 | 3 | ok |
-| Fiori pour la sécurité | 10 | 0 | 0 | 0 | 10 | à réécrire |
+| Fiori pour la sécurité | 10 | 0 | 1 | 5 | 4 | à réécrire |
 | Spécificités S/4 | 4 | 4 | 0 | 0 | 4 | ok |
 | Domaines spécialisés | 2 | 2 | 0 | 0 | 2 | partiel |
 | Dépannage | 5 | 0 | 0 | 0 | 5 | à réécrire |
@@ -27,8 +27,8 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | Authentification | 1 | 1 | 0 | 0 | 1 | partiel |
 | Utilisateurs critiques | 4 | 4 | 0 | 0 | 4 | ok |
 | Durcissement | 2 | 1 | 0 | 0 | 2 | partiel |
-| Communication | 5 | 5 | 0 | 0 | 5 | ok |
-| Journalisation | 3 | 2 | 0 | 0 | 3 | à réécrire |
+| Communication | 5 | 5 | 2 | 1 | 2 | ok |
+| Journalisation | 3 | 2 | 0 | 1 | 2 | à réécrire |
 | Correctifs | 1 | 1 | 0 | 0 | 1 | partiel |
 | Sécurité du code | 2 | 2 | 0 | 0 | 2 | partiel |
 | HANA et BTP | 2 | 2 | 0 | 0 | 2 | partiel |
@@ -44,8 +44,8 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | Domaine | Fiches | Format 6 sections | Vérifiée | Confirmée par recherche | À vérifier | État |
 |---|---|---|---|---|---|---|
 | Dépannage | 1 | 0 | 0 | 0 | 1 | partiel |
-| Architecture GRC | 4 | 0 | 0 | 0 | 4 | à réécrire |
-| Access Control | 6 | 0 | 0 | 0 | 6 | à réécrire |
+| Architecture GRC | 4 | 0 | 0 | 1 | 3 | à réécrire |
+| Access Control | 6 | 0 | 0 | 1 | 5 | à réécrire |
 | Process Control | 2 | 2 | 0 | 0 | 2 | partiel |
 | Risk Management | 2 | 2 | 0 | 0 | 2 | partiel |
 | Évolutions | 2 | 2 | 0 | 0 | 2 | partiel |
@@ -67,6 +67,6 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | équivalences ECC → S/4 | ≥ 100 | 18 |
 | risques SoD génériques | ≥ 60 | 0 |
 
-**Total** : 102 fiches (41 au format complet). Confiance : 0 vérifiées (page lue), 0 confirmées par recherche, 102 à vérifier.
+**Total** : 102 fiches (41 au format complet). Confiance : 3 vérifiées (page lue), 9 confirmées par recherche, 90 à vérifier.
 
 Règle : aucune entrée sans certitude ; sans source lue ou confirmée, `confiance: a-verifier`.

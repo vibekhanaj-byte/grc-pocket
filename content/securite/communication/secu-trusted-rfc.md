@@ -12,8 +12,11 @@ tcodes: [SMT1, SM59, STAUTHTRACE]
 objets: [S_RFCACL, S_RFC]
 tables: [RFCSYSACL]
 liens_internes: [secu-rfc-hardening, rfc-auth]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/SAP_NETWEAVER_700/108f625f6c53101491e88dc4cf51a6cc/48956eb194cc73e9e10000000a42189b.html
+  - https://help.sap.com/docs/SAP_NETWEAVER_700/108f625f6c53101491e88dc4cf51a6cc/4895128d94cc73eae10000000a42189b.html
+confiance: recherche
+# À confirmer: SMT1, rôle trusted/trusting et S_RFCACL confirmés par page lue ; champs RFC_SYSID/RFC_CLIENT/RFC_USER, table RFCSYSACL et exclusion de S_RFCACL de SAP_ALL confirmés seulement par résumé de recherche
 last_reviewed: '2026-12-07'
 ---
 
@@ -23,9 +26,10 @@ Quand une interface « sans mot de passe » existe entre deux systèmes et que v
 
 ## Diagnostic rapide
 
-- Une relation de confiance est déclarée dans le système appelé (`SMT1`, table `RFCSYSACL`) et utilisée par une destination `SM59` du système appelant.
+- Une relation de confiance est déclarée dans le système appelé, dit « trusting », avec `SMT1` ; le système appelant est le « trusted » (aide SAP). Les entrées sont stockées dans la table `RFCSYSACL` (d’après des résultats de recherche). Une destination doit exister pour ce système.
 - L’objet `S_RFCACL` décide quels systèmes, clients et utilisateurs sont acceptés ; un `*` dans ces champs élargit fortement la confiance.
 - Le risque : compromettre un système de confiance donne accès à tous ceux qui lui font confiance.
+- L’aide SAP signale la fonction `AUTHORITY_CHECK_TRUSTED_SYSTEM` pour contrôler à l’avance les droits des utilisateurs connectés.
 
 ## Procédure pas à pas
 

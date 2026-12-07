@@ -42,6 +42,7 @@ liens_internes:
   - odata-activate
 sources: []
 confiance: a-verifier
+# À confirmer: tableau symptômes/causes (403, 404, 500) non encore vérifié
 last_reviewed: '2026-12-07'
 ---
 | Symptom | Likely cause | Check |

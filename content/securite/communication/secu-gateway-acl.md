@@ -12,8 +12,10 @@ tcodes: [SMGW, RZ11]
 objets: []
 tables: []
 liens_internes: [secu-rfc-hardening, ref-params]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/doc/saphelp_nw75/7.5.5/en-US/e2/16d0427a2440fc8bfc25e786b8e11c/content.htm
+confiance: lue
+# À confirmer: page de l'aide NW 7.5.5 lue en entier ; vérifier le chemin de menu et la syntaxe sur la documentation de votre release (S/4HANA)
 last_reviewed: '2026-12-07'
 ---
 
@@ -24,8 +26,9 @@ Pour vérifier les règles d’accès à la passerelle lors d’un audit réseau
 ## Diagnostic rapide
 
 - La passerelle applique des listes de contrôle d’accès contenues dans deux fichiers : `secinfo` (démarrage de programmes) et `reginfo` (enregistrement de serveurs externes).
-- Leur emplacement est défini par les paramètres `gw/sec_info` et `gw/reg_info`.
-- `SMGW` permet de surveiller les connexions actives de la passerelle.
+- Leur emplacement est défini par les paramètres `gw/sec_info` et `gw/reg_info` ; par défaut `$(DIR_DATA)/secinfo` et `$(DIR_DATA)/reginfo` (aide SAP).
+- `SMGW` (moniteur de passerelle) permet d’afficher les fichiers ; l’éditeur d’ACL se trouve sous Goto → Expert Functions → External Security → Maintenance of ACL Files, et les fichiers se rechargent sans redémarrer la passerelle (aide SAP).
+- Deux versions de syntaxe existent : la version 2 permet d’interdire explicitement le démarrage ou l’enregistrement d’un programme, la version 1 non.
 
 ## Procédure pas à pas
 
@@ -33,8 +36,8 @@ Pour vérifier les règles d’accès à la passerelle lors d’un audit réseau
 2. Ouvrez les deux fichiers sur le serveur (avec l’équipe Basis) et exportez-les pour la revue.
 3. Repérez toute règle de type « tout autoriser » pour un hôte ou un programme.
 4. Comparez avec la liste des interfaces connues ; chaque règle doit avoir un propriétaire.
-5. Avec `SMGW`, listez les connexions actives et rapprochez-les des règles.
-6. Faites corriger les fichiers via le processus de changement Basis, puis rechargez les règles.
+5. Dans `SMGW`, affichez les fichiers chargés et vérifiez qu’ils correspondent aux copies exportées.
+6. Faites corriger les fichiers via le processus de changement Basis, puis rechargez-les depuis `SMGW` (Maintenance of ACL Files), sans redémarrage.
 7. Conservez une copie datée des fichiers comme preuve.
 
 ## Pièges fréquents

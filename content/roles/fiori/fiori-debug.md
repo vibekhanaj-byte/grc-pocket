@@ -36,8 +36,10 @@ tcodes:
 objets: []
 tables: []
 liens_internes: []
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/SAP_FIORI_OVERVIEW/47d8a2e60bf2442c8e0675961953eef6/900486cbf1234b638289d41d5fbb5366.html
+confiance: recherche
+# À confirmer: raccourcis Ctrl+Alt+Shift+P/S, sap-ui-debug et /IWFND/TRACES non confirmés ; confirmé : /UI2/FLIA, App Support
 last_reviewed: '2026-12-07'
 ---
 -   **Browser F12**: Network (failed calls, status codes), Console (UI5 errors).

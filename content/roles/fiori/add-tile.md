@@ -32,8 +32,11 @@ liens_internes:
   - catalogs
   - spaces
   - tile-missing
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/fa9344533d2e6757e10000000a44538d.html
+  - https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/1b023c1cad774eeb8b85b25c86d94f87.html
+confiance: recherche
+# À confirmer: bibliothèque d'apps (Fiori apps reference library), /UI2/FLPD_CUST et IWSV côté back-end non confirmés par page lue
 last_reviewed: '2026-12-07'
 ---
 1.  Look up the app in the **SAP Fiori apps reference library** (search the app name/ID). Note: technical catalog, business catalog, OData services, and required back-end roles.
