@@ -13,9 +13,10 @@ tcodes: [SUIM, RSUSR050, SU01]
 objets: []
 tables: []
 liens_internes: [who-has, mass-users, role-design-principles]
-sources: []
-confiance: a-verifier
-# À confirmer: SUIM → Comparaisons → Utilisateurs et rapport RSUSR050 : non confirmés par une source publique lue ; pratique de gouvernance (demande d'accès par rôle, approbation du responsable) à valider avec votre processus
+sources:
+  - https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/12342a299bb21847863aac7894d90564.html
+confiance: recherche
+# À confirmer: SUIM → Comparaisons et rapport RSUSR050 (variantes utilisateurs, rôles, profils, autorisations ; comparaison entre systèmes) lus dans l'aide SAP ; pratique de gouvernance (demande d'accès par rôle, confirmation du besoin par le responsable, accès obsolètes des collègues) : conservée, non confirmée par une page lue
 last_reviewed: '2026-12-07'
 ---
 
@@ -31,7 +32,7 @@ Quand un utilisateur ou son responsable demande « les mêmes accès » qu’un 
 
 ## Procédure pas à pas
 
-1. Comparez les deux utilisateurs : `SUIM` → Comparaisons → Utilisateurs, ou le rapport `RSUSR050` (à confirmer pour votre release).
+1. Comparez les deux utilisateurs : `SUIM` → Comparaisons (variante « From Users »), ou le rapport `RSUSR050`. Selon l’aide SAP lue, ce rapport compare deux utilisateurs, rôles (y compris composites), profils ou autorisations, dans le même système ou entre systèmes (destinations RFC `SM59` requises) ; pour un rôle composite, il liste les rôles simples puis compare les objets d’autorisation.
 2. Listez l’écart en rôles, pas en profils.
 3. Demandez au responsable de confirmer le besoin métier pour chaque rôle manquant.
 4. Faites passer chaque rôle manquant par la demande d’accès normale (GRC) pour conserver approbations et contrôles SoD.

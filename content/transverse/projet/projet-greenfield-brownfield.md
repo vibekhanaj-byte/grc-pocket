@@ -13,8 +13,10 @@ tcodes: [SU25, PFCG, SUIM]
 objets: []
 tables: []
 liens_internes: [su25-conversion, fiori-first-redesign, ws-role-design, ws-uat]
-sources: []
-confiance: a-verifier
+sources:
+  - https://support.sap.com/en/offerings-programs/support-services/data-management-landscape-transformation/selective-data-transition-engagement.html
+confiance: recherche
+# À confirmer: définition des trois approches (conversion = réutilisation, nouvelle implémentation = refonte, transfert sélectif de données = hybride) lue sur support.sap.com ; tableau comparatif sur les rôles, SU24, utilisateurs et risques, étapes du projet et durées : méthode de travail issue de la pratique, non prescrite par SAP, à adapter à votre contexte
 last_reviewed: '2026-12-07'
 ---
 
@@ -30,6 +32,8 @@ Au cadrage d’un projet S/4HANA, pour poser les bonnes hypothèses de charge et
 | Utilisateurs | Migrés ou recréés | Conservés |
 | SU24 | À construire proprement | À réconcilier avec `SU25` |
 | Risque principal | Retard de conception | Dette de rôles importée |
+
+La page SAP lue (offre « Selective Data Transition ») décrit la conversion de système comme la réutilisation (brownfield), la nouvelle implémentation comme la refonte (greenfield), et le transfert sélectif de données comme une troisième voie qui combine les deux. Dans ce cas, le périmètre des rôles dépend de ce qui est conservé : décidez-le au cadrage.
 
 ## Procédure pas à pas
 

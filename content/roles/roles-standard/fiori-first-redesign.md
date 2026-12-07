@@ -13,8 +13,10 @@ tcodes: [PFCG, SU24, STUSERTRACE]
 objets: [S_SERVICE]
 tables: []
 liens_internes: [sap-br-roles, role-from-usage, role-design-principles, projet-greenfield-brownfield]
-sources: []
-confiance: a-verifier
+sources:
+  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/creating-business-roles-for-sap-fiori-content
+confiance: recherche
+# À confirmer: rôles métier livrés comme modèles, catalogue dans le menu de rôle et PRGN_COMPARE_ROLE_MENU lus dans le cours SAP Learning ; démarche de conception (ne pas convertir les rôles ECC un à un, rôles à la tâche puis composites, nettoyage de SU24, comparaison avec l'usage réel) : méthode de travail, non prescrite par SAP
 last_reviewed: '2026-12-07'
 ---
 
@@ -26,6 +28,7 @@ Au cadrage de la conception des rôles d’un projet S/4HANA, pour décider s’
 
 - Rôles ECC très larges, nombreux objets « manuels », menus pleins de transactions obsolètes.
 - Les utilisateurs travailleront surtout dans Fiori : l’unité de conception devient la tâche (catalogue métier), pas la transaction.
+- Selon le cours SAP Learning lu, SAP livre des rôles métier comme modèles (à copier et affiner ; leurs définitions se trouvent dans la bibliothèque de référence des applications Fiori), chacun associé à un rôle d’autorisations dans le système. Le cours recommande d’ajouter un catalogue au menu du rôle plutôt que des services OData isolés ; lorsqu’un catalogue change, le rapport `PRGN_COMPARE_ROLE_MENU` (ou la comparaison dans PFCG) identifie les rôles à mettre à jour, sauf pour les applications ajoutées à la main.
 
 ## Procédure pas à pas
 

@@ -14,13 +14,16 @@ objets: []
 tables: []
 liens_internes: [composite, derived]
 sources:
-  - https://help.sap.com/docs/SAP_NETWEAVER_740/c6e6d078ab99452db94ed7b3b7bbcccf/42271d24d86211d2961a0000e82de14a.html
-confiance: a-verifier
-# À confirmer: définitions courantes ; seule la notion de rôle composite est confirmée par une page lue ; les autres définitions (objet à 10 champs au plus, niveau organisationnel, mitigation, firefighter, CUA, mappage cible, intention) sont à confirmer dans la documentation SAP
+  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/explaining-elements-and-terminology-of-the-abap-authorization-concept
+confiance: recherche
+# À confirmer: classe, objet (1 à 10 champs), champ, autorisation, profil, rôle et utilisateur lus dans le cours SAP Learning ; rôle composite confirmé auparavant ; niveau organisationnel, SoD, mitigation, firefighter, CUA, mappage de cible et intention : définitions courantes conservées, non confirmées par une page lue
 last_reviewed: '2026-12-07'
 ---
 
-- **Objet d’autorisation** : au plus 10 champs qui forment un contrôle (par exemple société + activité).
+- **Classe d’objets d’autorisation** : regroupement logique d’objets (par exemple la classe FI, dont les objets commencent par `F_`).
+- **Champ d’autorisation** : plus petite unité contrôlée (par exemple `ACTVT`).
+- **Objet d’autorisation** : de 1 à 10 champs qui forment un contrôle (par exemple société + activité).
+- **Objets spécifiques** : le cours SAP lu indique que les classes, objets et champs d’autorisation développés chez vous commencent par Y ou Z (notes SAP 20643 et 16466 citées par le cours) ; les autorisations et profils sont des objets de paramétrage et ne se nomment pas dans l’espace Y/Z.
 - **Autorisation** : un jeu de valeurs pour un objet.
 - **Profil** : conteneur d’autorisations, généré à partir d’un rôle.
 - **Rôle** : conteneur PFCG : menu + autorisations + utilisateurs.

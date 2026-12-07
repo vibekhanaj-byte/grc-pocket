@@ -12,8 +12,9 @@ export const usefulCodes = (f: Fiche) => [...new Set([...f.tcodes, ...f.objets, 
 export const domIcon = (id: string) => DOMAINS.find((d) => d.id === id)?.icon ?? 'book'
 void ICONS
 
-export function ConfPill({ c }: { c: string }) {
+export function ConfPill({ c, type }: { c: string; type?: string }) {
   const s = ui(useUser().settings.lang)
+  if ((type === 'methode' || type === 'modele') && c === 'a-verifier') return <span class="pill meth" title="Contenu de méthode : il n’affirme rien de technique propre à SAP, donc aucune source SAP n’est attendue.">{type === 'methode' ? 'Méthode' : 'Modèle'}</span>
   return <span class={'pill ' + c} title={s.confHelp[c]}>{s.conf[c]}</span>
 }
 
@@ -37,7 +38,7 @@ export function Row({ f, terms = [] }: { f: Fiche; terms?: string[] }) {
         <div class="meta">
           <span class="cat">{f.own ? s.nav.mine : domLabel(f.domaine, L)}</span>
           {chips.map((c) => <code key={c} data-nocopy>{c}</code>)}
-          {!f.own && <ConfPill c={f.confiance} />}
+          {!f.own && <ConfPill c={f.confiance} type={f.type} />}
         </div>
       </div>
     </a>

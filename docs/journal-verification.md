@@ -183,3 +183,24 @@ Corrections (source qui contredit) : aucune.
 Nuances ajoutées (pas des corrections) : SU53 conserve jusqu'à 100 contrôles échoués sur trois heures (la fiche disait « le dernier ») ; sens de ACTVT dépendant de l'objet (22 = ajouter des utilisateurs à des rôles pour S_USER_GRP) ; le cours cite RSUSR070 pour les rôles modèles SAP.
 Points non confirmés : affichage de SU53 pour un autre utilisateur (S_USER_AUT cité par un résumé de recherche et par le cours), RSUSR002 / RSUSR008_009_NEW / ST03N, table des symptômes HTTP, IWSV, SCOPE de SUPC/PFUD, SWI1/SLG1 pour GRC, étapes 2c/2d de SU25, valeurs ACTVT 07/10/43/70/A9.
 Sources illisibles : guides PDF (conversion S/4HANA, guides GRC), blogs/communauté.
+
+### Lot V5 — 10 fiches (critique, tables, glossaire, redesign Fiori, projet, comparaison, paramètres)
+Niveau avant → après (pages lues avec Playwright) :
+- critical : à vérifier → recherche (guide SAP Solution Manager 7.2 « SAP Basis Critical Authorizations and Combinations »)
+- ref-tables : à vérifier → recherche (aide « SAP Tables Useful For Basis Admin »)
+- ref-glossary, ref-objects : à vérifier → recherche (cours « Explaining Elements and Terminology of the ABAP Authorization Concept »)
+- fiori-first-redesign : à vérifier → recherche (cours « Creating Business Roles for SAP Fiori Content »)
+- fiori-su24 : recherche (inchangé) ; IWSV côté back-end désormais confirmé par ce cours
+- projet-greenfield-brownfield : à vérifier → recherche (page support.sap.com « Selective Data Transition Engagement »)
+- compare-users : à vérifier → recherche (aide « Comparison in the User Information System », RSUSR050)
+- ref-params : à vérifier → recherche (aides « Logging Off Inactive Users », « Globally Deactivating Authorization Checks », cours sur l'installation)
+Corrections (source qui contredit) : aucune.
+Nuance : l'aide « SAP Tables Useful For Basis Admin » cite USR04 (profils affectés à l'utilisateur) ; la fiche cite UST04 : les deux lignes sont conservées (UST04 reste « à confirmer »).
+Points non confirmés : auth/check/calltransaction, rsau/enable, USH02/USH04, USR40, AGR_TEXTS, AGR_HIER/AGR_BUFFI ; S_BTCH_ADM, SM49/SM69, S_LOG_COM dans « critical ».
+
+### Badge « Méthode » / « Modèle »
+Les 12 fiches de type methode ou modele (ws-*, tpl-*) affichent un badge « Méthode » ou « Modèle » à la place de « À vérifier » : elles n'affirment rien de technique propre à SAP. Leur champ confiance reste a-verifier dans les données.
+
+### État de reprise
+- 102 fiches : 0 lue · 85 recherche · 17 a-verifier (12 méthode/modèle sans source SAP attendue + connectors, grc-iag-migration, grc-rm-risk-assessment, display-role, role-design-principles).
+- Ces 5 dernières n'ont pas de page publique lisible qui confirme leurs points clés (pratique de conception ou configuration GRC non documentée publiquement).

@@ -14,10 +14,9 @@ objets: []
 tables: []
 liens_internes: [su24, odata-activate, fiori-arch]
 sources:
-  - https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/fa9344533d2e6757e10000000a44538d.html
-  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/explaining-sap-fiori-authorization-model
+  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/creating-business-roles-for-sap-fiori-content
 confiance: recherche
-# À confirmer: IWSG pour le menu de rôle PFCG et logique catalogue → services OData → autorisations lus dans l'aide et le cours SAP ; IWSV côté back-end, format du nom IWSG et propositions livrées par SAP pour les services standard : conservés, non confirmés
+# À confirmer: IWSG pour le menu de rôle PFCG, IWSV côté back-end (propositions métier), logique catalogue → services OData → autorisations lus dans l'aide et les cours SAP ; format du nom IWSG (version sur quatre chiffres) et propositions livrées par SAP pour les services standard : conservés, non confirmés
 last_reviewed: '2026-12-07'
 ---
 
@@ -44,7 +43,7 @@ Quand un rôle Fiori ne propose pas les bonnes autorisations back-end pour un se
 
 ## Pièges fréquents
 
-- Maintenir le mauvais type (IWSG contre IWSV) : les propositions n’apparaissent pas.
+- Maintenir le mauvais type (IWSG contre IWSV) : les propositions n’apparaissent pas. Selon le cours SAP Learning lu, les valeurs par défaut SU24 des objets IWSG ne contiennent que les autorisations de démarrage (front-end), tandis que celles des objets IWSV contiennent surtout les objets d’autorisation métier utilisés à l’exécution du service (back-end).
 - Oublier le zéro de tête de la version dans le nom IWSG.
 - Compter sur des propositions SAP pour un service Z : elles n’existent pas.
 - Ne pas retracer après un changement du service.

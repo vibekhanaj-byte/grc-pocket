@@ -232,3 +232,4 @@ mark{background:none;color:var(--acc2);font-weight:600}
 .chk{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:12px 0}.chk label{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--ln);border-radius:10px;cursor:pointer}.chk label.on{opacity:.65}.chk label.on span{text-decoration:line-through}.chk input{margin-top:3px;width:18px;height:18px;flex:none}
 .dblock h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.card ul{margin:6px 0 6px 18px}.acts{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
 a.dom.tool{text-decoration:none;color:inherit}
+.pill.meth{color:var(--acc2);background:color-mix(in srgb,var(--acc) 12%,transparent);border-color:color-mix(in srgb,var(--acc) 35%,transparent)}

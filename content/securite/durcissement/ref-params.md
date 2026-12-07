@@ -14,10 +14,11 @@ objets: [S_RFC, S_TCODE]
 tables: []
 liens_internes: [secu-password-policy, secu-audit-log-setup]
 sources:
-  - https://help.sap.com/docs/SAP_NETWEAVER_750/f7dd32926c1c4fcf889a4303d833a22b/4ac3f18f8c352470e10000000a42189c.html
-  - https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/4ca0ac7a68243b9ee10000000a42189b.html?locale=en-US
-confiance: a-verifier
-# À confirmer: paramètres login/min_password_lng, login/fails_to_user_lock, login/failed_user_auto_unlock, login/password_expiration_time, login/disable_multi_gui_login, login/fails_to_session_end, login/no_automatic_user_sapstar et auth/rfc_authority_check : noms et effets lus dans l'aide SAP NetWeaver 7.50 (valeurs par défaut variables selon la release) ; auth/no_check_in_some_cases (résumé de recherche), auth/object_disabling_active, auth/check/calltransaction, rdisp/gui_auto_logout et rsau/enable : conservés, non confirmés par une page lue
+  - https://help.sap.com/docs/ABAP_PLATFORM_NEW/ad77b44570314f6d8c3a8a807273084c/526717e0439b11d1896f0000e8322d00.html
+  - https://help.sap.com/doc/saphelp_nw75/7.5.5/en-US/52/671463439b11d1896f0000e8322d00/content.htm
+  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/investigating-installation-and-upgrade-tasks
+confiance: recherche
+# À confirmer: login/* et auth/rfc_authority_check lus dans l'aide NetWeaver 7.50 (valeurs par défaut variables selon la release) ; auth/no_check_in_some_cases (cours SAP), auth/object_disabling_active (aide SAP, ancienne version) et rdisp/gui_auto_logout (aide SAP ABAP Platform) lus ; auth/check/calltransaction et rsau/enable : conservés, non confirmés par une page lue (sur les releases récentes, la configuration du journal d'audit se fait principalement via RSAU_CONFIG)
 last_reviewed: '2026-12-07'
 ---
 
@@ -33,10 +34,10 @@ Les valeurs par défaut ci-dessous viennent de l’aide SAP NetWeaver 7.50 ; ell
 | `login/disable_multi_gui_login` | Bloquer les connexions parallèles | 0 |
 | `login/no_automatic_user_sapstar` | Contrôle l’utilisateur d’urgence `SAP*` | 1 |
 | `auth/rfc_authority_check` | Contrôles `S_RFC` activés ou non | selon release |
-| `auth/no_check_in_some_cases` | Active les indicateurs de contrôle SU24 | à confirmer |
-| `auth/object_disabling_active` | Autorise la désactivation globale d’objets (`AUTH_SWITCH_OBJECTS`) | à confirmer |
+| `auth/no_check_in_some_cases` | Active les indicateurs de contrôle SU24 (nécessaire à la maintenance des rôles) | Y par défaut (cours SAP lu) |
+| `auth/object_disabling_active` | Valeur Y : autorise la désactivation globale des contrôles pour des objets choisis (`SU25` ou `AUTH_SWITCH_OBJECTS`) ; impossible pour les objets Basis et RH | selon release |
 | `auth/check/calltransaction` | Contrôle `S_TCODE` sur `CALL TRANSACTION` | à confirmer |
-| `rdisp/gui_auto_logout` | Délai d’inactivité d’une session | à confirmer |
+| `rdisp/gui_auto_logout` | Délai d’inactivité en secondes avant déconnexion automatique ; les données non enregistrées sont perdues | non activé par défaut ; 0 ou paramètre supprimé = désactivé |
 | `rsau/enable` | Journal d’audit de sécurité actif | à confirmer |
 
 > [!NOTE]

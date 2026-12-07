@@ -14,9 +14,9 @@ objets: []
 tables: []
 liens_internes: [ref-actvt, critical]
 sources:
-  - https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/4ca0ac7a68243b9ee10000000a42189b.html?locale=en-US
-confiance: a-verifier
-# À confirmer: l'aide lue confirme S_TCODE, S_START, S_PROGRAM, S_RFC, S_TABU_DIS, S_TABU_NAM, S_TABU_CLI, S_TABU_LIN et F_BKPF_BUK (exemple) ; les autres objets de la liste (FI, CO, MM, SD, partenaire, RH) sont à confirmer dans SU21
+  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/explaining-elements-and-terminology-of-the-abap-authorization-concept
+confiance: recherche
+# À confirmer: l'aide lue confirme S_TCODE, S_START, S_PROGRAM, S_RFC, S_TABU_DIS, S_TABU_NAM, S_TABU_CLI, S_TABU_LIN et F_BKPF_BUK (exemple) ; les autres objets de la liste (FI, CO, MM, SD, partenaire, RH) sont à confirmer dans SU21 ; F_BKPF_BUK, F_KNA1_BUK, F_LFA1_APP et M_RECH_BUK cités comme exemples dans le cours SAP Learning lu (documents, partie société du maître client, application fournisseur, déblocage de factures par société)
 last_reviewed: '2026-12-07'
 ---
 

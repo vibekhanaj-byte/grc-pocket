@@ -6,16 +6,16 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 
 | Domaine | Fiches | Format 6 sections | Vérifiée | Confirmée par recherche | À vérifier | État |
 |---|---|---|---|---|---|---|
-| Fondamentaux | 7 | 1 | 0 | 2 | 5 | à réécrire |
-| Utilisateurs | 5 | 5 | 0 | 4 | 1 | ok |
-| Rôles PFCG | 9 | 9 | 0 | 6 | 3 | ok |
-| SU24 / SU22 / SU25 | 4 | 4 | 0 | 2 | 2 | ok |
-| Rôles standard S/4 | 3 | 3 | 0 | 2 | 1 | ok |
-| Fiori pour la sécurité | 10 | 9 | 0 | 8 | 2 | à réécrire |
+| Fondamentaux | 7 | 1 | 0 | 7 | 0 | à réécrire |
+| Utilisateurs | 5 | 5 | 0 | 5 | 0 | ok |
+| Rôles PFCG | 9 | 9 | 0 | 7 | 2 | ok |
+| SU24 / SU22 / SU25 | 4 | 4 | 0 | 4 | 0 | ok |
+| Rôles standard S/4 | 3 | 3 | 0 | 3 | 0 | ok |
+| Fiori pour la sécurité | 10 | 9 | 0 | 10 | 0 | à réécrire |
 | Spécificités S/4 | 4 | 4 | 0 | 4 | 0 | ok |
 | Domaines spécialisés | 2 | 2 | 0 | 2 | 0 | partiel |
-| Dépannage | 5 | 5 | 0 | 3 | 2 | ok |
-| Projet S/4 | 1 | 1 | 0 | 0 | 1 | partiel |
+| Dépannage | 5 | 5 | 0 | 5 | 0 | ok |
+| Projet S/4 | 1 | 1 | 0 | 1 | 0 | partiel |
 | Ateliers | 4 | 4 | 0 | 0 | 4 | ok |
 | Équipe et gouvernance | 2 | 2 | 0 | 0 | 2 | partiel |
 | Modèles de réponse | 6 | 6 | 0 | 0 | 6 | ok |
@@ -26,7 +26,7 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 |---|---|---|---|---|---|---|
 | Authentification | 1 | 1 | 0 | 1 | 0 | partiel |
 | Utilisateurs critiques | 4 | 4 | 0 | 4 | 0 | ok |
-| Durcissement | 2 | 1 | 0 | 1 | 1 | partiel |
+| Durcissement | 2 | 1 | 0 | 2 | 0 | partiel |
 | Communication | 5 | 5 | 0 | 5 | 0 | ok |
 | Journalisation | 3 | 2 | 0 | 3 | 0 | à réécrire |
 | Correctifs | 1 | 1 | 0 | 1 | 0 | partiel |
@@ -34,7 +34,7 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | HANA et BTP | 2 | 2 | 0 | 2 | 0 | partiel |
 | Protection des données | 2 | 2 | 0 | 2 | 0 | partiel |
 | Audit et conformité | 1 | 1 | 0 | 1 | 0 | partiel |
-| Projet S/4 | 1 | 1 | 0 | 0 | 1 | partiel |
+| Projet S/4 | 1 | 1 | 0 | 1 | 0 | partiel |
 | Ateliers | 0 | 0 | 0 | 0 | 0 | à faire |
 | Équipe et gouvernance | 0 | 0 | 0 | 0 | 0 | à faire |
 | Modèles de réponse | 0 | 0 | 0 | 0 | 0 | à faire |
@@ -43,13 +43,13 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 
 | Domaine | Fiches | Format 6 sections | Vérifiée | Confirmée par recherche | À vérifier | État |
 |---|---|---|---|---|---|---|
-| Dépannage | 1 | 1 | 0 | 0 | 1 | partiel |
+| Dépannage | 1 | 1 | 0 | 1 | 0 | partiel |
 | Architecture GRC | 4 | 3 | 0 | 3 | 1 | à réécrire |
 | Access Control | 6 | 6 | 0 | 6 | 0 | ok |
 | Process Control | 2 | 2 | 0 | 2 | 0 | partiel |
 | Risk Management | 2 | 2 | 0 | 1 | 1 | partiel |
 | Évolutions | 2 | 2 | 0 | 1 | 1 | partiel |
-| Projet S/4 | 1 | 1 | 0 | 0 | 1 | partiel |
+| Projet S/4 | 1 | 1 | 0 | 1 | 0 | partiel |
 | Ateliers | 4 | 4 | 0 | 0 | 4 | ok |
 | Équipe et gouvernance | 2 | 2 | 0 | 0 | 2 | partiel |
 | Modèles de réponse | 2 | 2 | 0 | 0 | 2 | partiel |
@@ -67,6 +67,6 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | équivalences ECC → S/4 | ≥ 100 | 18 |
 | risques SoD génériques | ≥ 60 | 0 |
 
-**Total** : 102 fiches (92 au format complet). Confiance : 0 vérifiées (page lue), 68 confirmées par recherche, 34 à vérifier.
+**Total** : 102 fiches (92 au format complet). Confiance : 0 vérifiées (page lue), 85 confirmées par recherche, 17 à vérifier.
 
 Règle : aucune entrée sans certitude ; sans source lue ou confirmée, `confiance: a-verifier`.

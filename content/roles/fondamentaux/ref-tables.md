@@ -15,8 +15,8 @@ tables: [TDDAT, USR02]
 liens_internes: [ref-objects, table-access]
 sources:
   - https://help.sap.com/docs/SUPPORT_CONTENT/basis/3354611388.html
-confiance: a-verifier
-# À confirmer: USR02 (données de connexion), AGR_DEFINE (définition des rôles), AGR_USERS (rôle → utilisateur), AGR_AGRS (composites), AGR_1251 (valeurs d'autorisation), AGR_TCODES confirmés par résumé de recherche ; UST04, AGR_1252, AGR_1016, AGR_HIER, AGR_BUFFI, USOBX_C/USOBT_C (confirmés ailleurs : cf. fiche su24), USH02/USH04, USR40, TSTC : à confirmer
+confiance: recherche
+# À confirmer: USR02, AGR_DEFINE, AGR_USERS, AGR_AGRS, AGR_1251, AGR_1252, TSTC, TDDAT, USOBX/USOBT et leurs versions _C, TOBJ, TPGP lus dans l'aide SAP « SAP Tables Useful For Basis Admin » (qui cite USR04 pour les profils affectés à l'utilisateur) ; UST04, AGR_TEXTS, USR21 / ADRP, AGR_1016, AGR_TCODES, AGR_HIER / AGR_BUFFI, USH02 / USH04 et USR40 : conservés, non confirmés par une page lue ; noms à vérifier dans SE11
 last_reviewed: '2026-12-07'
 ---
 
@@ -25,6 +25,9 @@ last_reviewed: '2026-12-07'
 | USR02 | Données de connexion : type, verrou, validité, dernière connexion |
 | USR21 / ADRP | Utilisateur → personne / nom |
 | UST04 | Utilisateur → profils |
+| USR04 | Profils affectés à l’utilisateur (aide SAP lue) |
+| TOBJ | Objets d’autorisation |
+| TPGP | Groupes d’autorisation ABAP/4 |
 | AGR_USERS | Rôle → affectations d’utilisateurs avec dates |
 | AGR_DEFINE | Rôles (avec le rôle parent pour les dérivés) |
 | AGR_TEXTS | Descriptions des rôles |
