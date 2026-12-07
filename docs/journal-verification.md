@@ -209,6 +209,11 @@ Les 12 fiches de type methode ou modele (ws-*, tpl-*) affichent un badge « Mét
 - Équivalences ECC → S/4 (/equiv) : 21 entrées (18 clients/fournisseurs → BP + FD32 → UKM_BP, VKM1 → UKM_MY_DCDS, KONV → PRCD_ELEMENTS), toutes `verify: true`. Les trois nouvelles viennent de résumés de recherche (liste de simplification SAP, PDF non lu). **La cible « ≥ 100 équivalences » n'est pas atteinte** : je n'ajoute que ce qu'une source SAP confirme. Question pour vous : acceptez-vous des équivalences issues de la liste de simplification en PDF si vous me fournissez le fichier ?
 - Matrice SoD (/sod) : 19 fonctions, 18 conflits génériques (principes d'audit, sans identifiants de règles SAP) avec risque et mitigation habituelle. **Cible « ≥ 60 risques génériques » non atteinte** : volontairement limité à des principes que je peux justifier sans source SAP.
 - Quiz (/quiz) : 29 questions dérivées de fiches (niveau recherche) avec explication et lien vers la fiche ; progression stockée localement.
-- Lexique (/lexicon) : 42 termes FR/EN avec lien vers la fiche.
+- Lexique (/lexicon) : 43 termes FR/EN avec lien vers la fiche.
 - Validation : références de fiches et de t-codes, structure des questions, ids de la matrice.
 - Corrections (source qui contredit) : aucune.
+
+### Lot D1 — README, CONTRIBUTING, Lighthouse
+- README.md et CONTRIBUTING.md en français (règles absolues, types de fiches, niveaux de confiance, méthode de vérification, avant chaque commit).
+- Lighthouse (docs/lighthouse.md) : accessibilité 100, bonnes pratiques 100, SEO 100 (robots.txt ajouté), performance 70 à 91 selon la passe. Optimisation : index de recherche construit à la première ouverture, plus au démarrage.
+- Reste à faire côté performance : sortir le contenu du bundle principal (≈ 760 Ko).

@@ -35,13 +35,14 @@ export function App() {
   const hash = useHash()
   const [msg, setMsg] = useState('')
   const [pal, setPal] = useState(false)
+  const [searched, setSearched] = useState(false) // l'index de recherche n'est construit qu'à la première ouverture
   const sw = useRegisterSW({ onRegisteredSW: () => {} })
   const [needRefresh, setNeedRefresh] = sw.needRefresh
   const [offlineReady, setOfflineReady] = sw.offlineReady
 
   const fiches = useMemo(() => fichesFor(L), [L])
   const mineAsFiches: Fiche[] = useMemo(() => u.mine.map(mineToFiche), [u.mine])
-  const engine = useMemo(() => buildEngine({ fiches: fiches.concat(u.settings.notesOn ? mineAsFiches : []), tcodes: DATA.tcodes, objets: DATA.objets, tables: DATA.tables, parametres: DATA.parametres }), [fiches, mineAsFiches, u.settings.notesOn])
+  const engine = useMemo(() => (!searched ? null : buildEngine({ fiches: fiches.concat(u.settings.notesOn ? mineAsFiches : []), tcodes: DATA.tcodes, objets: DATA.objets, tables: DATA.tables, parametres: DATA.parametres })), [searched, fiches, mineAsFiches, u.settings.notesOn])
   const byId = useMemo(() => new Map(fiches.concat(mineAsFiches).map((f) => [f.id, f])), [fiches, mineAsFiches])
   const mode = u.settings.mode
   const theme = u.settings.theme
@@ -67,6 +68,7 @@ export function App() {
     return () => removeEventListener('keydown', onKey)
   }, [])
   useEffect(() => { setPal(false); scrollTo(0, 0) }, [hash])
+  useEffect(() => { if (pal) setSearched(true) }, [pal])
   useEffect(() => { document.body.style.overflow = pal ? 'hidden' : '' }, [pal])
 
   const route = hash.startsWith('/') ? hash : '/home'
@@ -136,7 +138,7 @@ export function App() {
         </div>
       </div>
       <nav class="tabs" aria-label="Sections">{navLinks(false)}</nav>
-      {pal && <Palette engine={engine} byId={byId} onClose={() => setPal(false)} />}
+      {pal && engine && <Palette engine={engine} byId={byId} onClose={() => setPal(false)} />}
       <div id="toast" class={msg ? 'on' : ''} role="status">{msg}</div>
       {(needRefresh || offlineReady) && (
         <div class="update" role="alert">
