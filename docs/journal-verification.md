@@ -28,3 +28,19 @@ Corrections (source qui contredit) : aucune.
 Points non confirmés (absents des sources lues, conservés) : voir le commentaire `# À confirmer:` de chaque fiche (S_ICF/S_SERVICE, SAP_NEW remplacé par un rôle généré, UST04/RSUSR002, USH02/USH04, SMICM ports, auth/check/calltransaction, compte d'administration HANA, clés d'accès BTP, RSUSR003).
 
 Sources illisibles : community.sap.com / blogs.sap.com (HTTP 403) ; PDF non lus.
+
+### Lot R1 — réécriture FR 6 sections : domaine PFCG (9 fiches)
+Niveau avant → après (sources) :
+- composite : à vérifier → recherche (aide « Creating Composite Roles » lue)
+- derived : à vérifier → recherche (cours SAP Learning « Implementing a Derived Role Strategy » lu ; aide « Symbols and Status Text » lue)
+- mass-maint : à vérifier → recherche (aide « Transporting and Distributing Roles » lue)
+- pfcg-single : à vérifier → recherche (aide « Symbols and Status Text in Authorization Administration » lue ; composite)
+- role-transport : à vérifier → recherche (aide « Transporting and Distributing Roles » lue)
+- transport-auth : à vérifier → recherche (même page)
+- display-role, naming, role-design-principles : à vérifier → à vérifier (pratiques de conception, aucune page publique ne les énonce ; une page lue sur le nommage seulement)
+
+Corrections (source qui contredit) : aucune. Sur `composite`, l'ancienne fiche disait « Menu can be merged from singles » : l'aide dit que le menu se lit avec « Read menu » et se restructure dans le composite sans toucher aux menus des rôles simples (précision, pas contradiction).
+
+Points non confirmés : voir `# À confirmer:` de chaque fiche (PFCG_MASS_VAL, PFCG_ORGFIELD_ROLES, codes retour STMS, rôle métier GRC/BRM, transport du contenu Fiori à part).
+
+Test modifié : la vérification des titres du prototype est supprimée (les titres sont traduits en français) ; `naming` utilise désormais l'exemple fictif 1010 au lieu de 1000 (liste CORRECTED du test).

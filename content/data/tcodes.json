@@ -1023,5 +1023,24 @@
    "roles"
   ],
   "verify": true
+ },
+ {
+  "code": "SM30",
+  "desc": "Table maintenance",
+  "group": "Customizing",
+  "kind": "tcode",
+  "modes": [
+   "roles",
+   "securite"
+  ]
+ },
+ {
+  "code": "SE10",
+  "desc": "Transport Organizer",
+  "group": "Transport",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
  }
 ]

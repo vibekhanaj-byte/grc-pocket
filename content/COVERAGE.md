@@ -8,7 +8,7 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 |---|---|---|---|---|---|---|
 | Fondamentaux | 7 | 0 | 0 | 0 | 7 | à réécrire |
 | Utilisateurs | 5 | 1 | 0 | 0 | 5 | à réécrire |
-| Rôles PFCG | 9 | 0 | 0 | 0 | 9 | à réécrire |
+| Rôles PFCG | 9 | 9 | 0 | 6 | 3 | ok |
 | SU24 / SU22 / SU25 | 4 | 3 | 0 | 0 | 4 | à réécrire |
 | Rôles standard S/4 | 3 | 3 | 0 | 0 | 3 | ok |
 | Fiori pour la sécurité | 10 | 0 | 0 | 6 | 4 | à réécrire |
@@ -58,7 +58,7 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 
 | Jeu | Cible | État |
 |---|---|---|
-| t-codes | ≥ 400 | 110 |
+| t-codes | ≥ 400 | 112 |
 | objets d'autorisation | ≥ 200 | 56 |
 | tables | ≥ 100 | 31 |
 | paramètres de profil | ≥ 60 | 15 |
@@ -67,6 +67,6 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | équivalences ECC → S/4 | ≥ 100 | 18 |
 | risques SoD génériques | ≥ 60 | 0 |
 
-**Total** : 102 fiches (41 au format complet). Confiance : 0 vérifiées (page lue), 31 confirmées par recherche, 71 à vérifier.
+**Total** : 102 fiches (50 au format complet). Confiance : 0 vérifiées (page lue), 37 confirmées par recherche, 65 à vérifier.
 
 Règle : aucune entrée sans certitude ; sans source lue ou confirmée, `confiance: a-verifier`.
