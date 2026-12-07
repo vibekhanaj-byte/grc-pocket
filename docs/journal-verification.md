@@ -57,3 +57,16 @@ Points non confirmés (conservés) : lettres de type A/B/C/S/L et règles de mot
 Décision de forme (voir « Questions pour moi ») : les fiches de référence (ref-*, critical) restent des tableaux traduits en français, sans les 6 sections (elles n'ont ni procédure ni pièges).
 
 Informations complémentaires trouvées dans les pages lues, à reporter : l'aide « Authorization Checks » confirme `S_TABU_DIS`/`S_TABU_NAM`/`S_TABU_CLI`/`S_TABU_LIN` et l'affectation du groupe via SE11/SE54 (utile pour secu-sensitive-tables, à repasser en lot ultérieur).
+
+### Lot R3 — réécriture FR : dépannage et Fiori (9 fiches)
+Niveau avant → après (sources) :
+- rfc-auth, role-not-working, catalogs, fiori-arch : à vérifier → recherche (aide « Authorization Checks », aide « Transporting and Distributing Roles », aide « Creating Composite Roles », cours « Identifying Authorization Checks », aide Fiori « Launchpad Content and Authorization Concept », aide « Creating Roles on Front-End… » — toutes lues)
+- missing-auth, trace, who-has, app-fails, fiori-su24 : à vérifier → à vérifier (sources partielles ; app-fails : aide « Tools For Error Analysis » lue)
+
+Corrections (source qui contredit) : aucune.
+
+Points non confirmés (conservés) : SU53 et son affichage pour un autre utilisateur ; fonctionnement de STAUTHTRACE/ST01/STUSERTRACE et `auth/auth_user_trace` ; RSUSR002/RSUSR070/RSUSR008_009_NEW/ST03N ; table des symptômes HTTP de app-fails ; motifs de noms SAP_TC_*/SAP_*_BC_* ; IWSV côté back-end ; RSUSR_S_RFC.
+
+Précision trouvée dans une page lue : l'aide Fiori décrit les groupes et l'ancienne page d'accueil comme obsolètes au profit des espaces et pages (déjà dans la fiche spaces).
+
+Test modifié : la faute de frappe testée en recherche passe de « authorizaton » à « autorisaton » (fiches désormais en français).

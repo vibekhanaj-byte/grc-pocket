@@ -1,35 +1,57 @@
 ---
 id: fiori-su24
-lang: en
-modes:
-  - roles
+lang: fr
+modes: [roles]
 domaine: fiori
-titre: SU24 for OData services
-resume: Make Fiori roles propose the right back-end auths.
-mots_cles:
-  - su24
-  - odata
-  - iwsg
-  - iwsv
-  - tadir
-  - service
-  - proposals
-  - fiori
+titre: "SU24 pour les services OData"
+resume: "Faire proposer par les rôles Fiori les bonnes autorisations back-end."
+mots_cles: ["SU24", "IWSG", "IWSV", "service OData", "TADIR Service", "PFCG"]
 niveau: avance
-releases:
-  - S/4 on-prem
-  - RISE
-tcodes:
-  - SU24
+releases: [S/4 on-prem, RISE]
+tcodes: [SU24, PFCG]
 objets: []
 tables: []
-liens_internes: []
+liens_internes: [su24, odata-activate, fiori-arch]
 sources:
   - https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/fa9344533d2e6757e10000000a44538d.html
 confiance: a-verifier
-# À confirmer: IWSG confirmé pour le menu de rôle ; rôle de SU24 et IWSV non confirmés
+# À confirmer: IWSG pour le menu de rôle PFCG confirmé dans l'aide SAP (page lue) ; IWSV côté back-end non confirmé ; format du nom IWSG et propositions livrées par SAP pour les services standard : conservés, non confirmés
 last_reviewed: '2026-12-07'
 ---
--   In `SU24`, choose type **TADIR Service** → `R3TR IWSG` (gateway service group metadata, front-end; confirmed for PFCG role menus on SAP Help) or `R3TR IWSV` (back-end service; not confirmed in the sources read). Name format for IWSG: `<technical name>_<four-digit version with leading zeros>`.
--   SAP delivers proposals for standard services; custom Z-services need you to maintain them from a trace.
--   In PFCG, adding the service to the menu pulls these proposals like a transaction would.
+
+## Quand utiliser cette fiche
+
+Quand un rôle Fiori ne propose pas les bonnes autorisations back-end pour un service OData, standard ou développé chez vous (service Z).
+
+## Diagnostic rapide
+
+- Dans `SU24`, choisissez le type **Service TADIR** puis `R3TR IWSG` (métadonnées du groupe de services de la passerelle, front-end ; confirmé pour les menus de rôle PFCG dans l’aide SAP) ou `R3TR IWSV` (service back-end ; non confirmé dans les sources lues).
+- Format du nom IWSG : `<nom technique>_<version sur quatre chiffres avec zéros>`.
+- SAP livre des propositions pour les services standard ; les services Z demandent que vous les maintenez à partir d’une trace.
+- Dans `PFCG`, ajouter le service au menu récupère ces propositions, comme pour une transaction.
+
+## Procédure pas à pas
+
+1. Identifiez le service OData (standard ou Z) et son type d’objet (IWSG ou IWSV).
+2. Tracez l’application pour relever les objets d’autorisation réellement contrôlés côté back-end ([[trace]]).
+3. Dans `SU24`, créez ou ouvrez l’entrée du service (type Service TADIR).
+4. Ajoutez les objets relevés avec leurs valeurs proposées, sans `*` injustifié.
+5. Dans `PFCG`, ajoutez le service au menu du rôle et vérifiez que les propositions apparaissent.
+6. Transportez la maintenance SU24 puis régénérez les rôles concernés.
+
+## Pièges fréquents
+
+- Maintenir le mauvais type (IWSG contre IWSV) : les propositions n’apparaissent pas.
+- Oublier le zéro de tête de la version dans le nom IWSG.
+- Compter sur des propositions SAP pour un service Z : elles n’existent pas.
+- Ne pas retracer après un changement du service.
+
+## Vérification
+
+- Le service ajouté au menu apporte les objets et valeurs attendus.
+- Aucun objet « Manuel » inutile n’est resté dans le rôle.
+- L’application fonctionne avec l’utilisateur de test sans `*` sur les objets métier.
+
+## Fiches liées
+
+[[su24]] · [[odata-activate]] · [[fiori-arch]]

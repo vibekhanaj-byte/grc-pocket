@@ -11,7 +11,7 @@ const ids = (q: string, o?: any) => eng.search(q, o).hits.filter((h) => h.type =
 
 describe('search', () => {
   it('finds by title word', () => expect(ids('firefighter')).toContain('eam'))
-  it('tolerates a typo', () => expect(ids('authorizaton')).toContain('missing-auth'))
+  it('tolerates a typo', () => expect(ids('autorisaton')).toContain('missing-auth'))
   it('FR term finds EN content (tuile = tile)', () => expect(ids('tuile')).toContain('tile-missing'))
   it('FR "verrouillé" finds the lock fiche', () => expect(ids('verrouillé')).toContain('locked'))
   it('ignores accents and case', () => expect(ids('VERROUILLE')).toContain('locked'))
