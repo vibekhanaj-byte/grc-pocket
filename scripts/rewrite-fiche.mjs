@@ -20,6 +20,6 @@ for (const it of JSON.parse(fs.readFileSync(process.argv[2], 'utf8'))) {
   if (it.todo) fm.push('# À confirmer: ' + it.todo)
   fm.push(`last_reviewed: '2026-12-07'`, '---', '')
   const ol = (a) => a.map((s, i) => `${i + 1}. ${s}`).join('\n'), ul = (a) => a.map((s) => `- ${s}`).join('\n')
-  const body = `## Quand utiliser cette fiche\n\n${it.quand}\n\n## Diagnostic rapide\n\n${ul(it.diag)}\n\n## Procédure pas à pas\n\n${ol(it.steps)}\n\n## Pièges fréquents\n\n${ul(it.pieges)}\n\n## Vérification\n\n${ul(it.verif)}\n\n${it.notes ? it.notes + '\n\n' : ''}## Fiches liées\n\n${it.liees || it.liens.map((l) => `[[${l}]]`).join(' · ')}\n`
+  const body = it.body ? it.body.replace(/\n*## Fiches liées[\s\S]*$/, '') + '\n' : `## Quand utiliser cette fiche\n\n${it.quand}\n\n## Diagnostic rapide\n\n${ul(it.diag)}\n\n## Procédure pas à pas\n\n${ol(it.steps)}\n\n## Pièges fréquents\n\n${ul(it.pieges)}\n\n## Vérification\n\n${ul(it.verif)}\n\n${it.notes ? it.notes + '\n\n' : ''}## Fiches liées\n\n${it.liees || it.liens.map((l) => `[[${l}]]`).join(' · ')}\n`
   fs.writeFileSync(f, fm.join('\n') + '\n' + body); console.log('ok', it.id)
 }

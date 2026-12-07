@@ -1,86 +1,34 @@
 ---
 id: ref-objects
-lang: en
-modes:
-  - roles
+lang: fr
+modes: [roles]
 domaine: fondamentaux
-titre: Most-used authorization objects by area
-resume: Recognise the object in a trace instantly.
-mots_cles:
-  - objects
-  - f_bkpf_buk
-  - m_best_bsa
-  - v_vbak_vko
-  - p_orgin
-  - s_tcode
-  - s_service
-  - objects
-  - list
+titre: "Objets d’autorisation courants par domaine"
+resume: "Aide-mémoire des objets fréquemment rencontrés."
+mots_cles: ["objets d'autorisation", "S_TCODE", "S_RFC", "F_BKPF_BUK", "M_BEST_EKO", "SU21"]
 niveau: intermediaire
-releases:
-  - S/4 on-prem
-  - RISE
-tcodes:
-  - SU21
-objets:
-  - S_TCODE
-  - S_START
-  - S_SERVICE
-  - S_RFC
-  - S_TABU_DIS
-  - S_TABU_NAM
-  - S_PROGRAM
-  - S_BTCH_JOB
-  - S_SPO_DEV
-  - S_GUI
-  - S_USER_GRP
-  - S_USER_AGR
-  - S_USER_PRO
-  - S_USER_AUT
-  - S_USER_TCD
-  - S_USER_VAL
-  - F_BKPF_BUK
-  - F_BKPF_KOA
-  - F_BKPF_BLA
-  - F_LFA1_BUK
-  - F_LFA1_APP
-  - F_KNA1_BUK
-  - F_REGU_BUK
-  - K_CSKS
-  - K_CCA
-  - K_ORDER
-  - M_BEST_BSA
-  - M_BEST_EKO
-  - M_BEST_WRK
-  - M_BANF_WRK
-  - M_MATE_WRK
-  - M_MSEG_WMB
-  - V_VBAK_VKO
-  - V_VBAK_AAT
-  - V_VBRK_VKO
-  - V_KNA1_VKO
-  - B_BUPA_GRP
-  - B_BUPA_RLT
-  - B_BUPA_FDG
-  - P_ORGIN
-  - P_ORGINCON
-  - P_PERNR
+releases: [S/4 on-prem, RISE]
+tcodes: [SU21]
+objets: []
 tables: []
-liens_internes: []
-sources: []
+liens_internes: [ref-actvt, critical]
+sources:
+  - https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/4ca0ac7a68243b9ee10000000a42189b.html?locale=en-US
 confiance: a-verifier
+# À confirmer: l'aide lue confirme S_TCODE, S_START, S_PROGRAM, S_RFC, S_TABU_DIS, S_TABU_NAM, S_TABU_CLI, S_TABU_LIN et F_BKPF_BUK (exemple) ; les autres objets de la liste (FI, CO, MM, SD, partenaire, RH) sont à confirmer dans SU21
 last_reviewed: '2026-12-07'
 ---
-| Area | Objects |
+
+| Domaine | Objets |
 | --- | --- |
 | Basis | S_TCODE, S_START, S_SERVICE, S_RFC, S_TABU_DIS, S_TABU_NAM, S_PROGRAM, S_BTCH_JOB, S_SPO_DEV, S_GUI |
-| User admin | S_USER_GRP, S_USER_AGR, S_USER_PRO, S_USER_AUT, S_USER_TCD, S_USER_VAL |
+| Administration des utilisateurs | S_USER_GRP, S_USER_AGR, S_USER_PRO, S_USER_AUT, S_USER_TCD, S_USER_VAL |
 | FI | F_BKPF_BUK, F_BKPF_KOA, F_BKPF_BLA, F_LFA1_BUK, F_LFA1_APP, F_KNA1_BUK, F_REGU_BUK |
 | CO | K_CSKS, K_CCA, K_ORDER |
 | MM | M_BEST_BSA, M_BEST_EKO, M_BEST_WRK, M_BANF_WRK, M_MATE_WRK, M_MSEG_WMB |
 | SD | V_VBAK_VKO, V_VBAK_AAT, V_VBRK_VKO, V_KNA1_VKO |
-| Business partner | B_BUPA_GRP, B_BUPA_RLT, B_BUPA_FDG |
-| HR | P_ORGIN, P_ORGINCON, PLOG, P_PERNR |
+| Partenaire d’affaires | B_BUPA_GRP, B_BUPA_RLT, B_BUPA_FDG |
+| RH | P_ORGIN, P_ORGINCON, PLOG, P_PERNR |
 
 > [!NOTE]
-> Use `SU21` to read any object's fields and documentation.
+> Utilisez `SU21` pour lire les champs et la documentation de chaque objet.

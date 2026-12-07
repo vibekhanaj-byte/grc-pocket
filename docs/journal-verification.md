@@ -5,7 +5,7 @@
 - **Site en ligne** : https://vibekhanaj-byte.github.io/grc-pocket/ (contrôlé avec Playwright mobile : service worker actif, manifeste et icônes 200, rechargement hors ligne OK, aucune requête externe, 0 erreur).
 
 ## Questions pour moi
-_(aucune pour l'instant)_
+- Les fiches de référence (ref-actvt, ref-objects, ref-tables, ref-glossary, ref-check-flow, critical) sont des tableaux : je les ai traduites en français sans imposer les 6 sections (procédure, pièges). Dis-moi si tu veux les convertir quand même.
 
 ## Lots
 
@@ -44,3 +44,16 @@ Corrections (source qui contredit) : aucune. Sur `composite`, l'ancienne fiche d
 Points non confirmés : voir `# À confirmer:` de chaque fiche (PFCG_MASS_VAL, PFCG_ORGFIELD_ROLES, codes retour STMS, rôle métier GRC/BRM, transport du contenu Fiori à part).
 
 Test modifié : la vérification des titres du prototype est supprimée (les titres sont traduits en français) ; `naming` utilise désormais l'exemple fictif 1010 au lieu de 1000 (liste CORRECTED du test).
+
+### Lot R2 — réécriture FR : fondamentaux, utilisateurs, SU24 (12 fiches)
+Niveau avant → après (sources) :
+- ref-check-flow, table-access, su24, user-types, locked, mass-users : à vérifier → recherche (cours SAP Learning « Identifying Authorization Checks » lu ; aide « Authorization Checks » lue ; aide SU22 « Editing Authorization Default Data » lue ; aide SU01 « User Administration Functions » lue ; aide « User Types » lue ; SU10 par résumé de recherche)
+- ref-glossary, ref-actvt, ref-tables, ref-objects, critical, compare-users : à vérifier → à vérifier (sources partielles notées en commentaire)
+
+Corrections (source qui contredit) : aucune.
+
+Points non confirmés (conservés) : lettres de type A/B/C/S/L et règles de mot de passe par type ; valeurs UFLAG et paramètre `login/fails_to_user_lock` ; TDDAT et `&SAP_EDIT` ; `auth/no_check_in_some_cases` ; étapes SU25 2a–2d ; UST04, AGR_1252/1016/HIER/BUFFI, USH02/USH04, USR40 ; valeurs ACTVT autres que 01/02/03/06 ; liste des objets critiques hors SAP_ALL ; RSUSR050.
+
+Décision de forme (voir « Questions pour moi ») : les fiches de référence (ref-*, critical) restent des tableaux traduits en français, sans les 6 sections (elles n'ont ni procédure ni pièges).
+
+Informations complémentaires trouvées dans les pages lues, à reporter : l'aide « Authorization Checks » confirme `S_TABU_DIS`/`S_TABU_NAM`/`S_TABU_CLI`/`S_TABU_LIN` et l'affectation du groupe via SE11/SE54 (utile pour secu-sensitive-tables, à repasser en lot ultérieur).

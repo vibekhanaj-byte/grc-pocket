@@ -6,10 +6,10 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 
 | Domaine | Fiches | Format 6 sections | Vérifiée | Confirmée par recherche | À vérifier | État |
 |---|---|---|---|---|---|---|
-| Fondamentaux | 7 | 0 | 0 | 0 | 7 | à réécrire |
-| Utilisateurs | 5 | 1 | 0 | 0 | 5 | à réécrire |
+| Fondamentaux | 7 | 1 | 0 | 2 | 5 | à réécrire |
+| Utilisateurs | 5 | 5 | 0 | 3 | 2 | ok |
 | Rôles PFCG | 9 | 9 | 0 | 6 | 3 | ok |
-| SU24 / SU22 / SU25 | 4 | 3 | 0 | 0 | 4 | à réécrire |
+| SU24 / SU22 / SU25 | 4 | 4 | 0 | 1 | 3 | ok |
 | Rôles standard S/4 | 3 | 3 | 0 | 0 | 3 | ok |
 | Fiori pour la sécurité | 10 | 0 | 0 | 6 | 4 | à réécrire |
 | Spécificités S/4 | 4 | 4 | 0 | 0 | 4 | ok |
@@ -67,6 +67,6 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | équivalences ECC → S/4 | ≥ 100 | 18 |
 | risques SoD génériques | ≥ 60 | 0 |
 
-**Total** : 102 fiches (50 au format complet). Confiance : 0 vérifiées (page lue), 37 confirmées par recherche, 65 à vérifier.
+**Total** : 102 fiches (56 au format complet). Confiance : 0 vérifiées (page lue), 43 confirmées par recherche, 59 à vérifier.
 
 Règle : aucune entrée sans certitude ; sans source lue ou confirmée, `confiance: a-verifier`.

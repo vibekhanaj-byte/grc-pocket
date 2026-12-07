@@ -1,38 +1,54 @@
 ---
 id: compare-users
-lang: en
-modes:
-  - roles
+lang: fr
+modes: [roles]
 domaine: utilisateurs
-titre: '"Give me the same access as my colleague"'
-resume: 'Do this the controlled way, not by copying a user.'
-mots_cles:
-  - copy
-  - user
-  - compare
-  - users
-  - mirror
-  - access
-  - suim
-  - role
-  - comparison
+titre: "« Donne-moi les mêmes accès que mon collègue »"
+resume: "À faire de façon contrôlée, sans copier un utilisateur."
+mots_cles: ["comparer des utilisateurs", "mêmes accès", "RSUSR050", "SUIM", "copie d'utilisateur"]
 niveau: intermediaire
-releases:
-  - S/4 on-prem
-  - RISE
-tcodes:
-  - SUIM
-  - RSUSR050
+releases: [S/4 on-prem, RISE]
+tcodes: [SUIM, RSUSR050, SU01]
 objets: []
 tables: []
-liens_internes: []
+liens_internes: [who-has, mass-users, role-design-principles]
 sources: []
 confiance: a-verifier
+# À confirmer: SUIM → Comparaisons → Utilisateurs et rapport RSUSR050 : non confirmés par une source publique lue ; pratique de gouvernance (demande d'accès par rôle, approbation du responsable) à valider avec votre processus
 last_reviewed: '2026-12-07'
 ---
-1.  Compare both users: `SUIM` → Comparisons → **Users** (or report `RSUSR050`).
-2.  List the delta **roles**, not profiles. Request each missing role through the normal access request (GRC ARM) so approvals and SoD checks happen.
-3.  Ask the manager to confirm the _job need_ – colleagues often have leftover access.
 
-> [!WARNING]
-> Avoid "copy user" in SU01 for production: it copies leftovers, firefighter-like access and missed removals.
+## Quand utiliser cette fiche
+
+Quand un utilisateur ou son responsable demande « les mêmes accès » qu’un collègue.
+
+## Diagnostic rapide
+
+- La copie d’utilisateur reprend aussi les reliquats d’accès et les accès de dépannage.
+- Il faut comparer des rôles, pas des profils.
+- Le besoin métier doit être confirmé par le responsable : les collègues gardent souvent des accès obsolètes.
+
+## Procédure pas à pas
+
+1. Comparez les deux utilisateurs : `SUIM` → Comparaisons → Utilisateurs, ou le rapport `RSUSR050` (à confirmer pour votre release).
+2. Listez l’écart en rôles, pas en profils.
+3. Demandez au responsable de confirmer le besoin métier pour chaque rôle manquant.
+4. Faites passer chaque rôle manquant par la demande d’accès normale (GRC) pour conserver approbations et contrôles SoD.
+5. Conservez la comparaison et les approbations dans le ticket.
+
+## Pièges fréquents
+
+- Copier l’utilisateur avec `SU01` en production : on copie les reliquats et les accès d’urgence.
+- Comparer les profils au lieu des rôles.
+- Accorder tout l’écart sans validation du besoin.
+- Contourner l’approbation parce que « c’est la même chose que Paul ».
+
+## Vérification
+
+- Chaque rôle accordé a une approbation tracée.
+- Aucun accès d’urgence n’a été copié.
+- Le contrôle SoD est passé sur la combinaison finale.
+
+## Fiches liées
+
+[[who-has]] · [[mass-users]] · [[role-design-principles]]
