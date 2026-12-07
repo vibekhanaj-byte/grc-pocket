@@ -31,7 +31,7 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | Journalisation | 3 | 2 | 0 | 1 | 2 | à réécrire |
 | Correctifs | 1 | 1 | 0 | 1 | 0 | partiel |
 | Sécurité du code | 2 | 2 | 0 | 1 | 1 | partiel |
-| HANA et BTP | 2 | 2 | 0 | 0 | 2 | partiel |
+| HANA et BTP | 2 | 2 | 0 | 2 | 0 | partiel |
 | Protection des données | 2 | 2 | 0 | 2 | 0 | partiel |
 | Audit et conformité | 1 | 1 | 0 | 0 | 1 | partiel |
 | Projet S/4 | 1 | 1 | 0 | 0 | 1 | partiel |
@@ -67,6 +67,6 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | équivalences ECC → S/4 | ≥ 100 | 18 |
 | risques SoD génériques | ≥ 60 | 0 |
 
-**Total** : 102 fiches (41 au format complet). Confiance : 0 vérifiées (page lue), 23 confirmées par recherche, 79 à vérifier.
+**Total** : 102 fiches (41 au format complet). Confiance : 0 vérifiées (page lue), 25 confirmées par recherche, 77 à vérifier.
 
 Règle : aucune entrée sans certitude ; sans source lue ou confirmée, `confiance: a-verifier`.

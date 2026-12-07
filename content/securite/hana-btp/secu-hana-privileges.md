@@ -12,8 +12,11 @@ tcodes: []
 objets: []
 tables: []
 liens_internes: [secu-standard-users, critical]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/SAP_HANA_PLATFORM/b3ee5778bc2e4a089d3299b82ec762a7/2a942546f16846d597177b3bfbd1df04.html
+  - https://learning.sap.com/learning-journeys/installing-and-administering-sap-hana/describing-sap-hana-privileges-and-roles
+confiance: recherche
+# À confirmer: liste des privilèges système lue (aide SAP HANA Platform) ; composition des rôles confirmée par résumé de recherche ; compte d'administration livré et son traitement, journalisation de la base, noms de vues utilisateurs : non confirmés (absents des sources lues), conservés ; recommandation « aucun DATA ADMIN en production » issue d'une liste de contrôle ancienne, à confirmer
 last_reviewed: '2026-12-07'
 ---
 
@@ -24,7 +27,8 @@ Pour cadrer qui peut se connecter directement à la base SAP HANA du système S/
 ## Diagnostic rapide
 
 - Un compte de base de données agit hors des contrôles d’autorisation de l’application ABAP.
-- Les droits d’une base HANA se gèrent en privilèges système, privilèges objet et rôles.
+- Les droits d’une base HANA se gèrent en privilèges système, privilèges objet et rôles ; un rôle peut regrouper plusieurs types de privilèges (aide SAP).
+- Exemples de privilèges système à surveiller : `DATA ADMIN` (lecture de toutes les données des vues système et exécution d’ordres DDL, sans accès aux données des tables non autorisées) ; `CATALOG READ` (accès non filtré aux données des vues système sur lesquelles l’utilisateur a déjà `SELECT`) ; `AUDIT ADMIN`, `AUDIT OPERATOR` et `AUDIT READ` pour le journal d’audit de la base (aide SAP).
 - Les comptes d’administration livrés doivent être protégés et peu utilisés.
 
 ## Procédure pas à pas

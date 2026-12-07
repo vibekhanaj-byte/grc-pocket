@@ -12,8 +12,11 @@ tcodes: []
 objets: []
 tables: []
 liens_internes: [user-types, critical]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/btp/sap-business-technology-platform/role-collections-and-roles-in-global-accounts-directories-and-subaccounts
+  - https://help.sap.com/docs/btp/sap-business-technology-platform/define-role-collection
+confiance: recherche
+# À confirmer: collections par défaut, rôles regroupés, portée par compte lus dans l'aide SAP ; mappage fournisseur d'identité vers groupes et affectation dans le cockpit confirmés seulement par résumé de recherche ; utilisateurs techniques et clés d'accès : non confirmés (absents), conservés
 last_reviewed: '2026-12-07'
 ---
 
@@ -23,7 +26,8 @@ Pour revoir les accès d’un compte global ou d’un sous-compte BTP. Les noms 
 
 ## Diagnostic rapide
 
-- Sur BTP, les utilisateurs reçoivent des rôles regroupés dans des collections de rôles.
+- Sur BTP, les utilisateurs reçoivent des rôles regroupés dans des collections de rôles. Les collections sont propres à un compte : celles du compte global n’existent pas dans les sous-comptes, et inversement (aide SAP).
+- SAP fournit des collections d’administration par défaut (Global Account Administrator, Subaccount Administrator, Directory Administrator, Cloud Connector Administrator, Destination Administrator, etc.) qu’on ne peut ni modifier ni supprimer, et des collections « Viewer » en lecture seule (aide SAP).
 - L’authentification passe par un fournisseur d’identité de confiance.
 - Les administrateurs du compte global et des sous-comptes ont des droits étendus.
 
