@@ -12,8 +12,10 @@ tcodes: [SCC4, SE06, STMS]
 objets: [S_CTS_ADMI]
 tables: [T000]
 liens_internes: [transport-auth, ref-params, critical]
-sources: []
-confiance: a-verifier
+sources:
+  - https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/describing-system-change-options-and-client-change-options-1
+confiance: recherche
+# À confirmer: options de modification du client (SCC4, table T000) et du système (SE06) et règle « les deux doivent autoriser » confirmées par résumé de recherche du cours SAP Learning ; valeurs recommandées en production et protection contre la copie/comparaison issues surtout de SAP Community : à confirmer
 last_reviewed: '2026-12-07'
 ---
 

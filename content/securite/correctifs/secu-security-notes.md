@@ -12,8 +12,10 @@ tcodes: [SNOTE]
 objets: []
 tables: []
 liens_internes: [secu-audit-evidence, secu-code-scanner]
-sources: []
-confiance: a-verifier
+sources:
+  - https://support.sap.com/en/my-support/knowledge-base/security-notes-news.html
+confiance: recherche
+# À confirmer: Patch Day le deuxième mardi du mois, notes avec priorité et score CVSS confirmés par résumé de recherche des bulletins SAP ; procédure SNOTE non confirmée par une source lue
 last_reviewed: '2026-12-07'
 ---
 

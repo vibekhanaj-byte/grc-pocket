@@ -12,8 +12,11 @@ tcodes: [SRALMANAGER]
 objets: []
 tables: []
 liens_internes: [secu-audit-log-setup, secu-sensitive-tables]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/ABAP_PLATFORM_NEW/4db1676c3f114f119b500bd80ccd944d/5d609e2f991240908bda968b5bcaefef.html
+  - https://help.sap.com/doc/saphelp_snc70/7.0/en-US/bc/3f1713911841208ab712b07e97db39/content.htm
+confiance: recherche
+# À confirmer: SRALMANAGER, activation par client (désactivé par défaut), motifs de journalisation, domaines de journal et objet S_RAL_CFG confirmés seulement par résumé de recherche (pages non lues) ; disponibilité et nom des rôles à vérifier sur la documentation de votre release
 last_reviewed: '2026-12-07'
 ---
 
@@ -24,8 +27,8 @@ Quand une obligation de protection des données exige de tracer les consultation
 ## Diagnostic rapide
 
 - Le Security Audit Log trace surtout des événements système ; la lecture de données métier demande un autre mécanisme.
-- La fonction Read Access Logging se configure avec `SRALMANAGER` (à confirmer pour votre version).
-- Elle enregistre des canaux d’accès, des champs et des motifs de journalisation.
+- La fonction Read Access Logging se configure avec `SRALMANAGER`, onglet Administration, entrée Configuration (d’après l’aide SAP). Elle est désactivée par défaut et doit être activée dans chaque client concerné.
+- Elle repose sur des canaux d’accès (par exemple SAP Gateway pour les services OData), des domaines de journal qui donnent un sens aux champs, et des motifs de journalisation. La configuration demande l’objet `S_RAL_CFG`.
 
 ## Procédure pas à pas
 

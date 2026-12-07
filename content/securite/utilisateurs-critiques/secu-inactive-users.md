@@ -12,8 +12,10 @@ tcodes: [RSUSR200, SU01, SU10]
 objets: []
 tables: [USR02]
 liens_internes: [locked, mass-users, user-types]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/ABAP_PLATFORM_NEW/88c6b8647c8d40b39eb554e2d7b6bda1/4f4f8a64246c28a3e10000000a42189e.html
+confiance: recherche
+# À confirmer: RSUSR200 (sélection par date de connexion/changement de mot de passe, type d'utilisateur, accessible via SUIM) confirmé par résumé de recherche de la page d'aide ; l'affirmation sur USR02 comme source de la date de dernière connexion reste à confirmer ; la sélection n'est pas un historique horodaté (USH02 pour l'heure d'après SAP Community)
 last_reviewed: '2026-12-07'
 ---
 

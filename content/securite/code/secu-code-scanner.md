@@ -12,8 +12,10 @@ tcodes: [ATC, SCI]
 objets: [S_DEVELOP]
 tables: []
 liens_internes: [secu-custom-code-auth, secu-security-notes]
-sources: []
-confiance: a-verifier
+sources:
+  - https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/improving-code-quality-using-abap-test-cockpit_dd1d868f-a539-49ee-8e49-e57563131058
+confiance: recherche
+# À confirmer: ATC, variantes de contrôle et contrôles de sécurité (vulnérabilités, injections SQL dynamiques) confirmés par résumé de recherche ; page SAP Learning non lue ; licence du Code Vulnerability Analyzer et numéros de contrôles non retenus
 last_reviewed: '2026-12-07'
 ---
 

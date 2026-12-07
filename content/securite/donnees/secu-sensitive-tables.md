@@ -12,8 +12,10 @@ tcodes: [SE16N, SE54, SUIM]
 objets: [S_TABU_DIS, S_TABU_NAM]
 tables: [TDDAT, USR02]
 liens_internes: [table-access, critical]
-sources: []
-confiance: a-verifier
+sources:
+  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/maintaining-access-control-and-user-administration
+confiance: recherche
+# À confirmer: rôle de S_TABU_DIS (groupe d'autorisation, champs DICBERCLS/ACTVT) et de S_TABU_NAM (nom de table), table TDDAT : confirmés par résumé de recherche surtout issu de SAP Community ; page SAP Learning non lue en entier ; numéro de note de S_TABU_NAM non retenu
 last_reviewed: '2026-12-07'
 ---
 
