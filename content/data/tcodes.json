@@ -1,0 +1,634 @@
+[
+ {
+  "code": "SU01",
+  "desc": "User maintenance",
+  "group": "Users",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SU01D",
+  "desc": "Display user",
+  "group": "Users",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SU10",
+  "desc": "Mass user maintenance",
+  "group": "Users",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SU3",
+  "desc": "Own user data",
+  "group": "Users",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SUGR",
+  "desc": "User groups",
+  "group": "Users",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SU56",
+  "desc": "User buffer",
+  "group": "Users",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SM04",
+  "desc": "Logged-on users (instance)",
+  "group": "Users",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "AL08",
+  "desc": "Logged-on users (all)",
+  "group": "Users",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SCUA",
+  "desc": "CUA config",
+  "group": "Users",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SCUM",
+  "desc": "CUA field distribution",
+  "group": "Users",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SCUL",
+  "desc": "CUA log",
+  "group": "Users",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "PFCG",
+  "desc": "Role maintenance",
+  "group": "Roles",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "PFUD",
+  "desc": "User master comparison (mass)",
+  "group": "Roles",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SUPC",
+  "desc": "Mass generate profiles",
+  "group": "Roles",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SU24",
+  "desc": "Check indicators & proposals",
+  "group": "Roles",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SU25",
+  "desc": "Upgrade tool for SU24/roles",
+  "group": "Roles",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SU22",
+  "desc": "SAP default values (SAP only)",
+  "group": "Roles",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SU21",
+  "desc": "Authorization objects & classes",
+  "group": "Roles",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SU02",
+  "desc": "Manual profiles (legacy)",
+  "group": "Roles",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "PFCGMASSVAL",
+  "desc": "Mass value maintenance (where available)",
+  "group": "Roles",
+  "kind": "report",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "PRGN_CUST",
+  "desc": "PFCG customizing switches",
+  "group": "Roles",
+  "kind": "table",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SU53",
+  "desc": "Last failed authorization check",
+  "group": "Analysis",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "STAUTHTRACE",
+  "desc": "System authorization trace",
+  "group": "Analysis",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "ST01",
+  "desc": "System trace",
+  "group": "Analysis",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "STUSERTRACE",
+  "desc": "Long-term user trace",
+  "group": "Analysis",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SUIM",
+  "desc": "User information system",
+  "group": "Analysis",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "RSUSR002",
+  "desc": "Users by complex criteria (SA38)",
+  "group": "Analysis",
+  "kind": "report",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "RSUSR050",
+  "desc": "Compare users/roles (SA38)",
+  "group": "Analysis",
+  "kind": "report",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "RSUSR008_009_NEW",
+  "desc": "Critical authorizations (SA38)",
+  "group": "Analysis",
+  "kind": "report",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "ST03N",
+  "desc": "Workload / usage statistics",
+  "group": "Analysis",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "STAD",
+  "desc": "Statistical records",
+  "group": "Analysis",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SLG1",
+  "desc": "Application log",
+  "group": "Analysis",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "RSAU_CONFIG",
+  "desc": "Security audit log config (was SM19)",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite",
+   "roles"
+  ]
+ },
+ {
+  "code": "RSAU_READ_LOG",
+  "desc": "Read audit log (was SM20)",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite",
+   "roles"
+  ]
+ },
+ {
+  "code": "RZ11",
+  "desc": "Profile parameter display",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite",
+   "roles"
+  ]
+ },
+ {
+  "code": "SM59",
+  "desc": "RFC destinations",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite",
+   "roles"
+  ]
+ },
+ {
+  "code": "SE16N",
+  "desc": "Table display",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite",
+   "roles"
+  ]
+ },
+ {
+  "code": "SE54",
+  "desc": "Table authorization groups",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite",
+   "roles"
+  ]
+ },
+ {
+  "code": "SCC4",
+  "desc": "Client settings (critical)",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite",
+   "roles"
+  ]
+ },
+ {
+  "code": "SE06",
+  "desc": "System change option (critical)",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite",
+   "roles"
+  ]
+ },
+ {
+  "code": "STMS",
+  "desc": "Transport management",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite",
+   "roles"
+  ]
+ },
+ {
+  "code": "SM37",
+  "desc": "Job overview",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite",
+   "roles"
+  ]
+ },
+ {
+  "code": "/UI2/FLP",
+  "desc": "Start Fiori launchpad",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/UI2/FLPD_CUST",
+  "desc": "Launchpad designer (client-specific)",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/UI2/FLPD_CONF",
+  "desc": "Launchpad designer (cross-client)",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/UI2/FLPCM_CUST",
+  "desc": "Launchpad content manager (client)",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/UI2/FLPCM_CONF",
+  "desc": "Launchpad content manager (cross-client)",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/UI2/FLPAM",
+  "desc": "Launchpad app manager",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/UI2/FLIA",
+  "desc": "Launchpad intent analysis",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/UI2/FLC",
+  "desc": "Launchpad content checks",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/UI2/SEMOBJ",
+  "desc": "Semantic objects",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/UI2/INVALIDATE_GLOBAL_CACHES",
+  "desc": "Invalidate launchpad caches",
+  "group": "Fiori",
+  "kind": "report",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/UI2/INVALIDATE_CLIENT_CACHES",
+  "desc": "Invalidate client caches (report)",
+  "group": "Fiori",
+  "kind": "report",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/UI5/APP_INDEX_CALCULATE",
+  "desc": "Recalculate UI5 app index",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/IWFND/MAINT_SERVICE",
+  "desc": "Activate & maintain OData services",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/IWFND/ERROR_LOG",
+  "desc": "Gateway error log (front-end)",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/IWBEP/ERROR_LOG",
+  "desc": "Back-end OData error log",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/IWFND/GW_CLIENT",
+  "desc": "Gateway client (test OData)",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/IWFND/TRACES",
+  "desc": "Gateway traces",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/IWFND/CACHE_CLEANUP",
+  "desc": "Front-end metadata cache cleanup",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/IWBEP/CACHE_CLEANUP",
+  "desc": "Back-end metadata cache cleanup",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SICF",
+  "desc": "ICF services (activate nodes)",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "NWBC",
+  "desc": "GRC NetWeaver Business Client entry",
+  "group": "GRC",
+  "kind": "tcode",
+  "modes": [
+   "grc"
+  ]
+ },
+ {
+  "code": "GRAC_EAM",
+  "desc": "Firefighter launchpad",
+  "group": "GRC",
+  "kind": "tcode",
+  "modes": [
+   "grc"
+  ]
+ },
+ {
+  "code": "SPRO",
+  "desc": "GRC configuration (IMG)",
+  "group": "GRC",
+  "kind": "tcode",
+  "modes": [
+   "grc"
+  ]
+ },
+ {
+  "code": "BRF+",
+  "desc": "BRFplus rules (also BRFPLUS)",
+  "group": "GRC",
+  "kind": "tcode",
+  "modes": [
+   "grc"
+  ]
+ },
+ {
+  "code": "SWI1",
+  "desc": "Work item selection",
+  "group": "GRC",
+  "kind": "tcode",
+  "modes": [
+   "grc"
+  ]
+ },
+ {
+  "code": "SWIA",
+  "desc": "Process work items as admin",
+  "group": "GRC",
+  "kind": "tcode",
+  "modes": [
+   "grc"
+  ]
+ },
+ {
+  "code": "SWU3",
+  "desc": "Workflow customizing check",
+  "group": "GRC",
+  "kind": "tcode",
+  "modes": [
+   "grc"
+  ]
+ }
+]

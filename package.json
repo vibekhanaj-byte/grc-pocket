@@ -1,0 +1,40 @@
+{
+  "name": "grc-pocket",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run content && vite",
+    "content": "tsx scripts/build-content.ts",
+    "validate": "tsx scripts/validate.ts",
+    "build": "npm run validate && npm run content && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "migrate": "tsx scripts/migrate-prototype.ts",
+    "icons": "tsx scripts/make-icons.ts"
+  },
+  "dependencies": {
+    "@fontsource/overpass": "^5.3.1",
+    "@fontsource/overpass-mono": "^5.3.1",
+    "idb-keyval": "^6.3.0",
+    "marked": "^18.4.0",
+    "minisearch": "^7.2.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.11",
+    "@types/turndown": "^5.0.6",
+    "gray-matter": "^4.0.3",
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-window": "^7.4.1"
+  }
+}

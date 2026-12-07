@@ -1,0 +1,174 @@
+[
+ {
+  "name": "S_TCODE",
+  "area": "Basis"
+ },
+ {
+  "name": "S_START",
+  "area": "Basis"
+ },
+ {
+  "name": "S_SERVICE",
+  "area": "Basis"
+ },
+ {
+  "name": "S_RFC",
+  "area": "Basis"
+ },
+ {
+  "name": "S_TABU_DIS",
+  "area": "Basis"
+ },
+ {
+  "name": "S_TABU_NAM",
+  "area": "Basis"
+ },
+ {
+  "name": "S_PROGRAM",
+  "area": "Basis"
+ },
+ {
+  "name": "S_BTCH_JOB",
+  "area": "Basis"
+ },
+ {
+  "name": "S_SPO_DEV",
+  "area": "Basis"
+ },
+ {
+  "name": "S_GUI",
+  "area": "Basis"
+ },
+ {
+  "name": "S_USER_GRP",
+  "area": "User admin"
+ },
+ {
+  "name": "S_USER_AGR",
+  "area": "User admin"
+ },
+ {
+  "name": "S_USER_PRO",
+  "area": "User admin"
+ },
+ {
+  "name": "S_USER_AUT",
+  "area": "User admin"
+ },
+ {
+  "name": "S_USER_TCD",
+  "area": "User admin"
+ },
+ {
+  "name": "S_USER_VAL",
+  "area": "User admin"
+ },
+ {
+  "name": "F_BKPF_BUK",
+  "area": "FI"
+ },
+ {
+  "name": "F_BKPF_KOA",
+  "area": "FI"
+ },
+ {
+  "name": "F_BKPF_BLA",
+  "area": "FI"
+ },
+ {
+  "name": "F_LFA1_BUK",
+  "area": "FI"
+ },
+ {
+  "name": "F_LFA1_APP",
+  "area": "FI"
+ },
+ {
+  "name": "F_KNA1_BUK",
+  "area": "FI"
+ },
+ {
+  "name": "F_REGU_BUK",
+  "area": "FI"
+ },
+ {
+  "name": "K_CSKS",
+  "area": "CO"
+ },
+ {
+  "name": "K_CCA",
+  "area": "CO"
+ },
+ {
+  "name": "K_ORDER",
+  "area": "CO"
+ },
+ {
+  "name": "M_BEST_BSA",
+  "area": "MM"
+ },
+ {
+  "name": "M_BEST_EKO",
+  "area": "MM"
+ },
+ {
+  "name": "M_BEST_WRK",
+  "area": "MM"
+ },
+ {
+  "name": "M_BANF_WRK",
+  "area": "MM"
+ },
+ {
+  "name": "M_MATE_WRK",
+  "area": "MM"
+ },
+ {
+  "name": "M_MSEG_WMB",
+  "area": "MM"
+ },
+ {
+  "name": "V_VBAK_VKO",
+  "area": "SD"
+ },
+ {
+  "name": "V_VBAK_AAT",
+  "area": "SD"
+ },
+ {
+  "name": "V_VBRK_VKO",
+  "area": "SD"
+ },
+ {
+  "name": "V_KNA1_VKO",
+  "area": "SD"
+ },
+ {
+  "name": "B_BUPA_GRP",
+  "area": "Business partner"
+ },
+ {
+  "name": "B_BUPA_RLT",
+  "area": "Business partner"
+ },
+ {
+  "name": "B_BUPA_FDG",
+  "area": "Business partner"
+ },
+ {
+  "name": "P_ORGIN",
+  "area": "HR"
+ },
+ {
+  "name": "P_ORGINCON",
+  "area": "HR"
+ },
+ {
+  "name": "PLOG",
+  "area": "HR"
+ },
+ {
+  "name": "P_PERNR",
+  "area": "HR"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "name": "login/min_password_lng",
+  "desc": "Minimum password length"
+ },
+ {
+  "name": "login/fails_to_user_lock",
+  "desc": "Failed logons before lock"
+ },
+ {
+  "name": "login/failed_user_auto_unlock",
+  "desc": "Auto-unlock at midnight (0 = no)"
+ },
+ {
+  "name": "login/password_expiration_time",
+  "desc": "Days until password change"
+ },
+ {
+  "name": "login/disable_multi_gui_login",
+  "desc": "Block parallel logons"
+ },
+ {
+  "name": "auth/rfc_authority_check",
+  "desc": "S_RFC checks on/off"
+ },
+ {
+  "name": "auth/no_check_in_some_cases",
+  "desc": "Enables SU24 check indicators"
+ },
+ {
+  "name": "auth/object_disabling_active",
+  "desc": "Allows global object disabling (AUTH_SWITCH_OBJECTS)"
+ },
+ {
+  "name": "auth/check/calltransaction",
+  "desc": "S_TCODE check on CALL TRANSACTION"
+ },
+ {
+  "name": "rdisp/gui_auto_logout",
+  "desc": "Idle session timeout"
+ },
+ {
+  "name": "rsau/enable",
+  "desc": "Security audit log active"
+ }
+]

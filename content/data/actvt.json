@@ -1,0 +1,62 @@
+[
+ {
+  "value": "01",
+  "meaning": "Create / generate"
+ },
+ {
+  "value": "02",
+  "meaning": "Change"
+ },
+ {
+  "value": "03",
+  "meaning": "Display"
+ },
+ {
+  "value": "05",
+  "meaning": "Lock"
+ },
+ {
+  "value": "06",
+  "meaning": "Delete"
+ },
+ {
+  "value": "07",
+  "meaning": "Activate / generate"
+ },
+ {
+  "value": "08",
+  "meaning": "Display change documents"
+ },
+ {
+  "value": "10",
+  "meaning": "Post"
+ },
+ {
+  "value": "16",
+  "meaning": "Execute"
+ },
+ {
+  "value": "22",
+  "meaning": "Assign"
+ },
+ {
+  "value": "24",
+  "meaning": "Archive"
+ },
+ {
+  "value": "43",
+  "meaning": "Release"
+ },
+ {
+  "value": "70",
+  "meaning": "Administer"
+ },
+ {
+  "value": "A9",
+  "meaning": "Send"
+ },
+ {
+  "value": "F4",
+  "meaning": "Look up (value help)"
+ }
+]

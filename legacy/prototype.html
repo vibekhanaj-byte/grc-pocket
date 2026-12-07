@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GRC Pocket">
+<meta name="theme-color" content="#13242e">
+<title>GRC Pocket Referee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical field manual for an on-call authorization lead
+   IDEA: a surveyor's pocket field guide — legend, grid refs, routes to the answer
+   PICTURE: the working library itself: search + category legend, first thing on screen
+   COLOUR and TYPE: survey-map palette (land, sea, contour brown, route magenta); Overpass 800 + Overpass
+   LAYOUT: app shell — sticky search bar, single column cards, bottom tab bar with safe areas */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e7efe9);--mut:light-dark(#4f5f66,#9fb2b8);--sea:light-dark(#bfe3ee,#173a48);--card:light-dark(#ffffff,#132a35);--line:light-dark(#dcdccc,#24414d);--brn:light-dark(#a8551b,#e0965e);--mag:light-dark(#d6127e,#ff5cae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+code{font:500 .86em/1.4 "Overpass Mono",ui-monospace,monospace;background:var(--sea);color:var(--ink);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere;cursor:copy}
+pre,.scroll{overflow-x:auto}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:#13242e;color:#fbfbf2;padding:calc(env(safe-area-inset-top) + 10px) max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left))}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:8px;max-width:760px;margin:0 auto 8px}
+.brand b{font-weight:800;font-size:22px;letter-spacing:-.01em}.brand b i{font-style:normal;color:#ff5cae}
+.brand span{font-size:13px;color:#bfe3ee}
+.sw{max-width:760px;margin:0 auto;position:relative}
+#q{width:100%;height:48px;border-radius:12px;border:0;padding:0 44px 0 16px;font-size:16px;background:#fbfbf2;color:#13242e}
+#qx{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:none;color:#13242e;font-size:22px;cursor:pointer;display:none}
+main{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) calc(96px + env(safe-area-inset-bottom))}
+h1{font-weight:800;font-size:clamp(30px,8vw,42px);line-height:1.05;margin:6px 0 6px;text-wrap:balance}
+h2{font-weight:800;font-size:22px;line-height:1.15;margin:26px 0 10px}
+h3{font-size:17px;margin:20px 0 6px}
+.lede{color:var(--mut);margin:0 0 14px}
+.small{font-size:13px;color:var(--mut)}
+</style>
+<header class="top">
+  <div class="brand"><b>GRC <i>Pocket</i></b><span id="cnt">Roles &amp; authorizations field guide</span></div>
+  <div class="sw"><input id="q" type="search" placeholder="Search: SU53, tile missing, firefighter…" autocomplete="off" aria-label="Search the library"><button id="qx" aria-label="Clear search">×</button></div>
+</header>
+<style>
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cat{display:flex;flex-direction:column;gap:6px;min-height:118px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;cursor:pointer;text-align:left}
+.cat:active{transform:scale(.98)}
+.cat svg{width:34px;height:34px}
+.cat b{font-size:16px;line-height:1.2}.cat small{color:var(--mut);font-size:13px}
+.tri{background:var(--sea);border-radius:16px;padding:16px;margin-top:18px}
+.tri ol{margin:8px 0 0;padding-left:22px}.tri li{margin:6px 0}
+.list{display:flex;flex-direction:column;gap:8px}
+.it{display:block;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;cursor:pointer}
+.it b{display:block;font-size:16px;line-height:1.3}.it span{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.it em{font-style:normal;font-size:12px;font-weight:600;color:var(--brn)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<main id="app" aria-live="polite"><p>Loading library…</p></main>
+<style>
+.doc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.doc ol,.doc ul{padding-left:22px}.doc li{margin:5px 0}
+.doc table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.doc th,.doc td{text-align:left;border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:top}
+.tip{border-left:0;background:var(--sea);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:15px}
+.warn{background:light-dark(#fde6f1,#3a1428);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px}
+.btn.pri{background:var(--mag);color:#fff;border-color:var(--mag)}
+.back{background:none;border:0;color:var(--mag);font-weight:600;min-height:44px;padding:0;cursor:pointer}
+textarea,.in{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:16px}
+textarea{min-height:120px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.tc{width:100%;border-collapse:collapse;font-size:15px}
+.tc td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tc td:first-child{white-space:nowrap;width:1%}
+.tc small{display:block;color:var(--mut);font-size:13px}
+@media(max-width:600px){.doc table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:600;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:4px max(6px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;font-size:12px;color:var(--mut);text-decoration:none;font-weight:600}
+nav.tabs a svg{width:24px;height:24px}
+nav.tabs a[aria-current=page]{color:var(--mag)}
+#toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:#13242e;color:#fbfbf2;padding:10px 16px;border-radius:10px;font-size:14px;transition:.2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<nav class="tabs" aria-label="Sections">
+  <a href="#home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/></svg>Home</a>
+  <a href="#library" data-t="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h5v16H4zM10 4h5v16h-5zM16 5l4 1-3 14-4-1z"/></svg>Library</a>
+  <a href="#tcodes" data-t="tcodes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7 3 12l5 5M16 7l5 5-5 5"/></svg>T-codes</a>
+  <a href="#saved" data-t="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved</a>
+  <a href="#mine" data-t="mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>My notes</a>
+</nav>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const CATS=[
+ {id:'tix',n:'Tickets & triage',d:'Missing auths, traces, user issues',ic:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16v1"/>'},
+ {id:'role',n:'Role building',d:'PFCG, derived, composite, SU24',ic:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>'},
+ {id:'fiori',n:'Fiori & tiles',d:'Catalogs, spaces, debugging',ic:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>'},
+ {id:'grc',n:'GRC Access Control',d:'ARA, ARM, BRM, EAM, MSMP',ic:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>'},
+ {id:'ws',n:'Workshops',d:'Agendas, questions, sign-offs',ic:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3 2-5 5-5s5 2 5 5M11 20c0-3 2-5 5-5s5 2 5 5"/>'},
+ {id:'ref',n:'Reference',d:'Objects, tables, parameters',ic:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>'},
+ {id:'tpl',n:'Reply templates',d:'Ticket answers ready to copy',ic:'<path d="M4 5h16v11H8l-4 4z"/>'}
+];
+const ic=(c,col)=>'<svg viewBox="0 0 24 24" fill="none" stroke="'+col+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+c+'</svg>';
+
+/* ---------- LIBRARY ---------- */
+const E=[
+/* ===== TICKETS ===== */
+{id:'missing-auth',c:'tix',t:'User gets "You are not authorized…" in SAP GUI',k:'su53 no authorization missing auth error message',s:'The 5-minute standard procedure for any missing-authorization ticket.',b:`
+<ol>
+<li>Ask the user to reproduce the error, then immediately run <code>/nSU53</code> and send a screenshot. If they can't, run <code>SU53</code> yourself → <b>Authorization Values → Display for other user</b> (needs S_USER_GRP display + newer release).</li>
+<li>Read the failed check: <b>object, field, value</b> requested vs. what the user has.</li>
+<li>If SU53 is unclear or shows an unrelated check, start a trace: <code>STAUTHTRACE</code> → filter by user → user reproduces → evaluate. Look for <b>RC=4/12</b> lines.</li>
+<li>Find which role <i>should</i> carry the value: <code>SUIM</code> → Roles by authorization values, or ask the process owner which business role covers the task.</li>
+<li>Check it isn't a <b>segregation-of-duties</b> risk: run a simulation in GRC ARA before adding it.</li>
+<li>Get approval per your process, change the role in DEV (never directly in PRD), transport, and do the user comparison (<code>PFUD</code>) if needed.</li>
+<li>Ask the user to log off/on and retest; close with the reply template.</li>
+</ol>
+<div class="tip"><b>Rule of thumb:</b> SU53 shows only the <i>last</i> failed check. A program may fail several checks silently — the trace sees all of them.</div>
+<div class="warn">Never add <code>*</code> to fix a ticket fast. Add the exact value you saw in the trace.</div>`},
+{id:'trace',c:'tix',t:'Running an authorization trace (STAUTHTRACE / ST01)',k:'stauthtrace st01 trace system trace rc=4 rc=12',s:'When SU53 is not enough: capture every check the user hits.',b:`
+<ol>
+<li><code>STAUTHTRACE</code> → tick <b>Authorization check</b>, enter the user in the filter, and <b>Activate trace</b>. Choose "System-wide" if available so all app servers are covered (otherwise the user may land on another server).</li>
+<li>User reproduces the transaction or Fiori app.</li>
+<li><b>Deactivate trace</b> → <b>Evaluate</b>. Filter return codes: <b>RC 0</b> = passed, <b>RC 4</b> = object present, value missing, <b>RC 12</b> = object missing entirely.</li>
+<li>Double-click a line to see the calling program – useful to tell a real check from a "probe" check that the program tolerates.</li>
+<li>Switch trace off. Leaving it on fills the trace files and costs performance.</li>
+</ol>
+<div class="tip">For Fiori on a hub (separate gateway) system, trace <b>both</b> front-end and back-end: front-end shows S_SERVICE/S_START, back-end shows the business checks.</div>
+<p class="small"><code>ST01</code> is the older trace (also RFC, SQL). <code>STUSERTRACE</code> is the long-term user trace (good for building roles from real usage, requires profile parameter <code>auth/auth_user_trace</code>).</p>`},
+{id:'locked',c:'tix',t:'User locked / password reset',k:'locked password reset su01 incorrect logon lock usr02 uflag',s:'Unlock safely and know the lock reason.',b:`
+<ol>
+<li><code>SU01</code> → user → <b>Lock/Unlock</b> (padlock). The dialog shows the lock reason: incorrect logons, admin lock, global (CUA) lock.</li>
+<li>For password: <b>Change password</b> → generate initial password; the user must change it at first logon.</li>
+<li>Check validity dates on the <b>Logon data</b> tab — an expired "Valid through" looks like a lock to the user.</li>
+<li>With CUA, do it in the central system (<code>SU01</code> there) or the change gets overwritten.</li>
+</ol>
+<table class="stack"><thead><tr><th>USR02-UFLAG</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>0</td><td>Not locked</td></tr><tr><td>32</td><td>Locked globally by CUA admin</td></tr><tr><td>64</td><td>Locked locally by admin</td></tr><tr><td>128</td><td>Locked: too many incorrect logons</td></tr></tbody></table>
+<p class="small">Values can combine (e.g. 192 = 64+128). Lock threshold: parameter <code>login/fails_to_user_lock</code>.</p>`},
+{id:'role-not-working',c:'tix',t:'Role assigned but the user still can\'t do it',k:'user comparison pfud profile not generated buffer su56 validity date',s:'Checklist when assignment looks correct but access fails.',b:`
+<ol>
+<li><b>Validity dates</b> of the assignment in SU01 → Roles tab. Future-dated or expired?</li>
+<li><b>Profile generated?</b> PFCG → Authorizations tab must show a green light; a red/yellow status means not generated.</li>
+<li><b>User comparison</b>: PFCG → User tab → <b>User Comparison</b>, or mass via <code>PFUD</code>. The profile tab in SU01 must list the role's profile.</li>
+<li><b>Log off/on</b> – the user buffer is built at logon. <code>SU56</code> shows the current buffer.</li>
+<li><b>Composite roles</b> carry no authorizations themselves – check the singles inside.</li>
+<li><b>Derived role</b>: was the parent changed but not pushed down ("Generate derived roles")?</li>
+<li>Right client/system? Transport imported to PRD?</li>
+<li>Still failing → trace (<code>STAUTHTRACE</code>).</li>
+</ol>
+<div class="tip">Schedule report <code>PFCG_TIME_DEPENDENCY</code> daily so validity dates are applied automatically.</div>`},
+{id:'compare-users',c:'tix',t:'"Give me the same access as my colleague"',k:'copy user compare users mirror access suim role comparison',s:'Do this the controlled way, not by copying a user.',b:`
+<ol>
+<li>Compare both users: <code>SUIM</code> → Comparisons → <b>Users</b> (or report <code>RSUSR050</code>).</li>
+<li>List the delta <b>roles</b>, not profiles. Request each missing role through the normal access request (GRC ARM) so approvals and SoD checks happen.</li>
+<li>Ask the manager to confirm the <i>job need</i> – colleagues often have leftover access.</li>
+</ol>
+<div class="warn">Avoid "copy user" in SU01 for production: it copies leftovers, firefighter-like access and missed removals.</div>`},
+{id:'who-has',c:'tix',t:'Who has access to transaction X / value Y?',k:'suim rsusr002 who can execute tcode users by authorization values',s:'Answer audit and manager questions quickly.',b:`
+<ul>
+<li><b>Users with a tcode</b>: <code>SUIM</code> → Users → By complex selection criteria (<code>RSUSR002</code>) → enter the tcode in "Transaction". It evaluates S_TCODE <i>and</i> values.</li>
+<li><b>Roles with a tcode</b>: SUIM → Roles → By complex selection criteria (<code>RSUSR070</code>).</li>
+<li><b>Exact object/value</b>: RSUSR002 → enter object and field values (e.g. F_BKPF_BUK, ACTVT 01, BUKRS 1000).</li>
+<li><b>Critical combinations</b>: <code>RSUSR008_009_NEW</code> (basic check, GRC ARA is the real answer).</li>
+<li><b>Usage</b> (did they actually use it?): <code>ST03N</code> / workload stats, or GRC Action Usage report.</li>
+</ul>`},
+{id:'user-types',c:'tix',t:'Which user type do I create?',k:'dialog system communication service reference user type a b c s l',s:'Dialog, System, Communication, Service, Reference.',b:`
+<table class="stack"><thead><tr><th>Type</th><th>Logon</th><th>Use for</th></tr></thead><tbody>
+<tr><td>A Dialog</td><td>Interactive, password rules apply</td><td>Real people</td></tr>
+<tr><td>B System</td><td>No dialog, no password expiry</td><td>Background jobs, internal RFC</td></tr>
+<tr><td>C Communication</td><td>No dialog, password rules apply</td><td>External RFC/API callers</td></tr>
+<tr><td>S Service</td><td>Dialog, shared, no password change</td><td>Anonymous / shared access (use rarely)</td></tr>
+<tr><td>L Reference</td><td>No logon</td><td>Extra authorizations referenced by others</td></tr></tbody></table>
+<div class="warn">Technical users (B/C) need narrow roles. SAP_ALL on an RFC user is a classic audit finding.</div>`},
+{id:'rfc-auth',c:'tix',t:'RFC call fails with authorization error',k:'s_rfc rfc user function group sm59 communication user',s:'S_RFC and the calling user.',b:`
+<ol>
+<li>Identify <b>which user</b> the RFC runs as: the user in the SM59 destination (calling side) or the current user (trusted RFC).</li>
+<li>Trace that user in the <b>target</b> system with <code>STAUTHTRACE</code>.</li>
+<li>Typical misses: <b>S_RFC</b> (RFC_TYPE FUGR/FUNC, RFC_NAME function group or module, ACTVT 16), and <b>S_RFCACL</b> for trusted RFC.</li>
+<li>Add the function group/module named in the trace — never <code>*</code>.</li>
+</ol>
+<p class="small">Report <code>RSUSR_S_RFC</code>? Not on every release — use SUIM roles by values on S_RFC instead.</p>`},
+{id:'table-access',c:'tix',t:'User needs to display a table (SE16 / SE16N)',k:'s_tabu_dis s_tabu_nam se16 se16n table authorization group dicberclass',s:'Grant table display without opening everything.',b:`
+<ol>
+<li>Prefer a <b>report or parameter transaction</b> over raw SE16 for business users.</li>
+<li>If table display is justified: find the table's authorization group (table <code>TDDAT</code> / <code>SE54</code>).</li>
+<li>Grant <b>S_TABU_NAM</b> (ACTVT 03, TABLE = exact name) — table-level and precise. Or <b>S_TABU_DIS</b> (ACTVT 03, DICBERCLS = group) — broader.</li>
+<li>SE16N edit mode (<code>&amp;SAP_EDIT</code>) is controlled separately; never give change access in production.</li>
+</ol>
+<div class="warn">Display of HR tables (PA*), USR02 hashes, and financial tables can itself be a data-privacy finding.</div>`},
+{id:'mass-users',c:'tix',t:'Mass change: lock, assign or remove roles for many users',k:'su10 mass users lock prepare leavers bulk',s:'SU10 and when to use GRC instead.',b:`
+<ul>
+<li><code>SU10</code>: select users (by list or address data) → add/remove roles, lock/unlock, set validity.</li>
+<li>Role-side mass assignment: <code>PFCG</code> User tab with a list, then <code>PFUD</code>.</li>
+<li>With GRC: use a <b>mass access request</b> or a template-based request so approvals and SoD logging stay intact.</li>
+<li>Leavers: lock + set "Valid through" date, remove roles per your policy, keep the user for audit history.</li>
+</ul>`},
+{id:'transport-auth',c:'tix',t:'Change not visible after transport',k:'transport stms import role user comparison generated profile',s:'When the role arrived but nothing changed.',b:`
+<ol>
+<li>Check <code>STMS</code> import queue / log: return code 4 is fine, 8 means errors.</li>
+<li>Roles import with their profiles; if the target says "profile not current", regenerate (mass: <code>SUPC</code>).</li>
+<li>Run <code>PFUD</code> in the target for user master comparison.</li>
+<li>User assignments in PRD are normally <b>not</b> transported (assign via GRC or SU01 in PRD).</li>
+<li>Fiori: catalogs/spaces may need cache invalidation after import (see Fiori → caches).</li>
+</ol>`},
+
+/* ===== ROLE BUILDING ===== */
+{id:'pfcg-single',c:'role',t:'Build a single role in PFCG — step by step',k:'pfcg single role create menu authorizations generate profile',s:'The clean standard path from empty role to tested role.',b:`
+<ol>
+<li><code>PFCG</code> → enter name per naming convention → <b>Single Role</b>. Description: business purpose + owner + ticket.</li>
+<li><b>Menu</b> tab: add transactions, Fiori catalogs/groups/spaces, or OData/web services. This drives SU24 proposals.</li>
+<li><b>Authorizations</b> tab → <b>Change Authorization Data</b>. Choose template only if your standards say so.</li>
+<li>Maintain <b>Organizational Levels</b> first (company code, plant, sales org…) — never via the field directly.</li>
+<li>Work yellow/red traffic lights: fill open fields with exact values. Inspect <b>Manually</b> and <b>Changed</b> objects.</li>
+<li>Deactivate unneeded objects rather than deleting them (re-merge would bring them back).</li>
+<li><b>Generate</b> the profile (red-and-white ball icon). Leave.</li>
+<li><b>User</b> tab: assign test user → <b>User Comparison</b>.</li>
+<li>Test with a test user, not your own. Fix via trace. Transport.</li>
+</ol>
+<div class="tip">Status legend in auth tree: <b>Standard</b> (SU24 proposal untouched), <b>Maintained</b> (you filled empty fields), <b>Changed</b> (you overwrote a proposal), <b>Manual</b> (added by hand). Many "Manual" = SU24 needs work.</div>`},
+{id:'derived',c:'role',t:'Master & derived roles (org-level design)',k:'derived role master parent inheritance org levels company code push down generate derived roles',s:'One master, many org-level copies.',b:`
+<ul>
+<li><b>Master (imparting) role</b>: holds menu + all authorizations, with org levels left empty or dummy.</li>
+<li><b>Derived role</b>: Description → "Derive from role" = master. Inherits menu and authorizations; only <b>org levels</b> are maintained locally.</li>
+<li>Change master → Authorizations tab → <b>Generate derived roles</b> (pushes changes down). Then transport master + derived.</li>
+<li>Only true org-level fields differ. If a non-org field must vary (e.g. document type), either promote it to org level (<code>PFCG_ORGFIELD_CREATE</code>, with care) or build separate masters.</li>
+</ul>
+<div class="warn">Editing a derived role's authorizations directly is lost on next push down.</div>`},
+{id:'composite',c:'role',t:'Composite roles: when and how',k:'composite role business role bundle',s:'Bundling singles into job roles.',b:`
+<ul>
+<li>A composite role only <b>contains single roles</b>; no authorizations of its own.</li>
+<li>Good for job-based assignment ("AP Clerk Paris" = display FI + post invoices + vendor display).</li>
+<li>User comparison on the composite assigns all singles' profiles.</li>
+<li>Menu can be merged from singles ("Read menu").</li>
+<li>In GRC, the equivalent is often a <b>business role</b> (BRM) mapped to technical roles.</li>
+</ul>
+<div class="tip">Run SoD risk analysis at composite level — conflicts usually appear only when singles are combined.</div>`},
+{id:'su24',c:'role',t:'SU24: maintain check indicators & proposals',k:'su24 check indicator proposal usobt_c usobx_c su22 su25 default values',s:'Fix proposals once, every future role benefits.',b:`
+<ul>
+<li><code>SU24</code> defines, per transaction / service: which objects are <b>checked</b> and which values are <b>proposed</b> into PFCG.</li>
+<li>Customer data: tables <code>USOBX_C</code> (check indicators) and <code>USOBT_C</code> (field values). SAP data: <code>USOBX</code>/<code>USOBT</code> (maintained in <code>SU22</code> — don't touch).</li>
+<li>Check indicator <b>Check / Yes</b> = proposal into roles; <b>Check / No</b> = checked but not proposed; <b>Do not check</b> = suppressed (only for few objects, needs <code>auth/no_check_in_some_cases = Y</code>).</li>
+<li>After a SU24 change, reread roles: PFCG → Authorizations → Expert mode → "Read old status and merge with new data".</li>
+<li>Upgrades: <code>SU25</code> steps 2a–2d compare new SAP defaults with your SU24 data and flag affected roles.</li>
+<li>Custom Z-transactions: add the right objects in SU24 so PFCG proposes them (use a trace to find them).</li>
+</ul>`},
+{id:'naming',c:'role',t:'Role naming convention (template)',k:'naming convention standard prefix z role name',s:'A convention that survives audits and 1,000 roles.',b:`
+<p>Example pattern (adapt to your company standard):</p>
+<table class="stack"><thead><tr><th>Part</th><th>Example</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Prefix</td><td>Z</td><td>Customer namespace</td></tr>
+<tr><td>Type</td><td>S / D / C / M</td><td>Single / Derived / Composite / Master</td></tr>
+<tr><td>Module</td><td>FI, MM, SD</td><td>Functional area</td></tr>
+<tr><td>Function</td><td>AP_INV_POST</td><td>Task</td></tr>
+<tr><td>Access</td><td>D / M</td><td>Display / Maintain</td></tr>
+<tr><td>Org</td><td>1000</td><td>Org value (derived roles)</td></tr></tbody></table>
+<p>→ <code>ZD_FI_AP_INV_POST_M_1000</code>. Fiori-only roles often add <code>_FIO</code> or a front-end marker. Max length 30 characters.</p>
+<p class="small">Sample convention — check your own governance document first.</p>`},
+{id:'critical',c:'role',t:'Critical authorizations you never grant casually',k:'critical sap_all s_develop debug replace s_tabu s_user s_rfc scc4 se06 s_admi_fcd s_btch_adm',s:'Red-flag objects to challenge in every ticket.',b:`
+<table class="stack"><thead><tr><th>Object</th><th>Risk</th></tr></thead><tbody>
+<tr><td>SAP_ALL / SAP_NEW profiles</td><td>Everything. Emergency access only (firefighter).</td></tr>
+<tr><td>S_DEVELOP with ACTVT 02 + OBJTYPE DEBUG</td><td>Debug &amp; replace = change any value at runtime</td></tr>
+<tr><td>S_USER_GRP / S_USER_AGR / S_USER_PRO (change)</td><td>User and role administration</td></tr>
+<tr><td>S_TABU_DIS / S_TABU_NAM with ACTVT 02</td><td>Direct table changes</td></tr>
+<tr><td>S_TCODE SE16N, SE38, SA38, SM49/SM69</td><td>Data display, run any program, OS commands</td></tr>
+<tr><td>S_ADMI_FCD</td><td>System administration functions</td></tr>
+<tr><td>S_BTCH_ADM = Y</td><td>Manage all background jobs</td></tr>
+<tr><td>S_RFC with *</td><td>Call any remote function</td></tr>
+<tr><td>SCC4 / SE06 change</td><td>Open client/system for changes</td></tr>
+<tr><td>S_PROGRAM, S_DATASET, S_LOG_COM</td><td>Program groups, file system, OS commands</td></tr></tbody></table>`},
+{id:'display-role',c:'role',t:'Build a true display-only role',k:'display only read only actvt 03 auditor role',s:'Display roles that really are display.',b:`
+<ol>
+<li>Menu: display transactions only (e.g. FB03, ME23N, VA03).</li>
+<li>In authorizations, set <b>ACTVT</b> to 03 (and 08 change documents if needed). Remove 01/02/06 everywhere.</li>
+<li>Watch "display" transactions that allow change through menus (e.g. SE16N, SM30 with display-only object, some reports). Test change attempts with a test user.</li>
+<li>Check objects without ACTVT field (e.g. S_TCODE alone allows start; some apps check other fields like a "mode").</li>
+<li>Run SoD/critical analysis – it should come back clean.</li>
+</ol>`},
+{id:'mass-maint',c:'role',t:'Mass role maintenance tips',k:'supc mass generate profiles pfcg mass org levels mass derived',s:'Regenerate, compare, and update many roles.',b:`
+<ul>
+<li><code>SUPC</code>: mass generate profiles (after SU24 changes or imports).</li>
+<li><code>PFUD</code>: mass user master comparison.</li>
+<li><code>SUPC</code>/<code>PFCG</code> "Generate derived roles" for each master after changes.</li>
+<li><code>PFCG_MASS_VAL</code> (where available): mass maintain values in many roles.</li>
+<li>Org-level mass: reports <code>PFCG_ORGFIELD_CREATE</code> / <code>PFCG_ORGFIELD_ROLES</code> to turn a field into an org level and update roles.</li>
+<li>Download/upload role for backup: PFCG → Role → Download/Upload (text file).</li>
+</ul>
+<p class="small">Availability of mass reports depends on release — check in SE38 before promising.</p>`},
+{id:'role-transport',c:'role',t:'Transporting roles correctly',k:'transport role request derived master composite user assignment',s:'What goes in which request.',b:`
+<ul>
+<li>PFCG → Role → <b>Transport</b> (truck icon). Include derived roles together with the master; include singles with the composite if changed.</li>
+<li>User assignments: typically <b>excluded</b> (setting in customizing: <code>PRGN_CUST</code> → USER_REL_IMPORT = NO).</li>
+<li>Fiori content (catalogs, groups, spaces, pages) uses its own transport (customizing or workbench) — transport it before or with the role.</li>
+<li>Generated profiles travel with the role; regenerate in target if status is not current.</li>
+</ul>`},
+{id:'role-design-principles',c:'role',t:'Role design principles (the referee\'s checklist)',k:'principles least privilege task based job based design concept',s:'What to enforce in every role review.',b:`
+<ol>
+<li><b>Least privilege</b>: exact values, no wildcards except where justified and documented.</li>
+<li><b>Task-based singles, job-based composites/business roles.</b></li>
+<li><b>No SoD inside a single role.</b> Conflicts only by design and with mitigation.</li>
+<li><b>Org levels via derivation</b>, not copied roles.</li>
+<li><b>Few manual objects</b>: fix SU24 instead.</li>
+<li><b>Owner per role</b> documented; owner approves changes.</li>
+<li><b>Display separated from maintain.</b></li>
+<li><b>Fiori and GUI coherent</b>: the same task carries the same backend authorizations.</li>
+<li>Every change traceable to a ticket.</li>
+</ol>`},
+
+/* ===== FIORI ===== */
+{id:'fiori-arch',c:'fiori',t:'Fiori authorization architecture in one picture',k:'front-end hub embedded backend gateway odata s_service catalog tile target mapping',s:'What is checked where.',b:`
+<table class="stack"><thead><tr><th>Layer</th><th>Lives in</th><th>Authorization</th></tr></thead><tbody>
+<tr><td>Launchpad content</td><td>Front-end</td><td>Business catalog / space / page in PFCG menu</td></tr>
+<tr><td>App start (OData)</td><td>Front-end</td><td>S_SERVICE (TADIR IWSG) or S_START</td></tr>
+<tr><td>Business data</td><td>Back-end</td><td>S_SERVICE (IWSV) + classic objects (F_*, M_*, V_*…)</td></tr>
+<tr><td>GUI/WebDynpro apps</td><td>Back-end</td><td>S_TCODE / S_START + business objects</td></tr></tbody></table>
+<p><b>Embedded deployment</b> (S/4HANA): front-end and back-end in the same system → one role can carry all. <b>Hub</b>: separate gateway → front-end role (catalog + IWSG) and back-end role (IWSV + business auths).</p>
+<div class="tip">A tile shows = front-end OK. App opens but shows no data / error = back-end authorization.</div>`},
+{id:'add-tile',c:'fiori',t:'Add a tile / app for a user (end to end)',k:'add tile fiori app catalog role target mapping apps library',s:'From "I need app X" to a working tile.',b:`
+<ol>
+<li>Look up the app in the <b>SAP Fiori apps reference library</b> (search the app name/ID). Note: technical catalog, business catalog, OData services, and required back-end roles.</li>
+<li>Check the business catalog is activated and the OData service is active (<code>/IWFND/MAINT_SERVICE</code>) and ICF node active (<code>SICF</code>).</li>
+<li><code>PFCG</code> → front-end role → Menu → <b>Insert → SAP Fiori Launchpad → Launchpad Catalog</b> (and space or group). Business catalogs come from <code>/UI2/FLPD_CUST</code> or the <b>Manage Launchpad</b>/app manager tools.</li>
+<li>Menu → also add the OData services (often proposed automatically from the catalog). Authorizations → generate.</li>
+<li>Back-end role: add the OData service (<code>R3TR IWSV</code>) and business authorizations (use SU24 proposals of the service).</li>
+<li>Spaces mode: assign the <b>space</b> in the role menu too, and add the tile to a <b>page</b> of that space.</li>
+<li>User comparison, then clear caches if needed; user refreshes launchpad.</li>
+</ol>`},
+{id:'tile-missing',c:'fiori',t:'Tile not visible on the launchpad',k:'tile missing not displayed not visible catalog group space page flia intent',s:'Ordered checks from most to least common.',b:`
+<ol>
+<li>Is the <b>role with catalog</b> assigned on the <b>front-end</b> system/client, with comparison done?</li>
+<li>Does the catalog actually contain the tile <b>and</b> its target mapping? (Check in <code>/UI2/FLPD_CUST</code> or <code>/UI2/FLPAM</code>.)</li>
+<li>Groups mode: is the tile in a group the user has? Spaces mode: is the space in a role and the tile on its page?</li>
+<li>Run <code>/UI2/FLIA</code> (launchpad intent analysis) with the user and the app intent – it tells you which catalog/role is missing.</li>
+<li>Search the app in the launchpad search: found there but not on home = only the group/page is missing.</li>
+<li>Invalidate caches: <code>/UI2/INVALIDATE_GLOBAL_CACHES</code>, user clears browser cache.</li>
+<li>Device type: tile might be not enabled for phone/tablet in its app descriptor.</li>
+</ol>`},
+{id:'app-fails',c:'fiori',t:'Tile visible but app fails to open',k:'could not open app error 403 forbidden 500 odata app could not be opened component',s:'Read the error, then check front-end → back-end.',b:`
+<table class="stack"><thead><tr><th>Symptom</th><th>Likely cause</th><th>Check</th></tr></thead><tbody>
+<tr><td>"Could not open app" / component not loaded</td><td>ICF node inactive or app index outdated</td><td><code>SICF</code>, <code>/UI5/APP_INDEX_CALCULATE</code></td></tr>
+<tr><td>HTTP 403 on OData</td><td>Missing S_SERVICE / S_START</td><td>STAUTHTRACE front-end</td></tr>
+<tr><td>HTTP 403 after back-end call</td><td>Missing IWSV or business auth</td><td>STAUTHTRACE back-end, <code>/IWBEP/ERROR_LOG</code></td></tr>
+<tr><td>HTTP 404</td><td>Service not activated</td><td><code>/IWFND/MAINT_SERVICE</code></td></tr>
+<tr><td>HTTP 500 / 503 "no system alias"</td><td>System alias missing</td><td>MAINT_SERVICE → system aliases, <code>/IWFND/ERROR_LOG</code></td></tr>
+<tr><td>App opens, empty list</td><td>Org values missing (no error shown)</td><td>Trace back-end: RC=4 on org fields</td></tr></tbody></table>
+<div class="tip">On a desktop browser: <b>F12 → Network</b>, filter "$batch" or the service name, read the response status and message. This tells you front-end vs back-end in 30 seconds.</div>`},
+{id:'fiori-debug',c:'fiori',t:'Fiori debugging toolkit',k:'debug fiori f12 network console ui5 diagnostics ctrl alt shift error log gateway client',s:'Every tool, in order of usefulness.',b:`
+<ul>
+<li><b>Browser F12</b>: Network (failed calls, status codes), Console (UI5 errors).</li>
+<li><b>Ctrl+Alt+Shift+P</b>: UI5 technical information (versions, app component). <b>Ctrl+Alt+Shift+S</b>: UI5 diagnostics / support tool.</li>
+<li>User menu → <b>About</b>: app ID, component, framework version.</li>
+<li><code>/IWFND/ERROR_LOG</code> (gateway hub) and <code>/IWBEP/ERROR_LOG</code> (back-end): OData errors with user and timestamp.</li>
+<li><code>/IWFND/GW_CLIENT</code>: replay the OData call as the user's request to isolate UI vs service.</li>
+<li><code>/IWFND/TRACES</code>: payload trace for a user.</li>
+<li><code>/UI2/FLIA</code>: why does this user (not) see this intent? <code>/UI2/FLC</code>: launchpad content consistency checks.</li>
+<li><code>STAUTHTRACE</code> on front-end and back-end.</li>
+<li>URL parameter <code>sap-ui-debug=true</code> for readable UI5 sources (slow).</li>
+</ul>`},
+{id:'caches',c:'fiori',t:'Fiori caches: what to clear and when',k:'cache invalidate global client caches metadata cache cleanup app index',s:'The cache reset sequence.',b:`
+<ol>
+<li>Browser: hard reload / clear site data, or test in a private window.</li>
+<li>Launchpad content changed (catalogs, roles): <code>/UI2/INVALIDATE_GLOBAL_CACHES</code> (run in background, executes for all users).</li>
+<li>Client caches: report <code>/UI2/INVALIDATE_CLIENT_CACHES</code> (all users or one user).</li>
+<li>OData metadata changed: <code>/IWFND/CACHE_CLEANUP</code> (front-end) and <code>/IWBEP/CACHE_CLEANUP</code> (back-end).</li>
+<li>New/changed UI5 app: <code>/UI5/APP_INDEX_CALCULATE</code>.</li>
+</ol>
+<div class="warn">Global invalidation causes a slower first launchpad load for everyone — run outside business peaks in PRD.</div>`},
+{id:'catalogs',c:'fiori',t:'Catalogs, groups, spaces & pages explained',k:'technical catalog business catalog group space page target mapping tile flpd',s:'The vocabulary every workshop needs.',b:`
+<ul>
+<li><b>Technical catalog</b> (SAP-delivered, e.g. SAP_TC_*): repository of all tiles/target mappings of an area. Not assigned to users.</li>
+<li><b>Business catalog</b> (SAP_*_BC_*): subset referencing tiles of technical catalogs, by task. <b>This</b> is what you put in roles — it grants the app.</li>
+<li><b>Target mapping</b>: semantic object + action → app. No mapping = tile can't navigate.</li>
+<li><b>Group</b> (classic): what appears on the home page. Layout only, not an authorization.</li>
+<li><b>Space &amp; page</b> (newer layout): space assigned to role menu, page holds sections of tiles. Layout only — the catalog still authorizes.</li>
+<li>Client-specific tools (<code>/UI2/FLPD_CUST</code>, <code>/UI2/FLPCM_CUST</code>) vs cross-client (<code>/UI2/FLPD_CONF</code>, <code>/UI2/FLPCM_CONF</code>). App manager: <code>/UI2/FLPAM</code>.</li>
+</ul>
+<div class="tip">Copy SAP business catalogs to Z-catalogs only if you must change content — prefer SAP catalogs and deactivate extra tiles via spaces/pages.</div>`},
+{id:'spaces',c:'fiori',t:'Spaces & pages: setup checklist',k:'spaces pages launchpad mode enable space role menu manage launchpad spaces',s:'Move users from groups to spaces.',b:`
+<ol>
+<li>Enable spaces in launchpad configuration (setting <code>SPACES</code> = true, and optionally <code>SPACES_ENABLE_USER</code> so users can switch).</li>
+<li>Create pages and spaces with the apps <b>Manage Launchpad Pages</b> / <b>Manage Launchpad Spaces</b> (or SAP-delivered ones as templates).</li>
+<li>Assign the space in <code>PFCG</code> → Menu → Insert → Launchpad Space.</li>
+<li>Ensure the same role (or another role of the user) carries the <b>business catalogs</b> of all tiles on the page — otherwise the tile is hidden.</li>
+<li>Transport pages/spaces, then invalidate caches.</li>
+</ol>`},
+{id:'odata-activate',c:'fiori',t:'Activate an OData service',k:'activate odata service maint_service system alias add service iwfnd',s:'For apps whose service isn\'t active yet.',b:`
+<ol>
+<li><code>/IWFND/MAINT_SERVICE</code> → <b>Add Service</b> → system alias (LOCAL for embedded) → search the technical service name from the apps library → Add selected.</li>
+<li>Package: <code>$TMP</code> for local test, a transportable package for real use.</li>
+<li>Check the <b>ICF node</b> is active (green) in the service list or <code>SICF</code>.</li>
+<li>Assign the service in the role (IWSG on hub front-end, IWSV on back-end) and generate.</li>
+</ol>
+<div class="tip">Usually Basis/Fiori admins activate services; the security referee verifies authorizations and roles.</div>`},
+{id:'fiori-su24',c:'fiori',t:'SU24 for OData services',k:'su24 odata iwsg iwsv tadir service proposals fiori',s:'Make Fiori roles propose the right back-end auths.',b:`
+<ul>
+<li>In <code>SU24</code>, choose type <b>TADIR Service</b> → <code>R3TR IWSG</code> (gateway, front-end) or <code>R3TR IWSV</code> (back-end service).</li>
+<li>SAP delivers proposals for standard services; custom Z-services need you to maintain them from a trace.</li>
+<li>In PFCG, adding the service to the menu pulls these proposals like a transaction would.</li>
+</ul>`},
+
+/* ===== GRC ===== */
+{id:'grc-overview',c:'grc',t:'GRC Access Control: the five modules',k:'ara arm brm eam uar overview access control modules nwbc',s:'Who does what in GRC AC.',b:`
+<table class="stack"><thead><tr><th>Module</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>ARA – Access Risk Analysis</td><td>SoD &amp; critical access rules, risk analysis, mitigation</td></tr>
+<tr><td>ARM – Access Request Mgmt</td><td>Requests, approvals (MSMP workflow), provisioning</td></tr>
+<tr><td>BRM – Business Role Mgmt</td><td>Role lifecycle: design, risk check, approval, generation</td></tr>
+<tr><td>EAM – Emergency Access Mgmt</td><td>Firefighter IDs, logs, log review</td></tr>
+<tr><td>UAR / SoD review</td><td>Periodic user access and SoD reviews</td></tr></tbody></table>
+<p>Entry point: <code>NWBC</code> (or the GRC Fiori launchpad on newer releases). Configuration: <code>SPRO</code> → Governance, Risk and Compliance → Access Control.</p>`},
+{id:'ara-run',c:'grc',t:'Run a risk analysis (and read the result)',k:'risk analysis sod simulation ara action level permission level report',s:'User, role or simulation – how to read it.',b:`
+<ol>
+<li>NWBC → Access Management → <b>Risk Analysis</b> → User / Role level.</li>
+<li>Choose <b>Action level</b> (tcodes) for a quick view; <b>Permission level</b> for the real answer (checks values too).</li>
+<li>Report types: Summary, Detail, Management, Executive. Use <b>Detail</b> in tickets.</li>
+<li><b>Simulation</b>: add the tcodes/roles you plan to grant and see new risks before changing anything.</li>
+<li>Each line: risk ID, risk level, conflicting functions, and which role brings each side.</li>
+</ol>
+<div class="tip">Permission-level false positives? Check the ruleset uses the right org values and that the auth sync job is current.</div>`},
+{id:'mitigation',c:'grc',t:'Mitigating controls',k:'mitigation control mitigating assign monitor owner risk accept',s:'When a risk must be accepted.',b:`
+<ul>
+<li>A mitigating control documents <b>why</b> a risk is accepted and <b>how</b> it's monitored (control description, owner, monitor, frequency).</li>
+<li>Assign to user (or role) with validity dates, from risk analysis results or NWBC → Mitigated Users.</li>
+<li>Mitigated risks disappear from default analysis (unless "Include mitigated risks").</li>
+<li>Good control = specific report + reviewer + evidence. "Manager trusts the user" is not a control.</li>
+<li>Expired mitigations reopen risks — monitor validity.</li>
+</ul>`},
+{id:'ruleset',c:'grc',t:'Rule set basics: risk, function, action, permission',k:'ruleset rules functions actions permissions generate rules critical action critical permission',s:'How SoD rules are built.',b:`
+<ul>
+<li><b>Function</b>: group of actions (tcodes) + permissions that perform a business activity (e.g. "Maintain vendor").</li>
+<li><b>Risk</b>: SoD = 2–5 conflicting functions; Critical action = one sensitive function; Critical permission = one sensitive value.</li>
+<li>Levels: Critical, High, Medium, Low.</li>
+<li>After editing functions/risks: <b>Generate rules</b> (SPRO or NWBC rule setup) — otherwise analysis uses old rules.</li>
+<li>Org rules: restrict a risk to cross-org conflicts only.</li>
+<li>Custom tcodes must be added to functions, or they escape analysis.</li>
+</ul>`},
+{id:'sync-jobs',c:'grc',t:'Synchronization jobs (and why results look wrong)',k:'sync jobs repository object sync authorization sync action usage role usage ffid log sm37',s:'Stale data = wrong answers.',b:`
+<p>SPRO → GRC → Access Control → <b>Synchronization Jobs</b>:</p>
+<ul>
+<li><b>Authorization Sync</b>: tcode/object metadata from back-ends.</li>
+<li><b>Repository Object Sync</b>: users, roles, profiles. Full first, incremental daily.</li>
+<li><b>Action Usage Sync</b>: who used which tcode (needed for usage-based reviews).</li>
+<li><b>Role Usage Sync</b>: role usage.</li>
+<li><b>Firefighter Log Sync</b> (EAM): pulls FF session logs.</li>
+<li>Batch risk analysis: refreshes the offline (dashboard) risk data.</li>
+</ul>
+<p>Check runs in <code>SM37</code> (job names you scheduled; programs start with <code>GRAC_</code>). Failures usually = RFC connector issues (<code>SM59</code>).</p>`},
+{id:'arm-request',c:'grc',t:'Access request stuck / not provisioned',k:'request stuck workflow msmp provisioning error approver missing swi1 swia request audit',s:'Troubleshoot ARM requests.',b:`
+<ol>
+<li>Open the request in NWBC → <b>Search Requests</b> → <b>Audit log</b> tab: shows path, stage, approver, errors.</li>
+<li>No approver found? Check the <b>agent</b> rule in MSMP (role owner/manager missing in user master or GRC role data).</li>
+<li>Workflow errors: <code>SWI1</code> / <code>SWIA</code> (work items), <code>SLG1</code> (application log). Workflow config: <code>SWU3</code>.</li>
+<li>Approved but not provisioned: check provisioning log in the request, connector (<code>SM59</code>), and "Provisioning" integration scenario in connector settings.</li>
+<li>Role not requestable? In role maintenance, role must be <b>production</b> status and "Allow for Access Request" set.</li>
+<li>Admin can forward/escalate the request from Request Administration (per your process).</li>
+</ol>`},
+{id:'msmp',c:'grc',t:'MSMP workflow configuration map',k:'msmp workflow process id stage path rule brf+ agent initiator routing',s:'Process → rules → stages → paths → agents.',b:`
+<ul>
+<li>SPRO → GRC → General Settings → Workflow → <b>Maintain MSMP Workflows</b>.</li>
+<li>Steps: process global settings → maintain rules → maintain agents → variables/templates → paths &amp; stages → route mapping → generate versions.</li>
+<li><b>Initiator rule</b> picks the path (e.g. request type, risk exists). <b>Routing rules</b> detour (e.g. SoD found → security stage). <b>Agent rules</b> find approvers.</li>
+<li>Rules are often BRF+ functions (<code>BRF+</code> / <code>BRFPLUS</code>) or function modules.</li>
+<li>Always <b>generate a new version</b> after changes — active requests continue on the old version.</li>
+</ul>
+<p class="small">Process ID for access requests: <code>SAP_GRAC_ACCESS_REQUEST</code>.</p>`},
+{id:'brm',c:'grc',t:'BRM: role lifecycle methodology',k:'brm business role management methodology definition maintenance derivation analysis approval generation',s:'Create roles through GRC, not PFCG.',b:`
+<ol>
+<li><b>Definition</b>: name, type, business process, owners.</li>
+<li><b>Maintain authorizations</b> (jumps to PFCG in the back-end).</li>
+<li><b>Derivation</b> (for master/derived) — org value mapping.</li>
+<li><b>Risk analysis</b>: must be clean or mitigated.</li>
+<li><b>Approval</b> via MSMP (role approval process).</li>
+<li><b>Generation</b> in target systems.</li>
+</ol>
+<p>The methodology steps are configurable (SPRO → Role Management). Import existing PFCG roles via <b>Role Mass Import</b>.</p>`},
+{id:'eam',c:'grc',t:'Firefighter (EAM): setup & common issues',k:'firefighter ffid eam emergency controller owner log report grac_eam superuser',s:'Emergency access that passes audits.',b:`
+<ul>
+<li>Objects: <b>Firefighter ID</b> (user in back-end, type often Service/Dialog with broad role), <b>Owner</b>, <b>Controller</b> (reviews logs), <b>Firefighter</b> (the person).</li>
+<li>Launch: <code>GRAC_EAM</code> (or the EAM launchpad), choose system &amp; FF ID, enter reason code + description.</li>
+<li>FF ID needs the FF role (<code>SAP_GRAC_SPM_FFID</code> or copy) and must be marked as FF ID in the back-end (parameter / role per your config).</li>
+<li>Logs need: <b>Firefighter Log Sync</b> job, security audit log (<code>SM20</code>/<code>RSAU_READ_LOG</code>) and statistics (STAD) active in back-end.</li>
+<li>EAM parameters: SPRO → <b>Maintain Configuration Settings</b> (4000-series).</li>
+</ul>
+<div class="tip">"Can't log on with FFID" → FF ID locked/expired, user not assigned in GRC, connector down, or session already open by someone else.</div>`},
+{id:'uar',c:'grc',t:'User access review (UAR) campaign',k:'uar user access review campaign periodic certification reviewer',s:'Run a review campaign end to end.',b:`
+<ol>
+<li>Configure parameters (reviewer type: manager or role owner, admin review yes/no).</li>
+<li>Sync jobs current (repository + usage).</li>
+<li>Generate UAR data (background job from NWBC) → requests created per reviewer.</li>
+<li>Reviewers approve/remove; removals create provisioning actions.</li>
+<li>Monitor progress, chase reviewers, close &amp; export evidence for audit.</li>
+</ol>`},
+{id:'connectors',c:'grc',t:'Connectors & integration scenarios',k:'connector integration scenario am auth prov rolmg supmg sm59 connection settings',s:'Why GRC can\'t "see" a system.',b:`
+<ul>
+<li>SPRO → GRC → Common Component Settings → Integration Framework → <b>Maintain Connectors and Connection Types</b> (uses <code>SM59</code> RFC destinations).</li>
+<li><b>Maintain Connection Settings</b> → assign connector to scenarios: <b>AM</b> (risk analysis), <b>AUTH</b> (auth sync), <b>PROV</b> (provisioning), <b>ROLMG</b> (role mgmt), <b>SUPMG</b> (firefighter).</li>
+<li>Back-end needs the GRC plug-in installed and the RFC user authorized.</li>
+<li>Test: <code>SM59</code> connection + authorization test, then a small repository sync.</li>
+</ul>`},
+
+/* ===== WORKSHOPS ===== */
+{id:'ws-role-design',c:'ws',t:'Role design workshop – 2-hour agenda',k:'workshop agenda role design business discovery',s:'Run it like a pro, leave with decisions.',b:`
+<ol>
+<li><b>10'</b> Purpose, scope, decisions expected today.</li>
+<li><b>15'</b> Authorization concept in 5 slides: roles, org levels, SoD, Fiori vs GUI.</li>
+<li><b>40'</b> Walk the process (e.g. Procure-to-Pay): tasks per job, who does what, in which org units.</li>
+<li><b>20'</b> Map tasks → candidate roles (task-based singles, job composites).</li>
+<li><b>20'</b> SoD review of the proposed jobs: conflicts, who will own mitigations.</li>
+<li><b>15'</b> Decisions, open points, owners, next dates.</li>
+</ol>
+<p><b>Bring:</b> process list, current role catalogue, org structure, SoD ruleset extract, user list per job.</p>
+<p><b>Leave with:</b> job-to-role matrix draft, list of conflicts and owners, sign-off date.</p>`},
+{id:'ws-questions',c:'ws',t:'Discovery questions for business owners',k:'questions workshop business requirements interview',s:'Questions that surface the real requirements.',b:`
+<ul>
+<li>Which tasks does this job do daily / monthly / at year-end?</li>
+<li>Which company codes, plants, sales orgs, cost centers are in scope?</li>
+<li>Who needs to <b>create</b>, who only <b>displays</b>, who <b>approves/releases</b>?</li>
+<li>Which tasks must never be done by the same person?</li>
+<li>Are there temporary needs (closing, audits, projects)? → time-limited access or firefighter.</li>
+<li>Which reports do you really use? (Usage data beats memory.)</li>
+<li>Fiori, GUI, or both? Mobile use?</li>
+<li>Who owns this role and approves future changes?</li>
+<li>Any regulatory constraints (SOX, GDPR, local law)?</li>
+</ul>`},
+{id:'ws-sod',c:'ws',t:'SoD review workshop with business',k:'sod workshop risk owner mitigation remediation',s:'Remediate or mitigate, decided together.',b:`
+<ol>
+<li>Show the management view: number of users with risks, by process and level.</li>
+<li>Top 10 risks: for each, decide <b>remove access</b> (remediate), <b>redesign role</b>, or <b>mitigate</b>.</li>
+<li>For mitigation: name control, monitor, frequency, evidence.</li>
+<li>Agree on deadline and re-run analysis to prove reduction.</li>
+</ol>
+<div class="tip">Explain risks in business words: "same person can create a vendor and pay it" beats "risk P002".</div>`},
+{id:'ws-uat',c:'ws',t:'Role UAT (user acceptance test) script',k:'uat test script testing positive negative test role',s:'Positive and negative testing.',b:`
+<table class="stack"><thead><tr><th>Step</th><th>Test</th><th>Expected</th></tr></thead><tbody>
+<tr><td>1</td><td>Log on with test user holding only the role</td><td>Menu/launchpad shows expected apps</td></tr>
+<tr><td>2</td><td>Execute each core task in allowed org unit</td><td>Works, no SU53 errors</td></tr>
+<tr><td>3</td><td>Same task in other org unit</td><td>Refused (negative test)</td></tr>
+<tr><td>4</td><td>Try a change in a display app</td><td>Refused</td></tr>
+<tr><td>5</td><td>Try a conflicting task (SoD side B)</td><td>Refused</td></tr>
+<tr><td>6</td><td>Fiori apps on phone/tablet if in scope</td><td>Tiles visible, apps load</td></tr></tbody></table>
+<p>Record evidence (screenshots, SU53), business tester signs off.</p>`},
+{id:'ws-raci',c:'ws',t:'RACI for authorization management',k:'raci responsibilities governance owner approver',s:'Who decides, who builds, who checks.',b:`
+<table class="stack"><thead><tr><th>Activity</th><th>Business owner</th><th>Security team</th><th>Internal control</th></tr></thead><tbody>
+<tr><td>Define role content</td><td>A</td><td>R</td><td>C</td></tr>
+<tr><td>Build &amp; test role</td><td>C</td><td>A/R</td><td>I</td></tr>
+<tr><td>Approve access request</td><td>A/R</td><td>C</td><td>I</td></tr>
+<tr><td>SoD ruleset</td><td>C</td><td>R</td><td>A</td></tr>
+<tr><td>Mitigating controls</td><td>A/R</td><td>C</td><td>C</td></tr>
+<tr><td>Access reviews</td><td>R</td><td>R (admin)</td><td>A</td></tr></tbody></table>
+<p class="small">Sample split — align with your governance model.</p>`},
+{id:'ws-train',c:'ws',t:'Training the team: onboarding plan',k:'training team onboarding junior knowledge transfer',s:'Bring a new team member to autonomy.',b:`
+<ol>
+<li>Week 1: concept (users, roles, profiles, objects), SU01/PFCG/SU53/SUIM hands-on in sandbox.</li>
+<li>Week 2: tickets in shadow mode, traces, SU24 basics.</li>
+<li>Week 3: Fiori architecture, tile tickets, GRC ARA/ARM basics.</li>
+<li>Week 4: owns simple tickets; you review each change before transport.</li>
+<li>Monthly: case review of interesting tickets → add them to this app (My notes).</li>
+</ol>`},
+
+/* ===== REFERENCE ===== */
+{id:'ref-actvt',c:'ref',t:'ACTVT (activity) values',k:'actvt activity 01 02 03 06 08 16 values',s:'The numbers you read 50 times a day.',b:`
+<table class="stack"><thead><tr><th>Value</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>01</td><td>Create / generate</td></tr><tr><td>02</td><td>Change</td></tr><tr><td>03</td><td>Display</td></tr>
+<tr><td>05</td><td>Lock</td></tr><tr><td>06</td><td>Delete</td></tr><tr><td>07</td><td>Activate / generate</td></tr>
+<tr><td>08</td><td>Display change documents</td></tr><tr><td>10</td><td>Post</td></tr><tr><td>16</td><td>Execute</td></tr>
+<tr><td>22</td><td>Assign</td></tr><tr><td>24</td><td>Archive</td></tr><tr><td>43</td><td>Release</td></tr>
+<tr><td>70</td><td>Administer</td></tr><tr><td>A9</td><td>Send</td></tr><tr><td>F4</td><td>Look up (value help)</td></tr></tbody></table>
+<p class="small">Each object allows only some values; check the object documentation in <code>SU21</code>.</p>`},
+{id:'ref-tables',c:'ref',t:'Security tables cheat sheet',k:'tables agr_users agr_1251 usr02 ust04 agr_define agr_agrs usobt_c agr_tcodes',s:'Where the data lives (SE16 display).',b:`
+<table class="stack"><thead><tr><th>Table</th><th>Content</th></tr></thead><tbody>
+<tr><td>USR02</td><td>Logon data: type, lock, validity, last logon</td></tr>
+<tr><td>USR21 / ADRP</td><td>User → person / name</td></tr>
+<tr><td>UST04</td><td>User → profiles</td></tr>
+<tr><td>AGR_USERS</td><td>Role → user assignments with dates</td></tr>
+<tr><td>AGR_DEFINE</td><td>Roles (with parent for derived)</td></tr>
+<tr><td>AGR_TEXTS</td><td>Role descriptions</td></tr>
+<tr><td>AGR_AGRS</td><td>Composite → single roles</td></tr>
+<tr><td>AGR_1251</td><td>Role authorization values</td></tr>
+<tr><td>AGR_1252</td><td>Role org-level values</td></tr>
+<tr><td>AGR_1016</td><td>Role → profile name</td></tr>
+<tr><td>AGR_TCODES</td><td>Role → transactions</td></tr>
+<tr><td>AGR_HIER / AGR_BUFFI</td><td>Role menu (incl. Fiori entries)</td></tr>
+<tr><td>USOBX_C / USOBT_C</td><td>SU24 check indicators / proposals</td></tr>
+<tr><td>TSTC / TSTCT</td><td>Transactions / texts</td></tr>
+<tr><td>USH02 / USH04</td><td>Change docs: logon data / authorizations</td></tr>
+<tr><td>USR40</td><td>Forbidden passwords</td></tr>
+<tr><td>TDDAT</td><td>Table → authorization group</td></tr></tbody></table>`},
+{id:'ref-params',c:'ref',t:'Security profile parameters',k:'profile parameters login password rfc rz11 auth no_check',s:'Check with RZ11 (display) / RSPFPAR.',b:`
+<table class="stack"><thead><tr><th>Parameter</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>login/min_password_lng</td><td>Minimum password length</td></tr>
+<tr><td>login/fails_to_user_lock</td><td>Failed logons before lock</td></tr>
+<tr><td>login/failed_user_auto_unlock</td><td>Auto-unlock at midnight (0 = no)</td></tr>
+<tr><td>login/password_expiration_time</td><td>Days until password change</td></tr>
+<tr><td>login/disable_multi_gui_login</td><td>Block parallel logons</td></tr>
+<tr><td>auth/rfc_authority_check</td><td>S_RFC checks on/off</td></tr>
+<tr><td>auth/no_check_in_some_cases</td><td>Enables SU24 check indicators</td></tr>
+<tr><td>auth/object_disabling_active</td><td>Allows global object disabling (AUTH_SWITCH_OBJECTS)</td></tr>
+<tr><td>auth/check/calltransaction</td><td>S_TCODE check on CALL TRANSACTION</td></tr>
+<tr><td>rdisp/gui_auto_logout</td><td>Idle session timeout</td></tr>
+<tr><td>rsau/enable</td><td>Security audit log active</td></tr></tbody></table>`},
+{id:'ref-objects',c:'ref',t:'Most-used authorization objects by area',k:'objects f_bkpf_buk m_best_bsa v_vbak_vko p_orgin s_tcode s_service objects list',s:'Recognise the object in a trace instantly.',b:`
+<table class="stack"><thead><tr><th>Area</th><th>Objects</th></tr></thead><tbody>
+<tr><td>Basis</td><td>S_TCODE, S_START, S_SERVICE, S_RFC, S_TABU_DIS, S_TABU_NAM, S_PROGRAM, S_BTCH_JOB, S_SPO_DEV, S_GUI</td></tr>
+<tr><td>User admin</td><td>S_USER_GRP, S_USER_AGR, S_USER_PRO, S_USER_AUT, S_USER_TCD, S_USER_VAL</td></tr>
+<tr><td>FI</td><td>F_BKPF_BUK, F_BKPF_KOA, F_BKPF_BLA, F_LFA1_BUK, F_LFA1_APP, F_KNA1_BUK, F_REGU_BUK</td></tr>
+<tr><td>CO</td><td>K_CSKS, K_CCA, K_ORDER</td></tr>
+<tr><td>MM</td><td>M_BEST_BSA, M_BEST_EKO, M_BEST_WRK, M_BANF_WRK, M_MATE_WRK, M_MSEG_WMB</td></tr>
+<tr><td>SD</td><td>V_VBAK_VKO, V_VBAK_AAT, V_VBRK_VKO, V_KNA1_VKO</td></tr>
+<tr><td>Business partner</td><td>B_BUPA_GRP, B_BUPA_RLT, B_BUPA_FDG</td></tr>
+<tr><td>HR</td><td>P_ORGIN, P_ORGINCON, PLOG, P_PERNR</td></tr></tbody></table>
+<p class="small">Use <code>SU21</code> to read any object's fields and documentation.</p>`},
+{id:'ref-check-flow',c:'ref',t:'How an authorization check works',k:'authority-check flow user buffer s_tcode check order',s:'Explain it to anyone in 1 minute.',b:`
+<ol>
+<li>User starts a transaction → kernel checks <b>S_TCODE</b> (and TSTCA object if defined for the tcode).</li>
+<li>The program executes <b>AUTHORITY-CHECK OBJECT</b> statements with field values.</li>
+<li>The kernel compares them to the <b>user buffer</b> (profiles from roles, built at logon).</li>
+<li>Return code 0 = allowed. Otherwise the program decides: error message, skip data, or hide a button.</li>
+</ol>
+<p>This is why missing org values often mean "empty list" instead of an error.</p>`},
+{id:'ref-glossary',c:'ref',t:'Glossary',k:'glossary terms definitions',s:'Terms for juniors and business people.',b:`
+<ul>
+<li><b>Authorization object</b>: up to 10 fields that form a check (e.g. company code + activity).</li>
+<li><b>Authorization</b>: one set of values for an object.</li>
+<li><b>Profile</b>: container of authorizations, generated from a role.</li>
+<li><b>Role</b>: PFCG container: menu + authorizations + users.</li>
+<li><b>Org level</b>: field maintained centrally across a role (BUKRS, WERKS, VKORG…).</li>
+<li><b>SoD</b>: segregation of duties – incompatible tasks split between people.</li>
+<li><b>Mitigation</b>: documented compensating control for an accepted risk.</li>
+<li><b>Firefighter</b>: temporary, logged emergency access.</li>
+<li><b>CUA</b>: Central User Administration across clients/systems.</li>
+<li><b>Target mapping</b>: Fiori link from intent to app.</li>
+<li><b>Intent</b>: semantic object + action, e.g. <code>PurchaseOrder-manage</code>.</li>
+</ul>`},
+{id:'ref-audit-log',c:'ref',t:'Security audit log & change documents',k:'sm20 sm19 rsau_config rsau_read_log audit log change documents suim',s:'Who did what, and who changed what.',b:`
+<ul>
+<li>Configure: <code>RSAU_CONFIG</code> (older: <code>SM19</code>). Read: <code>RSAU_READ_LOG</code> (older: <code>SM20</code>).</li>
+<li>Typical filters: all users for critical events, firefighter IDs fully, failed logons, RFC calls.</li>
+<li>User/role changes: <code>SUIM</code> → Change documents (users, roles, profiles).</li>
+<li>Logged-on users: <code>SM04</code> / <code>AL08</code>.</li>
+</ul>`},
+
+/* ===== TEMPLATES ===== */
+{id:'tpl-info',c:'tpl',t:'Need more information',k:'template reply more info su53 screenshot',s:'Ask for exactly what you need.',b:`
+<div class="tpl">Hello,
+
+Thanks for your request. To analyse the authorization issue, please:
+1. Reproduce the error.
+2. Immediately after, enter /nSU53 in the command field and send us a screenshot.
+3. Tell us the transaction or Fiori app name, the system/client, and what you were trying to do (e.g. create, change, display) and for which company code/plant.
+
+As soon as we have this, we'll analyse and come back to you.
+
+Best regards,</div>`},
+{id:'tpl-approval',c:'tpl',t:'Approval required',k:'template approval manager role owner',s:'When the fix needs a business approval.',b:`
+<div class="tpl">Hello,
+
+We identified the missing authorization: [object / activity / org value]. It is part of role [ROLE NAME], owned by [ROLE OWNER].
+
+Granting it requires approval. Please submit an access request for this role in GRC (or ask your manager to approve here). Once approved, the access will be provisioned within [SLA].
+
+Best regards,</div>`},
+{id:'tpl-sod',c:'tpl',t:'SoD conflict detected',k:'template sod conflict risk rejected mitigation',s:'Explain the risk without jargon.',b:`
+<div class="tpl">Hello,
+
+Before granting this access we ran a risk analysis. Adding [ROLE] would allow you to both [FUNCTION A] and [FUNCTION B], which is a segregation-of-duties risk ([RISK ID], level [LEVEL]).
+
+Options:
+1. Another team member performs [FUNCTION B].
+2. Time-limited access with a mitigating control approved by [CONTROL OWNER].
+3. Emergency (firefighter) access for a one-off task, with log review.
+
+Please let us know which option your manager approves.
+
+Best regards,</div>`},
+{id:'tpl-done',c:'tpl',t:'Resolved',k:'template resolved closed done fixed',s:'Closing note with test instruction.',b:`
+<div class="tpl">Hello,
+
+The authorization has been added via [role/transport]. Please log off and log on again (or refresh the launchpad and clear your browser cache), then retry.
+
+If the issue persists, reply with a new SU53 screenshot and we'll reopen the ticket.
+
+Best regards,</div>`},
+{id:'tpl-reject',c:'tpl',t:'Request rejected (policy)',k:'template rejected not allowed policy sap_all debug production',s:'Say no politely, offer the path.',b:`
+<div class="tpl">Hello,
+
+We can't grant [ACCESS] in production because it is classified as critical under our authorization policy ([reason, e.g. allows changing data in debug]).
+
+If you need it for an urgent fix, please request emergency (firefighter) access, which is time-limited and logged. For ongoing needs, we can review your requirement with your manager and the role owner.
+
+Best regards,</div>`},
+{id:'tpl-fiori',c:'tpl',t:'Fiori tile issue – user steps',k:'template fiori tile cache browser',s:'What the user should try first.',b:`
+<div class="tpl">Hello,
+
+Please try the following:
+1. Close all browser tabs of the launchpad.
+2. Clear the browser cache (or open a private/incognito window).
+3. Log on again and search for the app name with the search icon at the top.
+
+If the app still isn't visible, send us: the app name, a screenshot, and (if it opens with an error) the error text or a screenshot of "Show details".
+
+Best regards,</div>`}
+];
+
+/* ---------- T-CODES ---------- */
+const TC=[
+['SU01','User maintenance','Users'],['SU01D','Display user','Users'],['SU10','Mass user maintenance','Users'],['SU3','Own user data','Users'],['SUGR','User groups','Users'],['SU56','User buffer','Users'],['SM04','Logged-on users (instance)','Users'],['AL08','Logged-on users (all)','Users'],['SCUA / SCUM / SCUL','CUA config / field distribution / log','Users'],
+['PFCG','Role maintenance','Roles'],['PFUD','User master comparison (mass)','Roles'],['SUPC','Mass generate profiles','Roles'],['SU24','Check indicators & proposals','Roles'],['SU25','Upgrade tool for SU24/roles','Roles'],['SU22','SAP default values (SAP only)','Roles'],['SU21','Authorization objects & classes','Roles'],['SU02','Manual profiles (legacy)','Roles'],['PFCGMASSVAL','Mass value maintenance (where available)','Roles'],['PRGN_CUST','PFCG customizing switches','Roles'],
+['SU53','Last failed authorization check','Analysis'],['STAUTHTRACE','System authorization trace','Analysis'],['ST01','System trace','Analysis'],['STUSERTRACE','Long-term user trace','Analysis'],['SUIM','User information system','Analysis'],['RSUSR002','Users by complex criteria (SA38)','Analysis'],['RSUSR050','Compare users/roles (SA38)','Analysis'],['RSUSR008_009_NEW','Critical authorizations (SA38)','Analysis'],['ST03N','Workload / usage statistics','Analysis'],['STAD','Statistical records','Analysis'],['SLG1','Application log','Analysis'],
+['RSAU_CONFIG','Security audit log config (was SM19)','Audit'],['RSAU_READ_LOG','Read audit log (was SM20)','Audit'],['RZ11','Profile parameter display','Audit'],['SM59','RFC destinations','Audit'],['SE16N','Table display','Audit'],['SE54','Table authorization groups','Audit'],['SCC4','Client settings (critical)','Audit'],['SE06','System change option (critical)','Audit'],['STMS','Transport management','Audit'],['SM37','Job overview','Audit'],
+['/UI2/FLP','Start Fiori launchpad','Fiori'],['/UI2/FLPD_CUST','Launchpad designer (client-specific)','Fiori'],['/UI2/FLPD_CONF','Launchpad designer (cross-client)','Fiori'],['/UI2/FLPCM_CUST','Launchpad content manager (client)','Fiori'],['/UI2/FLPCM_CONF','Launchpad content manager (cross-client)','Fiori'],['/UI2/FLPAM','Launchpad app manager','Fiori'],['/UI2/FLIA','Launchpad intent analysis','Fiori'],['/UI2/FLC','Launchpad content checks','Fiori'],['/UI2/SEMOBJ','Semantic objects','Fiori'],['/UI2/INVALIDATE_GLOBAL_CACHES','Invalidate launchpad caches','Fiori'],['/UI2/INVALIDATE_CLIENT_CACHES','Invalidate client caches (report)','Fiori'],['/UI5/APP_INDEX_CALCULATE','Recalculate UI5 app index','Fiori'],['/IWFND/MAINT_SERVICE','Activate & maintain OData services','Fiori'],['/IWFND/ERROR_LOG','Gateway error log (front-end)','Fiori'],['/IWBEP/ERROR_LOG','Back-end OData error log','Fiori'],['/IWFND/GW_CLIENT','Gateway client (test OData)','Fiori'],['/IWFND/TRACES','Gateway traces','Fiori'],['/IWFND/CACHE_CLEANUP','Front-end metadata cache cleanup','Fiori'],['/IWBEP/CACHE_CLEANUP','Back-end metadata cache cleanup','Fiori'],['SICF','ICF services (activate nodes)','Fiori'],
+['NWBC','GRC NetWeaver Business Client entry','GRC'],['GRAC_EAM','Firefighter launchpad','GRC'],['SPRO','GRC configuration (IMG)','GRC'],['BRF+','BRFplus rules (also BRFPLUS)','GRC'],['SWI1','Work item selection','GRC'],['SWIA','Process work items as admin','GRC'],['SWU3','Workflow customizing check','GRC']
+];
+
+/* ---------- STATE ---------- */
+const LS={get(k,d){try{const v=localStorage.getItem('grcp_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('grcp_'+k,JSON.stringify(v))}catch(e){}}};
+let fav=LS.get('fav',[]),notes=LS.get('notes',{}),mine=LS.get('mine',[]),libCat=LS.get('cat','all');
+const all=()=>E.concat(mine.map(m=>({id:m.id,c:'mine',t:m.t,k:m.k||'',s:m.s||'My entry',b:'<div class="tpl">'+esc(m.b)+'</div>',own:1})));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=h=>h.replace(/<[^>]+>/g,' ');
+const app=document.getElementById('app'),q=document.getElementById('q'),qx=document.getElementById('qx'),toast=document.getElementById('toast');
+let tt;const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)};
+const catName=id=>(CATS.find(c=>c.id===id)||{n:'My entries'}).n;
+document.getElementById('cnt').textContent=E.length+' answers · '+TC.length+' t-codes';
+
+const item=e=>'<a class="it" href="#'+e.id+'"><em>'+esc(catName(e.c))+'</em><b>'+esc(e.t)+'</b><span>'+esc(e.s)+'</span></a>';
+
+function score(e,terms){const t=e.t.toLowerCase(),k=(e.k+' '+e.s).toLowerCase(),b=strip(e.b).toLowerCase();let s=0;for(const w of terms){if(t.includes(w))s+=5;else if(k.includes(w))s+=3;else if(b.includes(w))s+=1;else return 0}return s}
+
+function search(v){const terms=v.toLowerCase().split(/\s+/).filter(Boolean);
+ const hits=all().map(e=>[e,score(e,terms)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ const th=TC.filter(r=>terms.every(w=>(r[0]+' '+r[1]+' '+r[2]).toLowerCase().includes(w)));
+ app.innerHTML='<h2 style="margin-top:4px">'+hits.length+' answers for “'+esc(v)+'”</h2><div class="list">'+(hits.map(item).join('')||'<p class="small">Nothing in the library yet. Add it under My notes so it\'s here next time.</p>')+'</div>'+(th.length?'<h2>T-codes</h2>'+tcTable(th):'')}
+
+function home(){app.innerHTML=`<h1>What are you solving?</h1><p class="lede">Your referee library for roles, Fiori and GRC. Search above, or pick an area.</p>
+<div class="legend">${CATS.map(c=>`<button class="cat" data-cat="${c.id}">${ic(c.ic,'var(--mag)')}<b>${c.n}</b><small>${c.d} · ${E.filter(e=>e.c===c.id).length}</small></button>`).join('')}
+<button class="cat" data-go="tcodes">${ic('<path d="M8 7 3 12l5 5M16 7l5 5-5 5"/>','var(--brn)')}<b>T-code finder</b><small>${TC.length} transactions & reports</small></button>
+<button class="cat" data-go="mine">${ic('<path d="M12 5v14M5 12h14"/>','var(--brn)')}<b>My notes</b><small>${mine.length} own entries</small></button></div>
+<div class="tri"><b>Ticket triage in 6 moves</b><ol>
+<li>Reproduce → <code>SU53</code> screenshot.</li><li>Unclear? <code>STAUTHTRACE</code>, read RC 4/12.</li><li>Fiori? F12 Network: 403 front or back?</li><li>Find the owning role, not just the value.</li><li>SoD simulation in ARA before granting.</li><li>DEV → transport → <code>PFUD</code> → user re-logs.</li></ol></div>
+${fav.length?'<h2>Pinned</h2><div class="list">'+all().filter(e=>fav.includes(e.id)).slice(0,5).map(item).join('')+'</div>':''}
+<p class="small" style="margin-top:22px">General guidance across SAP releases — names and availability vary by version. Verify in your system before acting in production.</p>`}
+
+function library(){const cs=[{id:'all',n:'All'}].concat(CATS,mine.length?[{id:'mine',n:'My entries'}]:[]);
+ const list=all().filter(e=>libCat==='all'||e.c===libCat);
+ app.innerHTML='<h1>Library</h1><div class="chips" role="toolbar">'+cs.map(c=>'<button class="chip" data-lc="'+c.id+'" aria-pressed="'+(libCat===c.id)+'">'+esc(c.n)+'</button>').join('')+'</div><div class="list">'+list.map(item).join('')+'</div>'}
+
+function tcTable(rows){return '<table class="tc"><tbody>'+rows.map(r=>'<tr><td><code>'+esc(r[0])+'</code></td><td>'+esc(r[1])+'<small>'+esc(r[2])+'</small></td></tr>').join('')+'</tbody></table>'}
+function tcodes(){const g=[...new Set(TC.map(r=>r[2]))];app.innerHTML='<h1>T-code finder</h1><p class="lede">Tap a code to copy it. Search above filters this list too.</p>'+g.map(x=>'<h2>'+x+'</h2>'+tcTable(TC.filter(r=>r[2]===x))).join('')}
+
+function saved(){const f=all().filter(e=>fav.includes(e.id));const n=all().filter(e=>notes[e.id]);
+ app.innerHTML='<h1>Saved</h1><h2>Pinned answers</h2><div class="list">'+(f.map(item).join('')||'<p class="small">Tap “Pin” on any answer to keep it here.</p>')+'</div><h2>Answers with your notes</h2><div class="list">'+(n.map(item).join('')||'<p class="small">Add a note under any answer — system names, your company\'s specifics, contacts.</p>')+'</div>'}
+
+function mineView(){app.innerHTML=`<h1>My notes</h1><p class="lede">Add your own answers: company conventions, recurring tickets, contacts. Saved on this device.</p>
+<form id="mf" class="doc"><label for="mt">Title</label><input id="mt" class="in" required placeholder="e.g. Plant 2000 users need M_MSEG_WWA">
+<label for="ms">Short summary</label><input id="ms" class="in" placeholder="One line shown in lists">
+<label for="mk">Keywords</label><input id="mk" class="in" placeholder="search words, t-codes">
+<label for="mb">Answer</label><textarea id="mb" required placeholder="Steps, values, who to contact…"></textarea>
+<div class="acts"><button class="btn pri" type="submit">Save entry</button></div></form>
+<h2>Your entries (${mine.length})</h2><div class="list">${mine.map(m=>item({id:m.id,c:'mine',t:m.t,s:m.s||'My entry'})).join('')||'<p class="small">None yet.</p>'}</div>
+<h2>Backup &amp; move to another device</h2><p class="small">Data stays in this browser only. Copy the backup and paste it on your phone (or keep it in an email to yourself).</p>
+<div class="acts"><button class="btn" id="exp">Copy backup</button></div>
+<label for="imp">Paste a backup to restore</label><textarea id="imp" placeholder='{"mine":[…]}'></textarea><div class="acts"><button class="btn" id="impb">Restore backup</button></div>`;
+ document.getElementById('mf').onsubmit=ev=>{ev.preventDefault();const v=id=>document.getElementById(id).value.trim();mine.unshift({id:'my-'+Date.now(),t:v('mt'),s:v('ms'),k:v('mk'),b:v('mb')});LS.set('mine',mine);say('Saved');mineView()};
+ document.getElementById('exp').onclick=()=>{const d=JSON.stringify({mine,notes,fav});navigator.clipboard.writeText(d).then(()=>say('Backup copied'),()=>{document.getElementById('imp').value=d;say('Select the text below and copy')})};
+ document.getElementById('impb').onclick=()=>{try{const d=JSON.parse(document.getElementById('imp').value);if(Array.isArray(d.mine))mine=d.mine;if(d.notes)notes=d.notes;if(Array.isArray(d.fav))fav=d.fav;LS.set('mine',mine);LS.set('notes',notes);LS.set('fav',fav);say('Restored');mineView()}catch(e){say('That backup could not be read')}}}
+
+function detail(e){const pinned=fav.includes(e.id);
+ app.innerHTML=`<button class="back" id="bk">‹ Back</button><p class="small" style="margin:4px 0 0">${esc(catName(e.c))}</p><h1>${esc(e.t)}</h1><p class="lede">${esc(e.s)}</p>
+<div class="acts"><button class="btn${pinned?' pri':''}" id="pin">${pinned?'Pinned':'Pin'}</button>${e.c==='tpl'||e.own?'<button class="btn" id="cp">Copy text</button>':''}${e.own?'<button class="btn" id="del">Delete</button>':''}</div>
+<div class="doc">${e.b}</div>
+<label for="nt">My note for this answer</label><textarea id="nt" placeholder="Your system IDs, company specifics, who to call…">${esc(notes[e.id]||'')}</textarea><p class="small">Saved automatically on this device.</p>`;
+ app.querySelectorAll('.tpl').forEach(t=>{t.style.cssText='white-space:pre-wrap;font-size:15px'});
+ document.getElementById('bk').onclick=()=>history.length>1?history.back():(location.hash='library');
+ document.getElementById('pin').onclick=()=>{fav=pinned?fav.filter(x=>x!==e.id):[e.id].concat(fav);LS.set('fav',fav);detail(e);say(pinned?'Unpinned':'Pinned')};
+ const cp=document.getElementById('cp');if(cp)cp.onclick=()=>{navigator.clipboard.writeText(app.querySelector('.tpl').textContent.trim()).then(()=>say('Copied'),()=>say('Copy blocked — select the text instead'))};
+ const del=document.getElementById('del');if(del)del.onclick=()=>{if(del.dataset.sure){mine=mine.filter(m=>m.id!==e.id);LS.set('mine',mine);location.hash='mine'}else{del.dataset.sure=1;del.textContent='Tap again to delete'}};
+ let nt;document.getElementById('nt').oninput=ev=>{clearTimeout(nt);nt=setTimeout(()=>{const v=ev.target.value.trim();if(v)notes[e.id]=v;else delete notes[e.id];LS.set('notes',notes)},400)}}
+
+function route(){const h=location.hash.slice(1)||'home';q.value='';qx.style.display='none';
+ const tab=['home','library','tcodes','saved','mine'].includes(h)?h:(h.startsWith('my-')?'mine':'library');
+ document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.t===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const e=all().find(x=>x.id===h);
+ if(e)detail(e);else if(h==='library')library();else if(h==='tcodes')tcodes();else if(h==='saved')saved();else if(h==='mine')mineView();else home();
+ window.scrollTo(0,0)}
+
+let st;q.addEventListener('input',()=>{qx.style.display=q.value?'block':'none';clearTimeout(st);st=setTimeout(()=>{const v=q.value.trim();v?search(v):route()},150)});
+qx.onclick=()=>{q.value='';qx.style.display='none';route();q.focus()};
+app.addEventListener('click',ev=>{const c=ev.target.closest('code');if(c){navigator.clipboard.writeText(c.textContent.replace(/^\//,'/')).then(()=>say('Copied '+c.textContent),()=>{});return}
+ const cat=ev.target.closest('[data-cat]');if(cat){libCat=cat.dataset.cat;LS.set('cat',libCat);location.hash='library';if(location.hash==='#library')library();return}
+ const go=ev.target.closest('[data-go]');if(go){location.hash=go.dataset.go;return}
+ const lc=ev.target.closest('[data-lc]');if(lc){libCat=lc.dataset.lc;LS.set('cat',libCat);library()}});
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

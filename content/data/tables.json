@@ -1,0 +1,94 @@
+[
+ {
+  "name": "USR02",
+  "desc": "Logon data: type, lock, validity, last logon"
+ },
+ {
+  "name": "USR21",
+  "desc": "User → person / name"
+ },
+ {
+  "name": "ADRP",
+  "desc": "User → person / name"
+ },
+ {
+  "name": "UST04",
+  "desc": "User → profiles"
+ },
+ {
+  "name": "AGR_USERS",
+  "desc": "Role → user assignments with dates"
+ },
+ {
+  "name": "AGR_DEFINE",
+  "desc": "Roles (with parent for derived)"
+ },
+ {
+  "name": "AGR_TEXTS",
+  "desc": "Role descriptions"
+ },
+ {
+  "name": "AGR_AGRS",
+  "desc": "Composite → single roles"
+ },
+ {
+  "name": "AGR_1251",
+  "desc": "Role authorization values"
+ },
+ {
+  "name": "AGR_1252",
+  "desc": "Role org-level values"
+ },
+ {
+  "name": "AGR_1016",
+  "desc": "Role → profile name"
+ },
+ {
+  "name": "AGR_TCODES",
+  "desc": "Role → transactions"
+ },
+ {
+  "name": "AGR_HIER",
+  "desc": "Role menu (incl. Fiori entries)"
+ },
+ {
+  "name": "AGR_BUFFI",
+  "desc": "Role menu (incl. Fiori entries)"
+ },
+ {
+  "name": "USOBX_C",
+  "desc": "SU24 check indicators / proposals"
+ },
+ {
+  "name": "USOBT_C",
+  "desc": "SU24 check indicators / proposals"
+ },
+ {
+  "name": "TSTC",
+  "desc": "Transactions / texts"
+ },
+ {
+  "name": "TSTCT",
+  "desc": "Transactions / texts"
+ },
+ {
+  "name": "USH02",
+  "desc": "Change docs: logon data / authorizations"
+ },
+ {
+  "name": "USH04",
+  "desc": "Change docs: logon data / authorizations"
+ },
+ {
+  "name": "USR40",
+  "desc": "Forbidden passwords"
+ },
+ {
+  "name": "TDDAT",
+  "desc": "Table → authorization group"
+ },
+ {
+  "name": "PRGN_CUST",
+  "desc": "PFCG customizing switches"
+ }
+]
