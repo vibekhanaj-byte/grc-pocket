@@ -11,9 +11,9 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | Rôles PFCG | 9 | 0 | 0 | 0 | 9 | à réécrire |
 | SU24 / SU22 / SU25 | 4 | 3 | 0 | 0 | 4 | à réécrire |
 | Rôles standard S/4 | 3 | 3 | 0 | 0 | 3 | ok |
-| Fiori pour la sécurité | 10 | 0 | 1 | 5 | 4 | à réécrire |
+| Fiori pour la sécurité | 10 | 0 | 0 | 6 | 4 | à réécrire |
 | Spécificités S/4 | 4 | 4 | 0 | 0 | 4 | ok |
-| Domaines spécialisés | 2 | 2 | 0 | 0 | 2 | partiel |
+| Domaines spécialisés | 2 | 2 | 0 | 1 | 1 | partiel |
 | Dépannage | 5 | 0 | 0 | 0 | 5 | à réécrire |
 | Projet S/4 | 1 | 1 | 0 | 0 | 1 | partiel |
 | Ateliers | 4 | 0 | 0 | 0 | 4 | à réécrire |
@@ -46,9 +46,9 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | Dépannage | 1 | 0 | 0 | 0 | 1 | partiel |
 | Architecture GRC | 4 | 0 | 0 | 1 | 3 | à réécrire |
 | Access Control | 6 | 0 | 0 | 1 | 5 | à réécrire |
-| Process Control | 2 | 2 | 0 | 0 | 2 | partiel |
-| Risk Management | 2 | 2 | 0 | 0 | 2 | partiel |
-| Évolutions | 2 | 2 | 0 | 0 | 2 | partiel |
+| Process Control | 2 | 2 | 1 | 1 | 0 | partiel |
+| Risk Management | 2 | 2 | 1 | 0 | 1 | partiel |
+| Évolutions | 2 | 2 | 0 | 1 | 1 | partiel |
 | Projet S/4 | 1 | 1 | 0 | 0 | 1 | partiel |
 | Ateliers | 4 | 0 | 0 | 0 | 4 | à réécrire |
 | Équipe et gouvernance | 2 | 0 | 0 | 0 | 2 | partiel |
@@ -67,6 +67,6 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | équivalences ECC → S/4 | ≥ 100 | 18 |
 | risques SoD génériques | ≥ 60 | 0 |
 
-**Total** : 102 fiches (41 au format complet). Confiance : 3 vérifiées (page lue), 9 confirmées par recherche, 90 à vérifier.
+**Total** : 102 fiches (41 au format complet). Confiance : 4 vérifiées (page lue), 13 confirmées par recherche, 85 à vérifier.
 
 Règle : aucune entrée sans certitude ; sans source lue ou confirmée, `confiance: a-verifier`.

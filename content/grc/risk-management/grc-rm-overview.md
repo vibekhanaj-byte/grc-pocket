@@ -8,12 +8,13 @@ resume: "Les étapes d’un cycle de gestion des risques dans SAP Risk Managemen
 mots_cles: ["risk management", "risque", "évaluation", "plan d’action", "indicateur", "gestion des risques"]
 niveau: debutant
 releases: [S/4 on-prem, RISE]
-tcodes: [NWBC]
+tcodes: []
 objets: []
 tables: []
 liens_internes: [grc-overview, grc-rm-risk-assessment]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/SAP_RISK_MANAGEMENT/51bbedc6646d4ff5b35b9d883be390a6/88e20c58b7b345e09f30e74e6eac04ff.html
+confiance: lue
 last_reviewed: '2026-12-07'
 ---
 
@@ -23,7 +24,7 @@ Pour cadrer la partie sécurité d’un projet Risk Management : acteurs, périm
 
 ## Diagnostic rapide
 
-- Un cycle classique : identification, analyse, réponse, suivi.
+- SAP Risk Management permet d’identifier et d’évaluer risques et opportunités, de choisir une stratégie de réponse et de suivre les progrès ; ses fonctions comprennent la stratégie et la planification, l’identification, l’analyse (probabilité et impact), la réponse et la surveillance, avec des indicateurs de risque clés (aide SAP).
 - Chaque risque a un propriétaire, une évaluation et des mesures de réponse.
 - Les indicateurs permettent de suivre l’exposition dans le temps.
 

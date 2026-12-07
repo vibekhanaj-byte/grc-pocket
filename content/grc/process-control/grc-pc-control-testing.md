@@ -12,8 +12,11 @@ tcodes: [SWI1, SLG1]
 objets: []
 tables: []
 liens_internes: [grc-pc-overview, msmp]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/SAP_PROCESS_CONTROL/74fc088a06694c7cad380378ce809cd4/8d7b629aded1461f8fd381a44b50e955.html
+  - https://learning.sap.com/courses/discovering-the-key-functionalities-of-sap-process-control/understanding-the-concept-of-planning-in-sap-process-control
+confiance: recherche
+# À confirmer: tests manuels (plans de test) et création d'anomalies confirmés par l'aide lue ; planificateur, relecture et chemins de menu confirmés seulement par recherche ; dépannage workflow (SWI1/SLG1) non confirmé
 last_reviewed: '2026-12-07'
 ---
 

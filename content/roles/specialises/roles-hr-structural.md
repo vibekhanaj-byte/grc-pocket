@@ -14,6 +14,7 @@ tables: [HRP1000, HRP1001]
 liens_internes: [roles-hr-porgin, secu-sensitive-tables]
 sources: []
 confiance: a-verifier
+# À confirmer: non vérifié : PLOG, profils structurels OOSP/OOSB, tables HRP1000/HRP1001 à confirmer sur l'aide SAP
 last_reviewed: '2026-12-07'
 ---
 

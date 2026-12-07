@@ -12,8 +12,11 @@ tcodes: []
 objets: []
 tables: []
 liens_internes: [grc-overview, grc-iag-migration, ara-run]
-sources: []
-confiance: a-verifier
+sources:
+  - https://learning.sap.com/courses/sap-cloud-identity-access-governance-implementation-and-configuration/explaining-sap-cloud-identity-access-governance
+  - https://help.sap.com/docs/SAP_FIELDGLASS_INTEGRATION/3a206fd25e62405f8659ffc38a00859a/42342f3fb32b45f8a7d568d6ed0a282f.html
+confiance: recherche
+# À confirmer: les cinq services (analyse d'accès, conception de rôles, demande, certification, gestion des accès privilégiés) et l'intégration S/4HANA on-premise confirmés par la table des matières lue du cours SAP Learning ; description détaillée de chaque service et disponibilité de la gestion des accès privilégiés pour le cloud : confirmés seulement par recherche
 last_reviewed: '2026-12-07'
 ---
 

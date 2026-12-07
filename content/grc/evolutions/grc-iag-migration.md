@@ -12,8 +12,10 @@ tcodes: []
 objets: []
 tables: []
 liens_internes: [grc-cloud-iag-overview, ruleset, arm-request]
-sources: []
+sources:
+  - https://learning.sap.com/courses/sap-cloud-identity-access-governance-implementation-and-configuration/explaining-sap-cloud-identity-access-governance
 confiance: a-verifier
+# À confirmer: le cours SAP Learning contient une leçon « Differences Between SAP Access Control and SAP Cloud IAG » (titre vu, contenu non lu) : étapes de migration non vérifiées
 last_reviewed: '2026-12-07'
 ---
 

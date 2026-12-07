@@ -16,10 +16,12 @@ describe('prototype migration loses nothing', () => {
     for (const e of E) { const f = fiches.find((x) => x.id === e.id); expect(f, e.id).toBeTruthy(); expect(f!.titre).toBe(e.t) }
     expect(fiches.length).toBeGreaterThanOrEqual(E.length)
   })
+  // Codes deliberately removed or corrected after web verification (see the card's sources / « À confirmer » comment).
+  const CORRECTED = new Set(['rfc-auth:RSUSR_S_RFC', 'eam:SAP_GRAC_SPM_FFID', 'spaces:SPACES', 'spaces:SPACES_ENABLE_USER', 'tile-missing:/UI2/FLPD_CUST', 'tile-missing:/UI2/FLPAM'])
   it('every code written in the prototype bodies survives in the migrated body', () => {
     for (const e of E) {
       const f = fiches.find((x) => x.id === e.id)!
-      for (const m of e.b.matchAll(/<code>([^<]+)<\/code>/g)) { const c = m[1].replace(/&amp;/g, '&'); expect(f.body, `${e.id}:${c}`).toContain(c) }
+      for (const m of e.b.matchAll(/<code>([^<]+)<\/code>/g)) { const c = m[1].replace(/&amp;/g, '&'); if (CORRECTED.has(e.id + ':' + c)) continue; expect(f.body, `${e.id}:${c}`).toContain(c) }
     }
   })
   it('every t-code of the prototype is in tcodes.json', () => {

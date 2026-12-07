@@ -12,8 +12,10 @@ tcodes: [SWI1, SLG1]
 objets: []
 tables: []
 liens_internes: [grc-rm-overview, msmp]
-sources: []
+sources:
+  - https://help.sap.com/docs/SAP_RISK_MANAGEMENT/51bbedc6646d4ff5b35b9d883be390a6/88e20c58b7b345e09f30e74e6eac04ff.html
 confiance: a-verifier
+# À confirmer: la notion de « campagne d'évaluation » et les étapes de dépannage (SWI1/SLG1) n'ont pas été retrouvées dans les sources publiques ; à confirmer sur le guide de votre version
 last_reviewed: '2026-12-07'
 ---
 
