@@ -630,5 +630,258 @@
   "modes": [
    "grc"
   ]
+ },
+ {
+  "code": "BP",
+  "desc": "Business Partner maintenance",
+  "group": "Users",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "STC01",
+  "desc": "Task manager for technical configuration (task lists)",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "/IWFND/V4_ADMIN",
+  "desc": "Service administration for OData V4 services",
+  "group": "Fiori",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SE11",
+  "desc": "ABAP Dictionary",
+  "group": "Analysis",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SE38",
+  "desc": "ABAP Editor",
+  "group": "Analysis",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SA38",
+  "desc": "Execute ABAP reports",
+  "group": "Analysis",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "SE93",
+  "desc": "Maintain transaction codes",
+  "group": "Analysis",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "RSUSR003",
+  "desc": "Check passwords of standard users (report)",
+  "group": "Audit",
+  "kind": "report",
+  "modes": [
+   "securite",
+   "roles"
+  ]
+ },
+ {
+  "code": "XD01",
+  "desc": "Create customer (central) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "XD02",
+  "desc": "Change customer (central) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "XD03",
+  "desc": "Display customer (central) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "XK01",
+  "desc": "Create vendor (central) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "XK02",
+  "desc": "Change vendor (central) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "XK03",
+  "desc": "Display vendor (central) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "FD01",
+  "desc": "Create customer (accounting) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "FD02",
+  "desc": "Change customer (accounting) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "FD03",
+  "desc": "Display customer (accounting) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "FK01",
+  "desc": "Create vendor (accounting) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "FK02",
+  "desc": "Change vendor (accounting) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "FK03",
+  "desc": "Display vendor (accounting) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "MK01",
+  "desc": "Create vendor (purchasing) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "MK02",
+  "desc": "Change vendor (purchasing) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "MK03",
+  "desc": "Display vendor (purchasing) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "VD01",
+  "desc": "Create customer (sales) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "VD02",
+  "desc": "Change customer (sales) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "VD03",
+  "desc": "Display customer (sales) — ECC",
+  "group": "ECC (obsolete in S/4)",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
  }
 ]

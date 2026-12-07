@@ -170,5 +170,13 @@
  {
   "name": "P_PERNR",
   "area": "HR"
+ },
+ {
+  "name": "M_LFM1_EKO",
+  "area": "MM"
+ },
+ {
+  "name": "V_KNA1_BRG",
+  "area": "SD"
  }
 ]

@@ -38,6 +38,17 @@ export function validateAll(root: string) {
     if (typeof f.verify !== 'boolean') at('verify doit être un booléen')
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(f.last_reviewed))) at('last_reviewed doit être AAAA-MM-JJ')
     if (!f.verify && !f.sources?.length && f.niveau !== undefined) {/* sources optionnelles pour l'instant */}
+    // Depth gate for cards written in the 6-section format
+    if (/^## /m.test(f.body)) {
+      const sec = (re: RegExp) => { const parts = f.body.split(/^## /m).slice(1); const p = parts.find((x) => re.test(x.split('\n')[0])); return p ?? '' }
+      const need: [string, RegExp][] = [['Quand utiliser', /quand|when/i], ['Diagnostic rapide', /diagnostic|quick/i], ['Procédure', /proc[ée]dure|steps/i], ['Pièges', /pi[èe]ges|pitfalls/i], ['Vérification', /v[ée]rification|verification/i], ['Fiches liées', /li[ée]es|related/i]]
+      for (const [n, re] of need) if (!sec(re)) at(`section manquante « ${n} »`)
+      const steps = (sec(/proc[ée]dure|steps/i).match(/^\d+\. /gm) ?? []).length
+      if (steps < 5) at(`procédure : ${steps} étape(s), minimum 5`)
+      const traps = (sec(/pi[èe]ges|pitfalls/i).match(/^- /gm) ?? []).length
+      if (traps < 3) at(`pièges : ${traps}, minimum 3`)
+      if ((f.liens_internes?.length ?? 0) < 2) at('au moins 2 liens_internes requis')
+    }
     for (const l of f.liens_internes ?? []) if (!ids.has(l)) at(`lien interne cassé « ${l} »`)
     for (const m of f.body.matchAll(/\[\[([a-z0-9-]+)\]\]/g)) if (!ids.has(m[1])) at(`lien [[${m[1]}]] cassé`)
     for (const c of f.tcodes ?? []) if (!tc.has(c)) at(`t-code « ${c} » absent de content/data/tcodes.json`)

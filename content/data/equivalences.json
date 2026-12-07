@@ -1,0 +1,164 @@
+[
+ {
+  "old": "XD01",
+  "new": "BP",
+  "type": "tcode",
+  "action": "create",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "XD02",
+  "new": "BP",
+  "type": "tcode",
+  "action": "change",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "XD03",
+  "new": "BP",
+  "type": "tcode",
+  "action": "display",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "VD01",
+  "new": "BP",
+  "type": "tcode",
+  "action": "create",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "VD02",
+  "new": "BP",
+  "type": "tcode",
+  "action": "change",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "VD03",
+  "new": "BP",
+  "type": "tcode",
+  "action": "display",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "FD01",
+  "new": "BP",
+  "type": "tcode",
+  "action": "create",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "FD02",
+  "new": "BP",
+  "type": "tcode",
+  "action": "change",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "FD03",
+  "new": "BP",
+  "type": "tcode",
+  "action": "display",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "XK01",
+  "new": "BP",
+  "type": "tcode",
+  "action": "create",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "XK02",
+  "new": "BP",
+  "type": "tcode",
+  "action": "change",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "XK03",
+  "new": "BP",
+  "type": "tcode",
+  "action": "display",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "MK01",
+  "new": "BP",
+  "type": "tcode",
+  "action": "create",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "MK02",
+  "new": "BP",
+  "type": "tcode",
+  "action": "change",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "MK03",
+  "new": "BP",
+  "type": "tcode",
+  "action": "display",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "FK01",
+  "new": "BP",
+  "type": "tcode",
+  "action": "create",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "FK02",
+  "new": "BP",
+  "type": "tcode",
+  "action": "change",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ },
+ {
+  "old": "FK03",
+  "new": "BP",
+  "type": "tcode",
+  "action": "display",
+  "note_fr": "Remplacé par le Business Partner (transaction BP).",
+  "note_en": "Replaced by Business Partner (transaction BP).",
+  "verify": true
+ }
+]
