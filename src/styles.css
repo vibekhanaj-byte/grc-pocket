@@ -233,3 +233,11 @@ mark{background:none;color:var(--acc2);font-weight:600}
 .dblock h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.card ul{margin:6px 0 6px 18px}.acts{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
 a.dom.tool{text-decoration:none;color:inherit}
 .pill.meth{color:var(--acc2);background:color-mix(in srgb,var(--acc) 12%,transparent);border-color:color-mix(in srgb,var(--acc) 35%,transparent)}
+
+.btn.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.btn.opt.bad{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 12%,transparent)}
+.quiz small{color:var(--mut)}.quiz h2{margin:6px 0 12px;font-size:1.1rem}
+.crow.eq{grid-template-columns:minmax(0,auto) minmax(0,1fr) auto}.crow.eq code{margin:0 2px}
+.sodw{overflow-x:auto;margin:8px 0}.sod{border-collapse:separate;border-spacing:3px}.sod th{font-size:12px;color:var(--mut);min-width:28px;text-align:center}.sod td{padding:0}
+.sd{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;border:1px solid var(--ln);font-weight:700;background:var(--sf2);color:var(--mut)}
+button.sd.haut{background:color-mix(in srgb,var(--ko) 18%,transparent);color:var(--ko);border-color:var(--ko)}button.sd.moyen{background:color-mix(in srgb,var(--wa) 18%,transparent);color:var(--wa);border-color:var(--wa)}button.sd[aria-pressed=true]{outline:2px solid var(--acc);outline-offset:1px}
+.sodkey{margin:6px 0 12px}.sodlist ol{margin:8px 0 0 20px}.lex .row{display:block}.lex .row small{color:var(--mut);font-weight:400}

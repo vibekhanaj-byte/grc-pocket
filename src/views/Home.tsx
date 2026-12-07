@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'preact/hooks'
-import { DATA, ARBRES, CHECKLISTS, domainsFor, domLabel, domDesc } from '../data'
+import { DATA, ARBRES, CHECKLISTS, QUIZ, LEXIQUE, domainsFor, domLabel, domDesc } from '../data'
 import { useUser } from '../store'
 import { TRACE, ui } from '../ui'
 import type { Fiche, Mode } from '../types'
@@ -63,6 +63,10 @@ export function Home({ fiches, byId }: { fiches: Fiche[]; byId: Map<string, Fich
         <div class="doms">
           <a class="dom tool" href="#/trees"><span class="dh"><DomIcon name="tree" /><span><b>Arbres de décision</b><small>{ARBRES.filter((a) => a.modes.includes(mode)).length} pour ce mode</small></span></span></a>
           <a class="dom tool" href="#/checklists"><span class="dh"><DomIcon name="checklist" /><span><b>Checklists</b><small>{CHECKLISTS.filter((a) => a.modes.includes(mode)).length} cochables</small></span></span></a>
+          <a class="dom tool" href="#/equiv"><span class="dh"><DomIcon name="decode" /><span><b>Équivalences ECC → S/4</b><small>ancien code, nouveau code</small></span></span></a>
+          <a class="dom tool" href="#/sod"><span class="dh"><DomIcon name="shieldcheck" /><span><b>Matrice SoD</b><small>fonctions incompatibles</small></span></span></a>
+          <a class="dom tool" href="#/quiz"><span class="dh"><DomIcon name="checksquare" /><span><b>Quiz</b><small>{QUIZ.length} questions</small></span></span></a>
+          <a class="dom tool" href="#/lexicon"><span class="dh"><DomIcon name="book" /><span><b>Lexique</b><small>{LEXIQUE.length} termes</small></span></span></a>
           <a class="dom tool" href="#/tools"><span class="dh"><DomIcon name="code" /><span><b>Décodeurs</b><small>SU53, trace, ACTVT, UFLAG, HTTP</small></span></span></a>
         </div>
       </section>

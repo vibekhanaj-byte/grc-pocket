@@ -1,0 +1,379 @@
+[
+ {
+  "id": "q01",
+  "q": "Que montre la transaction SU53 ?",
+  "o": [
+   "La liste de tous les utilisateurs verrouillés",
+   "Le dernier contrôle d’autorisation échoué : objet et valeurs",
+   "Les paramètres de mot de passe",
+   "Les rôles d’un composite"
+  ],
+  "a": 1,
+  "e": "SU53 sert à analyser un refus d’accès qui vient de se produire.",
+  "f": "missing-auth"
+ },
+ {
+  "id": "q02",
+  "q": "SU53 doit-il être lancé dans la session où l’erreur s’est produite ?",
+  "o": [
+   "Oui, uniquement dans celle-là",
+   "Non, n’importe quelle session convient",
+   "Seulement en production",
+   "Seulement par un administrateur"
+  ],
+  "a": 1,
+  "e": "Le cours SAP lu précise qu’on peut l’appeler depuis n’importe quelle session.",
+  "f": "missing-auth"
+ },
+ {
+  "id": "q03",
+  "q": "Un contrôle d’autorisation retourne RC 4. Que signifie-t-il ?",
+  "o": [
+   "Autorisé",
+   "Autorisation pour l’objet, mais pas pour les valeurs contrôlées",
+   "Aucune autorisation pour l’objet",
+   "Aucun profil dans le maître utilisateur"
+  ],
+  "a": 1,
+  "e": "4 : l’objet existe dans les autorisations de l’utilisateur, mais pas les valeurs demandées.",
+  "f": "ref-check-flow"
+ },
+ {
+  "id": "q04",
+  "q": "RC 12 signifie…",
+  "o": [
+   "Valeur manquante",
+   "Aucune autorisation pour l’objet",
+   "Contrôle réussi",
+   "Utilisateur verrouillé"
+  ],
+  "a": 1,
+  "e": "12 : l’utilisateur n’a aucune autorisation pour l’objet.",
+  "f": "ref-check-flow"
+ },
+ {
+  "id": "q05",
+  "q": "Quelle transaction affiche les autorisations présentes dans le tampon de l’utilisateur ?",
+  "o": [
+   "SU56",
+   "SU24",
+   "PFUD",
+   "SU21"
+  ],
+  "a": 0,
+  "e": "SU56 montre les autorisations actuellement dans le tampon de l’utilisateur.",
+  "f": "missing-auth"
+ },
+ {
+  "id": "q06",
+  "q": "Quelle contrainte s’applique par défaut à la trace système (ST01 / STAUTHTRACE) ?",
+  "o": [
+   "Elle ne fonctionne que pour un seul utilisateur",
+   "La trace et l’application tracée doivent tourner sur le même serveur d’applications",
+   "Elle exige le mode débogage",
+   "Elle ne lit que SAP_ALL"
+  ],
+  "a": 1,
+  "e": "Le cours lu indique que par défaut la trace ne fonctionne que sur la même instance.",
+  "f": "trace"
+ },
+ {
+  "id": "q07",
+  "q": "Dans SU24, que signifie le statut par défaut « Yes Without Values » ?",
+  "o": [
+   "L’objet est ignoré par le générateur de profils",
+   "L’objet est ajouté au rôle, sans valeur prédéfinie dans ses champs",
+   "Le contrôle est désactivé",
+   "L’objet est obsolète"
+  ],
+  "a": 1,
+  "e": "Le générateur place une autorisation vide pour cet objet.",
+  "f": "su24-custom-tcode"
+ },
+ {
+  "id": "q08",
+  "q": "Que fait l’indicateur « Do not check » pour un objet dans une transaction ?",
+  "o": [
+   "Il ajoute l’objet aux rôles",
+   "L’AUTHORITY-CHECK renvoie toujours 0 : le contrôle n’a plus d’effet",
+   "Il supprime la transaction",
+   "Il active la trace"
+  ],
+  "a": 1,
+  "e": "L’aide SAP le réserve aux cas exceptionnels et l’interdit pour les objets Basis et RH.",
+  "f": "su24-custom-tcode"
+ },
+ {
+  "id": "q09",
+  "q": "Pourquoi ne pas utiliser un rôle livré par SAP (préfixe SAP_) tel quel ?",
+  "o": [
+   "Il est trop lent",
+   "Il peut être écrasé lors d’une mise à niveau ou de l’import de Support Packages",
+   "Il est interdit par la licence",
+   "Il ne contient aucun menu"
+  ],
+  "a": 1,
+  "e": "Copiez-le dans l’espace client avant de l’adapter.",
+  "f": "naming"
+ },
+ {
+  "id": "q10",
+  "q": "Quelle est la longueur maximale du nom d’un rôle ?",
+  "o": [
+   "10 caractères",
+   "20 caractères",
+   "30 caractères",
+   "60 caractères"
+  ],
+  "a": 2,
+  "e": "Le cours SAP lu indique 30 caractères, sans dépendance à la langue.",
+  "f": "naming"
+ },
+ {
+  "id": "q11",
+  "q": "Comment SAP distingue-t-il les noms de rôles simples et composites ?",
+  "o": [
+   "Par un préfixe S ou C obligatoire",
+   "Il ne les distingue pas : à vous de définir la convention",
+   "Par un suffixe numérique",
+   "Par la longueur du nom"
+  ],
+  "a": 1,
+  "e": "SAP n’utilise pas de nom différent ; une convention propre est recommandée.",
+  "f": "naming"
+ },
+ {
+  "id": "q12",
+  "q": "Dans SU25, quelle étape ne faut-il pas relancer après une conversion ?",
+  "o": [
+   "La comparaison des modifications",
+   "Le remplissage initial des tables client",
+   "Le transport des tables client",
+   "La liste des rôles à contrôler"
+  ],
+  "a": 1,
+  "e": "Le remplissage initial écraserait vos modifications de SU24.",
+  "f": "su25-conversion"
+ },
+ {
+  "id": "q13",
+  "q": "Quelle table contient toutes les activités ACTVT possibles ?",
+  "o": [
+   "TACT",
+   "USR02",
+   "TOBJ",
+   "AGR_USERS"
+  ],
+  "a": 0,
+  "e": "TACT (visible par SM30) ; TACTZ donne les activités valides par objet.",
+  "f": "ref-actvt"
+ },
+ {
+  "id": "q14",
+  "q": "ACTVT 03 signifie…",
+  "o": [
+   "Créer",
+   "Modifier",
+   "Afficher",
+   "Supprimer"
+  ],
+  "a": 2,
+  "e": "01 créer, 02 modifier, 03 afficher, 06 supprimer.",
+  "f": "ref-actvt"
+ },
+ {
+  "id": "q15",
+  "q": "USR02-UFLAG vaut 128. Que cela indique-t-il ?",
+  "o": [
+   "Verrou posé par un administrateur",
+   "Verrou après des échecs de connexion",
+   "Utilisateur non verrouillé",
+   "Compte de référence"
+  ],
+  "a": 1,
+  "e": "128 : tentatives de connexion échouées ; 64 : verrou administrateur ; 32 : verrou global.",
+  "f": "locked"
+ },
+ {
+  "id": "q16",
+  "q": "Quel type d’utilisateur convient à un appel RFC externe sans dialogue ?",
+  "o": [
+   "Dialogue (A)",
+   "Communication (C)",
+   "Référence (L)",
+   "Service (S)"
+  ],
+  "a": 1,
+  "e": "Communication : appels externes ; Système : traitements internes.",
+  "f": "user-types"
+ },
+ {
+  "id": "q17",
+  "q": "Ajouter un catalogue au menu d’un rôle PFCG permet de…",
+  "o": [
+   "Désactiver SU24",
+   "Déterminer automatiquement les services OData du catalogue et leurs autorisations",
+   "Créer des utilisateurs",
+   "Vider le cache du lanceur"
+  ],
+  "a": 1,
+  "e": "Le cours recommande d’ajouter le catalogue plutôt que des services isolés.",
+  "f": "fiori-su24"
+ },
+ {
+  "id": "q18",
+  "q": "Un catalogue métier Fiori référence…",
+  "o": [
+   "Uniquement des utilisateurs",
+   "Les tuiles et mappages de cible de catalogues techniques",
+   "Des tables de la base",
+   "Des journaux d’audit"
+  ],
+  "a": 1,
+  "e": "Les catalogues métier se construisent sur les catalogues techniques.",
+  "f": "catalogs"
+ },
+ {
+  "id": "q19",
+  "q": "Que contiennent les valeurs par défaut SU24 d’un objet IWSG ?",
+  "o": [
+   "Les objets métier d’exécution du service",
+   "Seulement les autorisations de démarrage",
+   "Rien",
+   "Les mots de passe"
+  ],
+  "a": 1,
+  "e": "Les valeurs par défaut des objets IWSV contiennent surtout les objets métier utilisés à l’exécution.",
+  "f": "fiori-su24"
+ },
+ {
+  "id": "q20",
+  "q": "Le paramètre rdisp/gui_auto_logout vaut 0 ou est absent. Que se passe-t-il ?",
+  "o": [
+   "Déconnexion après 0 seconde",
+   "La déconnexion automatique est désactivée",
+   "L’utilisateur est verrouillé",
+   "Le journal d’audit est vide"
+  ],
+  "a": 1,
+  "e": "Par défaut elle n’est pas activée ; les données non enregistrées sont perdues quand elle l’est.",
+  "f": "ref-params"
+ },
+ {
+  "id": "q21",
+  "q": "Peut-on désactiver globalement les contrôles d’autorisation d’un objet Basis ?",
+  "o": [
+   "Oui, avec SU25",
+   "Non : impossible pour les objets Basis et RH",
+   "Oui, avec SU01",
+   "Seulement en production"
+  ],
+  "a": 1,
+  "e": "L’aide SAP lue exclut les objets Basis et RH.",
+  "f": "ref-params"
+ },
+ {
+  "id": "q22",
+  "q": "Quel rapport compare deux utilisateurs, rôles, profils ou autorisations ?",
+  "o": [
+   "RSUSR050",
+   "RSAU_CONFIG",
+   "SM21",
+   "SMGW"
+  ],
+  "a": 0,
+  "e": "Il se lance aussi par SUIM → Comparaisons.",
+  "f": "compare-users"
+ },
+ {
+  "id": "q23",
+  "q": "Que représente SAP_ALL ?",
+  "o": [
+   "Un rôle métier",
+   "Un profil composite qui contient toutes les autorisations",
+   "Un utilisateur technique",
+   "Un paramètre de profil"
+  ],
+  "a": 1,
+  "e": "Il ne devrait pas être attribué à des utilisateurs courants.",
+  "f": "critical"
+ },
+ {
+  "id": "q24",
+  "q": "Quelle est la meilleure réponse à un conflit de séparation des tâches quand l’utilisateur n’a pas besoin des deux accès ?",
+  "o": [
+   "Mitiger",
+   "Retirer l’accès superflu (remédier)",
+   "Ignorer",
+   "Ajouter un contrôle annuel"
+  ],
+  "a": 1,
+  "e": "La remédiation supprime le risque ; la mitigation compense un risque accepté.",
+  "f": "mitigation"
+ },
+ {
+  "id": "q25",
+  "q": "Une mitigation complète décrit…",
+  "o": [
+   "Seulement le nom du risque",
+   "Le contrôle, le moniteur, la fréquence et la preuve",
+   "Seulement la date",
+   "Uniquement l’approbateur"
+  ],
+  "a": 1,
+  "e": "Sans moniteur ni preuve, ce n’est pas un contrôle.",
+  "f": "ws-sod"
+ },
+ {
+  "id": "q26",
+  "q": "Dans SU53, combien de contrôles échoués sont conservés au plus par utilisateur ?",
+  "o": [
+   "1",
+   "10",
+   "100",
+   "Illimité"
+  ],
+  "a": 2,
+  "e": "Au plus 100 contrôles sur trois heures, d’après le cours SAP lu.",
+  "f": "missing-auth"
+ },
+ {
+  "id": "q28",
+  "q": "Quelle table contient les données de connexion d’un utilisateur (verrou, type) ?",
+  "o": [
+   "USR02",
+   "TOBJ",
+   "T000",
+   "TSTC"
+  ],
+  "a": 0,
+  "e": "USR02 : données de connexion, statut de verrou, mot de passe chiffré.",
+  "f": "ref-tables"
+ },
+ {
+  "id": "q29",
+  "q": "Avec le serveur front-end Fiori embarqué, combien de rôles PFCG faut-il côté S/4HANA ?",
+  "o": [
+   "Un seul rôle suffit",
+   "Toujours trois",
+   "Aucun",
+   "Un par tuile"
+  ],
+  "a": 0,
+  "e": "En front-end autonome, il faut un rôle front-end et un rôle back-end.",
+  "f": "app-fails"
+ },
+ {
+  "id": "q30",
+  "q": "Pourquoi une trace est-elle préférable à SU53 seul pour un diagnostic complet ?",
+  "o": [
+   "Elle est plus rapide",
+   "Elle enregistre tous les contrôles, y compris ceux qui réussissent",
+   "Elle corrige les rôles",
+   "Elle remplace SU24"
+  ],
+  "a": 1,
+  "e": "La trace permet de repérer plusieurs autorisations manquantes d’un coup.",
+  "f": "trace"
+ }
+]

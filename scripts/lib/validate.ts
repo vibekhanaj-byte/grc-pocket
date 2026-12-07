@@ -98,6 +98,19 @@ export function validateAll(root: string) {
     refs('checklist', c.id, c.fiches)
     if (!c.modes?.length || c.modes.some((m: string) => !(MODES as readonly string[]).includes(m))) errors.push('checklist ' + c.id + ': modes invalides')
   }
+  // Matrice SoD, quiz, lexique, équivalences
+  const sid = new Set((data.sod as any).fonctions.map((f: any) => f.id))
+  for (const k of (data.sod as any).conflits) { if (!sid.has(k.a) || !sid.has(k.b)) errors.push('sod: fonction inconnue ' + k.a + '/' + k.b); if (!['haut', 'moyen'].includes(k.niveau)) errors.push('sod: niveau invalide ' + k.a + '/' + k.b); if (!k.pourquoi || !k.mitigation) errors.push('sod: texte manquant ' + k.a + '/' + k.b) }
+  const qids = new Set<string>()
+  for (const q of data.quiz as any[]) {
+    if (qids.has(q.id)) errors.push('quiz dupliqué ' + q.id); qids.add(q.id)
+    if (!Array.isArray(q.o) || q.o.length !== 4 || !Number.isInteger(q.a) || q.a < 0 || q.a > 3) errors.push('quiz ' + q.id + ': 4 réponses et un index valide requis')
+    refs('quiz', q.id, q.f ? [q.f] : [])
+    for (const [name, re] of PATTERNS) { const m = JSON.stringify(q).match(re); if (m) errors.push(`quiz ${q.id}: motif de donnée réelle (${name}) « ${m[0]} »`) }
+  }
+  if ((data.quiz as any[]).length < 25) errors.push('moins de 25 questions de quiz')
+  for (const l of data.lexique as any[]) { if (!l.t || !l.d) errors.push('lexique: entrée incomplète ' + JSON.stringify(l)); refs('lexique', l.t, l.f ? [l.f] : []) }
+  for (const e of data.equivalences as any[]) if (!e.old || !e.new || !e.note_fr) errors.push('équivalence incomplète ' + JSON.stringify(e))
   for (const t of data.tcodes) if (!t.code || !t.desc) errors.push('tcodes.json: entrée incomplète ' + JSON.stringify(t))
   const dup = (arr: string[], what: string) => { const s = new Set<string>(); for (const a of arr) { if (s.has(a)) errors.push(`${what} dupliqué « ${a} »`); s.add(a) } }
   dup(data.tcodes.map((x: any) => x.code), 't-code'); dup(data.objets.map((x: any) => x.name), 'objet'); dup(data.tables.map((x: any) => x.name), 'table')

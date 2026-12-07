@@ -10,6 +10,14 @@ export interface Arbre { id: string; titre: string; resume: string; modes: Mode[
 export interface Checklist { id: string; titre: string; resume: string; modes: Mode[]; fiches: string[]; items: string[] }
 export const ARBRES: Arbre[] = c.data.arbres ?? []
 export const CHECKLISTS: Checklist[] = c.data.checklists ?? []
+export interface Equiv { old: string; new: string; type: string; action: string; note_fr: string; note_en: string; verify?: boolean }
+export interface SodData { avertissement: string; fonctions: { id: string; fr: string }[]; conflits: { a: string; b: string; niveau: 'haut' | 'moyen'; pourquoi: string; mitigation: string }[] }
+export interface QuizQ { id: string; q: string; o: string[]; a: number; e: string; f?: string }
+export interface Terme { t: string; en: string; d: string; f?: string }
+export const EQUIV: Equiv[] = c.data.equivalences ?? []
+export const SOD: SodData = c.data.sod
+export const QUIZ: QuizQ[] = c.data.quiz ?? []
+export const LEXIQUE: Terme[] = c.data.lexique ?? []
 export const TREE_COUNT: number = ARBRES.length
 
 /** One fiche per id, in the requested language, falling back to English. */

@@ -17,7 +17,7 @@ await page.waitForSelector('.modal')
 await page.click('.modal .btn')
 const overflow = async (name) => { const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (o > 0) fails.push(`${name}: horizontal overflow ${o}px`) }
 const small = async (name) => { const bad = await page.evaluate(() => [...document.querySelectorAll('a,button,input,select,textarea')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.height < 43.5 || r.width < 43.5) && !e.closest('.doc') && !(e.matches('input[type=checkbox]')) && !e.hidden && getComputedStyle(e).visibility !== 'hidden' }).map((e) => (e.textContent || e.id || e.tagName).trim().slice(0, 20) + ' ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height))); if (bad.length) fails.push(`${name}: small targets ${bad.join(' | ')}`) }
-for (const r of ['/home', '/lib', '/codes', '/saved', '/mine', '/settings', '/f/user-types', '/f/tpl-sod', '/f/ref-objects', '/f/critical', '/trees', '/trees/t-sapgui-auth', '/checklists', '/checklists/c-ticket-triage', '/tools', '/lib/pfcg']) {
+for (const r of ['/home', '/lib', '/codes', '/saved', '/mine', '/settings', '/f/user-types', '/f/tpl-sod', '/f/ref-objects', '/f/critical', '/trees', '/trees/t-sapgui-auth', '/checklists', '/checklists/c-ticket-triage', '/tools', '/equiv', '/sod', '/quiz', '/lexicon', '/lib/pfcg']) {
   await page.evaluate((h) => (location.hash = h), r); await page.waitForTimeout(150)
   await overflow(r); await small(r)
 }
@@ -35,6 +35,15 @@ if (!(await page.locator('.dblock').count())) fails.push('decoder found no block
 if (!(await page.locator('text=Créer').count()) && !(await page.locator('text=Create').count())) fails.push('ACTVT not decoded')
 const stored = await page.evaluate(async () => JSON.stringify(await new Promise((res) => { const r = indexedDB.open('keyval-store'); r.onsuccess = () => { try { const g = r.result.transaction('keyval').objectStore('keyval').getAll(); g.onsuccess = () => res(g.result) } catch { res([]) } }; r.onerror = () => res([]) })))
 if (stored.includes('1010')) fails.push('pasted text was stored')
+await page.evaluate(() => (location.hash = '/sod')); await page.waitForTimeout(200)
+await page.locator('button.sd.haut').first().click()
+if (!(await page.locator('.card h3').count())) fails.push('SoD cell did not open its detail')
+await page.evaluate(() => (location.hash = '/quiz')); await page.waitForTimeout(200)
+await page.locator('.quiz .opt').first().click()
+if (!(await page.locator('.quiz .note').count())) fails.push('quiz gave no explanation')
+await page.evaluate(() => (location.hash = '/equiv')); await page.waitForTimeout(200)
+await page.fill('.filter input', 'XD01'); await page.waitForTimeout(150)
+if (!(await page.locator('.crow.eq').count())) fails.push('equivalence XD01 not found')
 await page.evaluate(() => (location.hash = '/home')); await page.waitForTimeout(150)
 await page.click('.mtop .ibtn[aria-label="Rechercher"]'); await page.waitForSelector('.pal input')
 await page.fill('.pal input', 'tuile'); await page.waitForTimeout(300)

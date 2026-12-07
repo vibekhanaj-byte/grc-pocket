@@ -64,7 +64,7 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | paramètres de profil | ≥ 60 | 15 |
 | rapports SA38 | ≥ 80 | 0 |
 | ACTVT | complet | 15 |
-| équivalences ECC → S/4 | ≥ 100 | 18 |
+| équivalences ECC → S/4 | ≥ 100 | 21 |
 | risques SoD génériques | ≥ 60 | 0 |
 
 **Total** : 102 fiches (92 au format complet). Confiance : 0 vérifiées (page lue), 85 confirmées par recherche, 17 à vérifier.

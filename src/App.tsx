@@ -16,6 +16,7 @@ import { Saved, MineView } from './views/Personal'
 import { SettingsView } from './views/Settings'
 import { Soon } from './views/Soon'
 import { Trees, Checklists, Tools } from './views/Tools'
+import { Equiv, Sod, Quiz, Lexique } from './views/Tools2'
 import { Palette } from './views/Palette'
 import { RIcon, DomIcon } from './views/Icon'
 import { domIcon } from './views/Parts'
@@ -70,7 +71,7 @@ export function App() {
 
   const route = hash.startsWith('/') ? hash : '/home'
   const [, seg, arg] = route.split('/')
-  const current = seg === 'f' ? (arg?.startsWith('my-') ? 'mine' : 'library') : seg === 'lib' ? 'library' : seg === 'settings' ? '' : seg === 'home' ? 'home' : ['codes', 'saved', 'mine'].includes(seg) ? seg : ['trees', 'checklists', 'tools'].includes(seg) ? 'home' : ''
+  const current = seg === 'f' ? (arg?.startsWith('my-') ? 'mine' : 'library') : seg === 'lib' ? 'library' : seg === 'settings' ? '' : seg === 'home' ? 'home' : ['codes', 'saved', 'mine'].includes(seg) ? seg : ['trees', 'checklists', 'tools', 'quiz', 'equiv', 'sod', 'lexicon'].includes(seg) ? 'home' : ''
   const inMode = useMemo(() => (m: Mode) => fiches.filter((f) => f.modes.includes(m)), [fiches])
   const setMode = (m: Mode) => { update((d) => { d.settings.mode = m }); if (seg === 'lib' && arg) go('/lib') }
   const cycleTheme = () => { const n = NEXT_THEME[theme]; update((d) => { d.settings.theme = n }); toast(s.themeToast(n)) }
@@ -82,7 +83,10 @@ export function App() {
   else if (seg === 'codes') view = <Codes />
   else if (seg === 'trees') view = <Trees arg={arg} />
   else if (seg === 'checklists') view = <Checklists arg={arg} />
-  else if (seg === 'quiz') view = <Soon title={t.qa_quiz} />
+  else if (seg === 'quiz') view = <Quiz />
+  else if (seg === 'equiv') view = <Equiv />
+  else if (seg === 'sod') view = <Sod />
+  else if (seg === 'lexicon') view = <Lexique />
   else if (seg === 'tools') view = <Tools />
   else if (seg === 'saved') view = <Saved byId={byId} />
   else if (seg === 'mine') view = <MineView />

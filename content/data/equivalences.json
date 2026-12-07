@@ -160,5 +160,32 @@
   "note_fr": "Remplacé par le Business Partner (transaction BP).",
   "note_en": "Replaced by Business Partner (transaction BP).",
   "verify": true
+ },
+ {
+  "old": "FD32",
+  "new": "UKM_BP",
+  "type": "tcode",
+  "action": "change",
+  "note_fr": "Maintenance du compte de crédit client : remplacée par UKM_BP, d’après la liste de simplification SAP (résumé de recherche).",
+  "note_en": "Credit account master maintenance: replaced by UKM_BP according to the SAP simplification list (search summary).",
+  "verify": true
+ },
+ {
+  "old": "VKM1",
+  "new": "UKM_MY_DCDS",
+  "type": "tcode",
+  "action": "release",
+  "note_fr": "Libération des commandes client bloquées pour crédit : déplacée vers UKM_MY_DCDS, d’après la liste de simplification SAP (résumé de recherche).",
+  "note_en": "Release of credit-blocked sales orders moves to UKM_MY_DCDS according to the SAP simplification list (search summary).",
+  "verify": true
+ },
+ {
+  "old": "KONV",
+  "new": "PRCD_ELEMENTS",
+  "type": "table",
+  "action": "storage",
+  "note_fr": "Table des conditions de prix : le rôle de stockage passe à PRCD_ELEMENTS ; KONV reste utilisable pour les déclarations de données (livre blanc de simplification SAP, résumé de recherche).",
+  "note_en": "Pricing conditions: storage role moves to PRCD_ELEMENTS; KONV remains usable for data declarations (SAP simplification white paper, search summary).",
+  "verify": true
  }
 ]
