@@ -38,8 +38,6 @@ export function Home({ fiches, byId }: { fiches: Fiche[]; byId: Map<string, Fich
   const recent = u.history.map((id) => byId.get(id)).filter(Boolean).slice(0, 4) as Fiche[]
   const codesN = DATA.tcodes.filter((x) => x.modes.includes(mode)).length
   const doms = domainsFor(mode).map((d) => ({ d, list: inMode.filter((f) => f.domaine === d.id).sort((a, b) => a.titre.localeCompare(b.titre, L)) }))
-  // domaines avec le plus de fiches d'abord : la première carte (mise en avant) est la plus utile
-  doms.sort((a, b) => b.list.length - a.list.length)
   return (
     <>
       <section class="hero">

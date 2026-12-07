@@ -16,7 +16,8 @@ import { Saved, MineView } from './views/Personal'
 import { SettingsView } from './views/Settings'
 import { Soon } from './views/Soon'
 import { Palette } from './views/Palette'
-import { RIcon } from './views/Icon'
+import { RIcon, DomIcon } from './views/Icon'
+import { domIcon } from './views/Parts'
 
 const NAV = [['home', '/home', 'home'], ['library', '/lib', 'lib'], ['codes', '/codes', 'code'], ['saved', '/saved', 'pin'], ['mine', '/mine', 'note']] as const
 const NEXT_THEME = { auto: 'dark', dark: 'light', light: 'auto' } as const
@@ -104,7 +105,7 @@ export function App() {
           <div>
             <div class="sh">{s.domains}</div>
             <nav class="snav" aria-label={s.domains}>
-              {domainsFor(mode).map((d) => <a key={d.id} href={'#/lib/' + d.id} aria-current={seg === 'lib' && arg === d.id ? 'page' : undefined}>{domLabel(d.id, L)}<b>{inMode(mode).filter((f) => f.domaine === d.id).length}</b></a>)}
+              {domainsFor(mode).map((d) => { const n = inMode(mode).filter((f) => f.domaine === d.id).length; return <a key={d.id} class={n ? '' : 'dim'} href={'#/lib/' + d.id} aria-current={seg === 'lib' && arg === d.id ? 'page' : undefined}><DomIcon name={domIcon(d.id)} />{domLabel(d.id, L)}<b>{n || s.soonLow}</b></a> })}
             </nav>
           </div>
           <div class="sfoot">

@@ -4,3 +4,4 @@ src/generated
 *.png.tmp
 smoke-*.png
 .env
+design/checks/

@@ -221,3 +221,4 @@ mark{background:none;color:var(--acc2);font-weight:600}
 @media(max-width:520px){.stats{gap:18px}.hide-sm{display:none}}
 .logo{min-height:44px}.dh{min-height:44px}
 .crumb a{display:inline-flex;align-items:center;min-height:44px}
+.snav a.dim{opacity:.55}.snav a.dim b{font-family:inherit;font-style:italic}
