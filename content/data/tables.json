@@ -90,5 +90,37 @@
  {
   "name": "PRGN_CUST",
   "desc": "PFCG customizing switches"
+ },
+ {
+  "name": "RFCDES",
+  "desc": "RFC destinations (SM59)"
+ },
+ {
+  "name": "RFCSYSACL",
+  "desc": "Trusted RFC: trusting relationships"
+ },
+ {
+  "name": "T000",
+  "desc": "Clients"
+ },
+ {
+  "name": "CDHDR",
+  "desc": "Change document headers"
+ },
+ {
+  "name": "CDPOS",
+  "desc": "Change document items"
+ },
+ {
+  "name": "HRP1000",
+  "desc": "HR planning objects"
+ },
+ {
+  "name": "HRP1001",
+  "desc": "HR planning relationships"
+ },
+ {
+  "name": "PA0001",
+  "desc": "HR master record: organizational assignment"
  }
 ]

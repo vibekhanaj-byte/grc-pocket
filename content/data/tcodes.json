@@ -883,5 +883,145 @@
    "roles"
   ],
   "verify": true
+ },
+ {
+  "code": "STRUST",
+  "desc": "Trust manager (PSE and certificates)",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite"
+  ]
+ },
+ {
+  "code": "SMICM",
+  "desc": "ICM monitor (HTTP/HTTPS server and connections)",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite"
+  ]
+ },
+ {
+  "code": "SMGW",
+  "desc": "Gateway monitor (RFC gateway connections and ACL)",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite"
+  ]
+ },
+ {
+  "code": "SMT1",
+  "desc": "Trusted systems (trusting relationships for RFC)",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite"
+  ]
+ },
+ {
+  "code": "SNOTE",
+  "desc": "SAP Note Assistant",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite"
+  ]
+ },
+ {
+  "code": "ATC",
+  "desc": "ABAP Test Cockpit",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite"
+  ]
+ },
+ {
+  "code": "SCI",
+  "desc": "Code Inspector",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite"
+  ]
+ },
+ {
+  "code": "SCDO",
+  "desc": "Change document objects",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite"
+  ]
+ },
+ {
+  "code": "SRALMANAGER",
+  "desc": "Read Access Logging manager",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite"
+  ],
+  "verify": true
+ },
+ {
+  "code": "RSUSR200",
+  "desc": "List of users according to last logon / password change",
+  "group": "Users",
+  "kind": "report",
+  "modes": [
+   "securite",
+   "roles"
+  ]
+ },
+ {
+  "code": "SM21",
+  "desc": "System log",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite"
+  ]
+ },
+ {
+  "code": "PA30",
+  "desc": "Maintain HR master data",
+  "group": "Roles",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ]
+ },
+ {
+  "code": "OOAC",
+  "desc": "HR authorization main switches",
+  "group": "Roles",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "OOSP",
+  "desc": "Maintain structural authorization profiles",
+  "group": "Roles",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
+ },
+ {
+  "code": "OOSB",
+  "desc": "Assign structural profiles to users",
+  "group": "Roles",
+  "kind": "tcode",
+  "modes": [
+   "roles"
+  ],
+  "verify": true
  }
 ]

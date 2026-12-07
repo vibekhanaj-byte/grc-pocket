@@ -1,0 +1,55 @@
+---
+id: grc-rm-risk-assessment
+lang: fr
+modes: [grc]
+domaine: risk-management
+titre: "Campagne d’évaluation des risques : accès et blocages"
+resume: "Faire évaluer les risques par les bons acteurs et diagnostiquer les évaluations qui n’arrivent pas."
+mots_cles: ["évaluation des risques", "campagne", "évaluateur", "workflow", "périmètre", "questionnaire"]
+niveau: intermediaire
+releases: [S/4 on-prem, RISE]
+tcodes: [SWI1, SLG1]
+objets: []
+tables: []
+liens_internes: [grc-rm-overview, msmp]
+sources: []
+verify: true
+last_reviewed: '2026-12-07'
+---
+
+## Quand utiliser cette fiche
+
+Lorsqu’une campagne d’évaluation est lancée et que des évaluateurs ne reçoivent rien. Les noms exacts d’écrans varient selon la version.
+
+## Diagnostic rapide
+
+- Une campagne cible des risques et des évaluateurs sur une période.
+- Un évaluateur sans rôle ou sans périmètre ne voit aucune tâche.
+- Les erreurs de workflow se lisent dans les journaux techniques.
+
+## Procédure pas à pas
+
+1. Vérifiez le statut de la campagne et la période.
+2. Contrôlez les risques inclus et leur propriétaire.
+3. Vérifiez l’affectation et les rôles de chaque évaluateur.
+4. Pour une tâche absente, consultez `SWI1` et repérez l’étape en erreur.
+5. Cherchez le message d’erreur dans `SLG1`.
+6. Corrigez l’affectation ou le rôle, puis relancez.
+7. Confirmez avec l’évaluateur et consignez la cause.
+
+## Pièges fréquents
+
+- Lancer la campagne avant d’avoir attribué les rôles.
+- Remplacer un évaluateur en cours de campagne sans reprise des tâches.
+- Évaluations validées sans relecture.
+- Négliger les notifications : les évaluateurs ne savent pas qu’ils ont une tâche.
+
+## Vérification
+
+- Chaque évaluateur reçoit et traite sa tâche.
+- Les résultats remontent dans les rapports.
+- La cause du blocage est documentée.
+
+## Fiches liées
+
+[[grc-rm-overview]] · [[msmp]]

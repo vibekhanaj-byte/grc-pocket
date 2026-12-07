@@ -42,5 +42,21 @@
  {
   "name": "rsau/enable",
   "desc": "Security audit log active"
+ },
+ {
+  "name": "gw/sec_info",
+  "desc": "Gateway security file (secinfo)"
+ },
+ {
+  "name": "gw/reg_info",
+  "desc": "Gateway registration file (reginfo)"
+ },
+ {
+  "name": "login/no_automatic_user_sapstar",
+  "desc": "Disables the automatic SAP* behaviour when the user is missing"
+ },
+ {
+  "name": "auth/auth_user_trace",
+  "desc": "Activates the user authorization trace (STUSERTRACE)"
  }
 ]

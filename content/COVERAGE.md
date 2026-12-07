@@ -13,7 +13,7 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | Rôles standard S/4 | 3 | 3 | 2 | ok |
 | Fiori pour la sécurité | 10 | 0 | 8 | à réécrire |
 | Spécificités S/4 | 4 | 4 | 2 | ok |
-| Domaines spécialisés | 0 | 0 | 0 | à faire |
+| Domaines spécialisés | 2 | 2 | 2 | partiel |
 | Dépannage | 5 | 0 | 1 | à réécrire |
 | Projet S/4 | 1 | 1 | 1 | partiel |
 | Ateliers | 4 | 0 | 0 | à réécrire |
@@ -25,15 +25,15 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | Domaine | Fiches | Format 6 sections | À vérifier | État |
 |---|---|---|---|---|
 | Authentification | 1 | 1 | 1 | partiel |
-| Utilisateurs critiques | 1 | 1 | 1 | partiel |
-| Durcissement | 1 | 0 | 0 | partiel |
-| Communication | 0 | 0 | 0 | à faire |
-| Journalisation | 1 | 0 | 0 | partiel |
-| Correctifs | 0 | 0 | 0 | à faire |
-| Sécurité du code | 0 | 0 | 0 | à faire |
-| HANA et BTP | 0 | 0 | 0 | à faire |
-| Protection des données | 0 | 0 | 0 | à faire |
-| Audit et conformité | 0 | 0 | 0 | à faire |
+| Utilisateurs critiques | 4 | 4 | 4 | ok |
+| Durcissement | 2 | 1 | 1 | partiel |
+| Communication | 5 | 5 | 5 | ok |
+| Journalisation | 3 | 2 | 2 | à réécrire |
+| Correctifs | 1 | 1 | 1 | partiel |
+| Sécurité du code | 2 | 2 | 2 | partiel |
+| HANA et BTP | 2 | 2 | 2 | partiel |
+| Protection des données | 2 | 2 | 2 | partiel |
+| Audit et conformité | 1 | 1 | 1 | partiel |
 | Projet S/4 | 1 | 1 | 1 | partiel |
 | Ateliers | 0 | 0 | 0 | à faire |
 | Équipe et gouvernance | 0 | 0 | 0 | à faire |
@@ -46,9 +46,9 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | Dépannage | 1 | 0 | 0 | partiel |
 | Architecture GRC | 4 | 0 | 1 | à réécrire |
 | Access Control | 6 | 0 | 1 | à réécrire |
-| Process Control | 0 | 0 | 0 | à faire |
-| Risk Management | 0 | 0 | 0 | à faire |
-| Évolutions | 0 | 0 | 0 | à faire |
+| Process Control | 2 | 2 | 2 | partiel |
+| Risk Management | 2 | 2 | 2 | partiel |
+| Évolutions | 2 | 2 | 2 | partiel |
 | Projet S/4 | 1 | 1 | 1 | partiel |
 | Ateliers | 4 | 0 | 0 | à réécrire |
 | Équipe et gouvernance | 2 | 0 | 0 | partiel |
@@ -58,15 +58,15 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 
 | Jeu | Cible | État |
 |---|---|---|
-| t-codes | ≥ 400 | 95 |
-| objets d'autorisation | ≥ 200 | 45 |
-| tables | ≥ 100 | 23 |
-| paramètres de profil | ≥ 60 | 11 |
+| t-codes | ≥ 400 | 110 |
+| objets d'autorisation | ≥ 200 | 56 |
+| tables | ≥ 100 | 31 |
+| paramètres de profil | ≥ 60 | 15 |
 | rapports SA38 | ≥ 80 | 0 |
 | ACTVT | complet | 15 |
 | équivalences ECC → S/4 | ≥ 100 | 18 |
 | risques SoD génériques | ≥ 60 | 0 |
 
-**Total** : 75 fiches (14 au format complet), 22 marquées « à vérifier ».
+**Total** : 102 fiches (41 au format complet), 49 marquées « à vérifier ».
 
 Règle : aucune entrée n'est ajoutée sans certitude ; en cas de doute, `verify: true`.

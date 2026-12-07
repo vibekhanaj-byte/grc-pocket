@@ -1,0 +1,55 @@
+---
+id: roles-hr-porgin
+lang: fr
+modes: [roles]
+domaine: specialises
+titre: "Autorisations RH : P_ORGIN et autorisations de base"
+resume: "Comprendre l’objet principal des autorisations RH et comment limiter lecture et écriture par infotype."
+mots_cles: ["rh", "hr", "p_orgin", "infotype", "p_tcode", "p_pernr", "paie", "données personnelles"]
+niveau: avance
+releases: [S/4 on-prem, RISE]
+tcodes: [PA30, OOAC, SU24]
+objets: [P_ORGIN, P_ORGINCON, P_PERNR, P_TCODE]
+tables: [PA0001]
+liens_internes: [roles-hr-structural, secu-sensitive-tables]
+sources: []
+verify: true
+last_reviewed: '2026-12-07'
+---
+
+## Quand utiliser cette fiche
+
+Pour construire ou revoir un rôle RH qui limite l’accès aux données personnelles par infotype et par périmètre. Les valeurs exactes dépendent de votre configuration : confirmez avec l’équipe RH.
+
+## Diagnostic rapide
+
+- `P_ORGIN` contrôle l’accès aux infotypes selon des champs d’organisation (infotype, sous-type, niveau d’autorisation, groupes de personnel).
+- `P_ORGINCON` ajoute un contexte, et `P_PERNR` traite l’accès à ses propres données.
+- Les « interrupteurs » d’autorisation RH se règlent via `OOAC`.
+
+## Procédure pas à pas
+
+1. Recueillez auprès des RH les infotypes à ouvrir, avec le niveau lecture ou écriture.
+2. Partez de la transaction du rôle (par exemple `PA30`) et des propositions `SU24`.
+3. Renseignez `P_ORGIN` infotype par infotype, sans `*`.
+4. Limitez le périmètre par groupe de personnel ou unité organisationnelle selon le besoin.
+5. Vérifiez l’état des interrupteurs dans `OOAC`.
+6. Testez avec un utilisateur de test sur des données fictives.
+7. Faites valider par les RH et archivez la conception.
+
+## Pièges fréquents
+
+- `P_ORGIN` avec `*` : accès à tous les infotypes.
+- Oublier que l’écriture et la lecture sont des niveaux distincts.
+- Rôle testé sur des données réelles : fuite de données personnelles.
+- Interrupteur désactivé sans le savoir : les contrôles ne s’appliquent pas.
+
+## Vérification
+
+- Aucun rôle RH ne contient `*` non justifié dans `P_ORGIN`.
+- Les tests montrent qu’un infotype non prévu est refusé.
+- Les RH ont validé la matrice infotypes/rôles.
+
+## Fiches liées
+
+[[roles-hr-structural]] · [[secu-sensitive-tables]]

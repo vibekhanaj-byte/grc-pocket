@@ -178,5 +178,49 @@
  {
   "name": "V_KNA1_BRG",
   "area": "SD"
+ },
+ {
+  "name": "S_DEVELOP",
+  "area": "Development"
+ },
+ {
+  "name": "S_ADMI_FCD",
+  "area": "Basis"
+ },
+ {
+  "name": "S_BTCH_ADM",
+  "area": "Basis"
+ },
+ {
+  "name": "S_RFCACL",
+  "area": "Basis"
+ },
+ {
+  "name": "S_ICF",
+  "area": "Basis"
+ },
+ {
+  "name": "S_DATASET",
+  "area": "Basis"
+ },
+ {
+  "name": "S_LOG_COM",
+  "area": "Basis"
+ },
+ {
+  "name": "S_CTS_ADMI",
+  "area": "Basis"
+ },
+ {
+  "name": "S_SECURITY",
+  "area": "Basis"
+ },
+ {
+  "name": "S_RZL_ADM",
+  "area": "Basis"
+ },
+ {
+  "name": "P_TCODE",
+  "area": "HR"
  }
 ]
