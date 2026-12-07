@@ -13,9 +13,9 @@ objets: []
 tables: []
 liens_internes: [grc-cloud-iag-overview, ruleset, arm-request]
 sources:
-  - https://learning.sap.com/courses/sap-cloud-identity-access-governance-implementation-and-configuration/explaining-sap-cloud-identity-access-governance
+  - https://learning.sap.com/courses/sap-cloud-identity-access-governance-implementation-and-configuration/exploring-hybrid-landscape-scenarios
 confiance: a-verifier
-# À confirmer: le cours SAP Learning contient une leçon « Differences Between SAP Access Control and SAP Cloud IAG » (titre vu, contenu non lu) : étapes de migration non vérifiées
+# À confirmer: pont IAG Bridge (SAP Cloud IAG utilisable comme pont pour demander des accès et analyser les risques d'applications cloud depuis SAP Access Control) lu sur SAP Learning ; absence de chemin de migration direct 10.1 → IAG (billet SAP de 2018) et reprise des règles par synchronisations plutôt que par export/import : résumé de recherche de billets de la communauté (illisibles, 403), à confirmer ; étapes de migration de la fiche : non confirmées
 last_reviewed: '2026-12-07'
 ---
 
@@ -28,6 +28,7 @@ Quand une organisation envisage de déplacer des fonctions d’Access Control ve
 - Une migration se prépare par capacité : analyse de risques, demandes, certification.
 - Les règles de séparation des tâches doivent être reprises et revalidées.
 - Les demandes en cours doivent être terminées ou reprises.
+- D’après SAP Learning, SAP Cloud Identity Access Governance peut aussi servir de **pont** (IAG Bridge) : SAP Access Control reste en place et crée des demandes d’accès et des analyses de risques pour des applications cloud. Des billets de la communauté (non lus) indiquent qu’il n’existe pas de chemin de migration direct depuis SAP Access Control 10.1 et que l’export/import direct des jeux de règles n’est pas pris en charge : à confirmer.
 
 ## Procédure pas à pas
 

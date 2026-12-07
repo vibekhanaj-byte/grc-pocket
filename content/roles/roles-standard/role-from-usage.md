@@ -13,8 +13,10 @@ objets: []
 tables: []
 liens_internes: [trace, fiori-first-redesign, role-design-principles]
 sources:
+  - https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/ca/c80adc77a440e0a855364a4267079f/content.htm
   - https://community.sap.com/t5/application-development-and-automation-blog-posts/stusertrace-new-tracing-option-authorization-trace-for-user/ba-p/13501490
-confiance: a-verifier
+confiance: recherche
+# À confirmer: STUSERTRACE (trace de longue durée, par utilisateur et par client, chaque contrôle enregistré une fois avec son premier horodatage) et STUSOBTRACE / STAUTHTRACE lus dans l'aide SAP « Trace for Authorization Checks » ; usage du trace pour maintenir les valeurs SU22/SU24, les champs et menus de rôles PFCG : cité par cette page ; paramètre auth/auth_user_trace, ST03N et démarche de conception à partir de l'usage : conservés, non confirmés
 last_reviewed: '2026-12-07'
 ---
 
@@ -25,6 +27,7 @@ Pour réduire des rôles trop larges ou construire un rôle sur ce que des utili
 ## Diagnostic rapide
 
 - Un rôle contient des objets que personne ne semble utiliser.
+- D’après l’aide SAP, `STUSERTRACE` est une trace de longue durée, propre à l’utilisateur et au mandant : chaque contrôle d’autorisation y est enregistré une seule fois par utilisateur, avec son premier horodatage, l’application, l’objet et les valeurs contrôlées. `STAUTHTRACE` / `ST01` est une trace de courte durée, dépendante du mandant et limitée au serveur d’application courant.
 - Le métier dit « donnez-moi comme untel » et personne ne sait ce que « untel » fait vraiment.
 
 ## Procédure pas à pas

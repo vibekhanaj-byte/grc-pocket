@@ -13,9 +13,10 @@ objets: [S_TABU_DIS, S_TABU_NAM]
 tables: [TDDAT, USR02]
 liens_internes: [table-access, critical]
 sources:
+  - https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/4ca0ac7a68243b9ee10000000a42189b.html?locale=en-US
   - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/maintaining-access-control-and-user-administration
 confiance: recherche
-# À confirmer: rôle de S_TABU_DIS (groupe d'autorisation, champs DICBERCLS/ACTVT) et de S_TABU_NAM (nom de table), table TDDAT : confirmés par résumé de recherche surtout issu de SAP Community ; page SAP Learning non lue en entier ; numéro de note de S_TABU_NAM non retenu
+# À confirmer: contrôle d'accès aux tables par groupe d'autorisation (S_TABU_DIS) puis nom de table (S_TABU_NAM), S_TABU_CLI, S_TABU_LIN, affectation du groupe par SE11/SE54 lus dans l'aide SAP « Authorization Checks » ; table TDDAT et lecture par SUIM/SE16N, USR02 : conservées, non confirmées par la page lue
 last_reviewed: '2026-12-07'
 ---
 

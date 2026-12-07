@@ -132,3 +132,17 @@ Question pour toi (voir plus haut) : faut-il un quatrième niveau « méthode »
 Fiches : add-tile, fiori-debug, odata-activate, spaces, tile-missing, caches, eam, sync-jobs. Niveau de confiance inchangé (recherche) ; sources, commentaires « À confirmer » et informations rétablies conservés tels quels (règle absence ≠ erreur). Plus aucune fiche en anglais (`lang: en`).
 
 Corrections (source qui contredit) : aucune. Points non confirmés : voir `# À confirmer:` de chaque fiche (raccourcis Ctrl+Alt+Shift+P/S, sap-ui-debug, /IWFND/TRACES, paramètres SPACES, SAP_GRAC_SPM_FFID, fréquences des jobs de synchronisation).
+
+### Lot V3 — compléments de vérification (7 fiches)
+Niveau avant → après (sources) :
+- sap-br-roles : à vérifier → recherche (aide « Roles, Business Catalogs and Technical Catalogs » lue ; exemple SAP_BR_BILLING_SPECIALIST_ISU / SAP_ISU_BC_BIL_SPECIALIST)
+- role-from-usage : à vérifier → recherche (aide « Trace for Authorization Checks » lue : STUSERTRACE, STUSOBTRACE, STAUTHTRACE)
+- trace : à vérifier → recherche (même page + cours SAP Learning)
+- secu-audit-evidence : à vérifier → recherche (aide « Protecting Standard Users » lue pour RSUSR003)
+- secu-sensitive-tables : recherche (inchangé) — sources et commentaire enrichis (aide « Authorization Checks » lue)
+- grc-iag-migration : à vérifier → à vérifier (IAG Bridge lu sur SAP Learning ; étapes de migration non confirmées)
+- projet-greenfield-brownfield : à vérifier → à vérifier (seuls des billets de la communauté trouvés, illisibles ; aucune page SAP officielle lue)
+
+Corrections (source qui contredit) : aucune.
+Nuance ajoutée (pas une contradiction) : les catalogues métier ont la forme `SAP_<domaine>_BC_…` (exemple lu), la fiche disait « SAP_BC_ par convention » ; le texte d'origine est conservé et complété.
+Nouvelle information issue d'une page lue : STAUTHTRACE/ST01 = trace de courte durée, dépendante du mandant et limitée au serveur d'application courant (fiche trace).

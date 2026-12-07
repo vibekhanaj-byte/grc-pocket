@@ -12,9 +12,11 @@ tcodes: [RSUSR003, RSAU_READ_LOG, SUIM, RZ11]
 objets: []
 tables: []
 liens_internes: [secu-standard-users, secu-password-policy, secu-audit-log-setup]
-sources: []
-confiance: a-verifier
-# À confirmer: aucune source publique pertinente trouvée pour cette fiche de méthode (preuves d'audit) ; RSUSR003 (contrôle des utilisateurs livrés et de leurs mots de passe) et RSAU_READ_LOG à confirmer
+sources:
+  - https://help.sap.com/docs/SAP_NETWEAVER_700/12a2bc096c53101493cef874af478673/3ecdaccbedc411d3a6510000e835363f.html
+  - https://help.sap.com/docs/ABAP_PLATFORM_BW4HANA/280f016edb8049e998237fcbd80558e7/74406e80420e483fba6107bbc56718af.html
+confiance: recherche
+# À confirmer: RSUSR003 (vérification de SAP* et des mots de passe standard) lu dans l'aide « Protecting Standard Users » ; RSAU_CONFIG lu, RSAU_READ_LOG par résumé de recherche ; forme de la preuve (système, mandant, date, auteur, reproductibilité), SUIM et RZ11 comme sources de preuve : conservés, non confirmés par une page lue
 last_reviewed: '2026-12-07'
 ---
 

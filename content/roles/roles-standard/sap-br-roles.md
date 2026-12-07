@@ -13,9 +13,10 @@ objets: []
 tables: []
 liens_internes: [fiori-first-redesign, catalogs, add-tile, derived]
 sources:
-  - https://community.sap.com/t5/technology-blog-posts-by-sap/sap-fiori-for-sap-s-4hana-understanding-sap-business-roles/ba-p/13470385
-  - https://community.sap.com/t5/technology-blog-posts-by-sap/sap-fiori-for-sap-s-4hana-combining-business-catalogs-into-custom-business/ba-p/13474726
-confiance: a-verifier
+  - https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/021b182b0c47416c8fafed67ebfd78a9/3a739dda36f144ceb151ff0cacb55b48.html
+  - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/explaining-sap-fiori-authorization-model
+confiance: recherche
+# À confirmer: préfixe SAP_BR_ des rôles métier et catalogues métier de forme SAP_<domaine>_BC_… (exemple lu : SAP_BR_BILLING_SPECIALIST_ISU avec SAP_ISU_BC_BIL_SPECIALIST) lus dans l'aide SAP ; livraison des rôles comme modèles et exclusion d'un usage productif direct : résumé de recherche d'un guide de bonnes pratiques SAP (2018) ; copie dans l'espace de noms client et STC01 : conservés, non confirmés ; blogs SAP Community cités par la version précédente : illisibles (HTTP 403)
 last_reviewed: '2026-12-07'
 ---
 
@@ -25,7 +26,7 @@ Au démarrage d’un projet de rôles S/4HANA, ou quand on vous demande « quel 
 
 ## Diagnostic rapide
 
-- Le préfixe `SAP_BR_` désigne par convention un rôle d’autorisation représentant un rôle métier ; les catalogues métier suivent par convention `SAP_BC_` (certains anciens catalogues y échappent).
+- Le préfixe `SAP_BR_` désigne par convention un rôle d’autorisation représentant un rôle métier (exemple lu dans l’aide SAP : `SAP_BR_BILLING_SPECIALIST_ISU`, associé au catalogue `SAP_ISU_BC_BIL_SPECIALIST`, donc de forme `SAP_<domaine>_BC_…`) ; les catalogues métier suivent par convention `SAP_BC_` (certains anciens catalogues y échappent).
 - Les rôles et catalogues SAP ne se modifient pas : on les copie dans l’espace de noms client.
 
 ## Procédure pas à pas

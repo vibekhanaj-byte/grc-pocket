@@ -10,11 +10,11 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | Utilisateurs | 5 | 5 | 0 | 4 | 1 | ok |
 | Rôles PFCG | 9 | 9 | 0 | 6 | 3 | ok |
 | SU24 / SU22 / SU25 | 4 | 4 | 0 | 2 | 2 | ok |
-| Rôles standard S/4 | 3 | 3 | 0 | 0 | 3 | ok |
+| Rôles standard S/4 | 3 | 3 | 0 | 2 | 1 | ok |
 | Fiori pour la sécurité | 10 | 9 | 0 | 8 | 2 | à réécrire |
 | Spécificités S/4 | 4 | 4 | 0 | 4 | 0 | ok |
 | Domaines spécialisés | 2 | 2 | 0 | 2 | 0 | partiel |
-| Dépannage | 5 | 5 | 0 | 2 | 3 | ok |
+| Dépannage | 5 | 5 | 0 | 3 | 2 | ok |
 | Projet S/4 | 1 | 1 | 0 | 0 | 1 | partiel |
 | Ateliers | 4 | 0 | 0 | 0 | 4 | à réécrire |
 | Équipe et gouvernance | 2 | 0 | 0 | 0 | 2 | partiel |
@@ -33,7 +33,7 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | Sécurité du code | 2 | 2 | 0 | 2 | 0 | partiel |
 | HANA et BTP | 2 | 2 | 0 | 2 | 0 | partiel |
 | Protection des données | 2 | 2 | 0 | 2 | 0 | partiel |
-| Audit et conformité | 1 | 1 | 0 | 0 | 1 | partiel |
+| Audit et conformité | 1 | 1 | 0 | 1 | 0 | partiel |
 | Projet S/4 | 1 | 1 | 0 | 0 | 1 | partiel |
 | Ateliers | 0 | 0 | 0 | 0 | 0 | à faire |
 | Équipe et gouvernance | 0 | 0 | 0 | 0 | 0 | à faire |
@@ -67,6 +67,6 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | équivalences ECC → S/4 | ≥ 100 | 18 |
 | risques SoD génériques | ≥ 60 | 0 |
 
-**Total** : 102 fiches (80 au format complet). Confiance : 0 vérifiées (page lue), 64 confirmées par recherche, 38 à vérifier.
+**Total** : 102 fiches (80 au format complet). Confiance : 0 vérifiées (page lue), 68 confirmées par recherche, 34 à vérifier.
 
 Règle : aucune entrée sans certitude ; sans source lue ou confirmée, `confiance: a-verifier`.

@@ -14,8 +14,9 @@ tables: []
 liens_internes: [missing-auth, ref-check-flow, su24]
 sources:
   - https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/identifying-authorization-checks-in-the-sap-system
-confiance: a-verifier
-# À confirmer: codes retour 0/4/12 confirmés par le cours SAP Learning ; fonctionnement de STAUTHTRACE (case Contrôle d'autorisation, filtre utilisateur, trace sur tout le système), ST01 comme trace plus ancienne (RFC, SQL), STUSERTRACE et paramètre auth/auth_user_trace : conservés, non confirmés par une page lue
+  - https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/ca/c80adc77a440e0a855364a4267079f/content.htm
+confiance: recherche
+# À confirmer: codes retour 0/4/12 (cours SAP Learning) ; STAUTHTRACE/ST01 comme trace de courte durée dépendante du mandant et limitée au serveur d'application courant, STUSERTRACE comme trace de longue durée par utilisateur, STUSOBTRACE (inter-mandants, indépendante de l'utilisateur) : lus dans l'aide SAP ; écran de STAUTHTRACE (case Contrôle d'autorisation, filtre, trace sur tout le système) et paramètre auth/auth_user_trace : conservés, non confirmés
 last_reviewed: '2026-12-07'
 ---
 
@@ -26,6 +27,7 @@ Quand `SU53` ne suffit pas : plusieurs contrôles échouent, l’application Fio
 ## Diagnostic rapide
 
 - Code retour 0 : passé ; 4 : objet présent, valeur manquante ; 12 : objet totalement absent (cours SAP Learning).
+- Selon l’aide SAP, `STAUTHTRACE` / `ST01` est une trace de courte durée, dépendante du mandant et limitée au serveur d’application courant ; `STUSOBTRACE` est une trace de longue durée inter-mandants et indépendante de l’utilisateur, pour maintenir les valeurs par défaut SU22 / SU24.
 - `ST01` est la trace plus ancienne (RFC, SQL également) ; `STUSERTRACE` sert à la trace utilisateur de longue durée et demande le paramètre `auth/auth_user_trace` (à confirmer).
 - Sur un hub Fiori, il faut tracer le front-end et le back-end.
 - Une trace laissée active remplit les fichiers et coûte en performances.
