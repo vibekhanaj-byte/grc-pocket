@@ -127,3 +127,8 @@ Corrections (source qui contredit) : aucune. Points non confirmés : sans objet 
 Test modifié : le modèle testé commence désormais par « Bonjour, Merci » (version française).
 
 Question pour toi (voir plus haut) : faut-il un quatrième niveau « méthode » (sans source SAP attendue) pour ne pas compter ces 12 fiches parmi les « À vérifier » ?
+
+### Lot R7 — traduction FR et mise au format 6 sections des 8 dernières fiches anglaises (prototype Fiori + GRC)
+Fiches : add-tile, fiori-debug, odata-activate, spaces, tile-missing, caches, eam, sync-jobs. Niveau de confiance inchangé (recherche) ; sources, commentaires « À confirmer » et informations rétablies conservés tels quels (règle absence ≠ erreur). Plus aucune fiche en anglais (`lang: en`).
+
+Corrections (source qui contredit) : aucune. Points non confirmés : voir `# À confirmer:` de chaque fiche (raccourcis Ctrl+Alt+Shift+P/S, sap-ui-debug, /IWFND/TRACES, paramètres SPACES, SAP_GRAC_SPM_FFID, fréquences des jobs de synchronisation).
