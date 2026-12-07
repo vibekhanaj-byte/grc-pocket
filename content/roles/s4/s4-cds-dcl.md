@@ -15,7 +15,8 @@ liens_internes: [s4-rap-auth, trace, app-fails]
 sources:
   - https://help.sap.com/docs/abap-cloud/abap-data-models/cds-authorization-concept
   - https://help.sap.com/doc/abapdocu_753_index_htm/7.53/en-US/abencds_f1_define_role.htm
-confiance: a-verifier
+confiance: recherche
+# À confirmer: contrôle d'accès CDS (conditions littérales, conditions PFCG sur objet d'autorisation, conditions d'aspect définies par l'utilisateur) lu dans l'aide SAP ; effet de #NOT_REQUIRED sans rôle DCL (accès complet) cité de la documentation ABAP, non relu ici ; utilisation de STAUTHTRACE/SU53 pour le dépannage : conservée, non confirmée
 last_reviewed: '2026-12-07'
 ---
 

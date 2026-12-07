@@ -12,8 +12,11 @@ tcodes: [STAUTHTRACE, SU53, /IWFND/V4_ADMIN]
 objets: [S_SERVICE]
 tables: []
 liens_internes: [s4-cds-dcl, trace, app-fails]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control
+  - https://help.sap.com/doc/abapdocu_cp_index_htm/CLOUD/en-US/abenbdl_authorization.htm
+confiance: recherche
+# À confirmer: autorisation globale (dépend seulement de l'utilisateur, premier contrôle) et autorisation d'instance (dépend de l'état de l'instance, impossible pour CREATE et actions statiques), entités maître/dépendantes lues dans l'aide SAP ; contrôle de service S_SERVICE côté front-end/back-end et /IWFND/V4_ADMIN : conservés, non confirmés
 last_reviewed: '2026-12-07'
 ---
 

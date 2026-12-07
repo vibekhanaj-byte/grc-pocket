@@ -14,7 +14,9 @@ tables: []
 liens_internes: [critical, role-design-principles, user-types, compare-users]
 sources:
   - https://assets.dm.ux.sap.com/webinars/sap-user-groups-k4u/pdfs/210316_rise_with_sap_s4hana_cloud_license_overview.pdf
-confiance: a-verifier
+  - https://assets.cdn.sap.com/agreements/product-policy/css/service-specifications/rise-with-sap-s4hana-cloud-private-edition-service-description-guide-english-v3-2021a.pdf
+confiance: recherche
+# À confirmer: ratios 1 FUE = 1 Advanced / 5 Core / 30 Self-Service / 0,5 Developer Access confirmés par résumé de recherche des guides de description de service (2021-2023, PDF non lus) ; à revérifier dans le guide en vigueur : les ratios et exclusions varient selon le document
 last_reviewed: '2026-12-07'
 ---
 

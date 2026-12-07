@@ -12,8 +12,11 @@ tcodes: [SU22, SU24, SU25, PFCG, SU21]
 objets: []
 tables: []
 liens_internes: [su24, su24-custom-tcode, su25-conversion]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/9c/6a76e9725b4b12a11064bd0d083b00/content.htm
+  - https://help.sap.com/doc/saphelp_scm700_ehp02/7.0.2/en-US/06/fbb0a3f1110a4eaa55105c46536a41/content.htm
+confiance: recherche
+# À confirmer: SU22 (statut par défaut des objets, côté SAP/développeurs) lu dans l'aide ; USOBX/USOBT côté SAP, USOBX_C/USOBT_C côté client et rôle de SU25/SU24 : résumé de recherche (pages non lues en entier)
 last_reviewed: '2026-12-07'
 ---
 

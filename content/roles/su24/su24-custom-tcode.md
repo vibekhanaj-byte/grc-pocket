@@ -12,8 +12,10 @@ tcodes: [SU24, SU21, STAUTHTRACE, PFCG, SE93]
 objets: [S_TCODE]
 tables: []
 liens_internes: [su22-vs-su24, trace, pfcg-single]
-sources: []
+sources:
+  - https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/9c/6a76e9725b4b12a11064bd0d083b00/content.htm
 confiance: a-verifier
+# À confirmer: aide SU22 lue (fonctionnement de la maintenance des valeurs par défaut) ; procédure pour une transaction personnalisée dans SU24 : non confirmée par une page lue
 last_reviewed: '2026-12-07'
 ---
 

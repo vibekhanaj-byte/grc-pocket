@@ -12,8 +12,10 @@ tcodes: [BP, XK01, XD01, FK01, MK01, VD01, FD01, SU25, PFCG]
 objets: [B_BUPA_RLT]
 tables: []
 liens_internes: [s4-bp-auth, su25-conversion, ref-actvt]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf
+confiance: recherche
+# À confirmer: XD/VD/XK/MK (et familles voisines) indisponibles dans S/4HANA on-premise, remplacées par la transaction BP avec intégration client/fournisseur obligatoire : confirmé par résumé de recherche de la liste de simplification SAP (PDF non lu) ; correspondance détaillée des transactions FD01/FK01 et autres : conservée, non confirmée
 last_reviewed: '2026-12-07'
 ---
 

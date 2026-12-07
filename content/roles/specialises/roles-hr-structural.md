@@ -12,9 +12,10 @@ tcodes: [OOSP, OOSB, OOAC]
 objets: [PLOG]
 tables: [HRP1000, HRP1001]
 liens_internes: [roles-hr-porgin, secu-sensitive-tables]
-sources: []
-confiance: a-verifier
-# À confirmer: non vérifié : PLOG, profils structurels OOSP/OOSB, tables HRP1000/HRP1001 à confirmer sur l'aide SAP
+sources:
+  - https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/5d03dd5321e8424de10000000a174cb4.html
+confiance: recherche
+# À confirmer: profils structurels (objets O/S/P, relations, chemins d'évaluation comme O-S-P) lus dans l'aide SAP ; objet PLOG, OOSP (profils) et OOSB (affectation) confirmés par résumé de recherche ; tables HRP1000/HRP1001 : non confirmées
 last_reviewed: '2026-12-07'
 ---
 

@@ -99,3 +99,20 @@ Corrections (source qui contredit) : aucune. Écart de valeurs entre deux pages 
 Points non confirmés (conservés) : USR40, comportement dynamique de RZ11 au redémarrage, TMSADM comme utilisateur prédéfini à protéger (cité par une autre page d'aide), `auth/object_disabling_active`, `auth/check/calltransaction`, `rdisp/gui_auto_logout`, `rsau/enable`, SM19/SM04/AL08.
 
 Remarque : l'aide « Protecting Standard Users » mentionne des mots de passe par défaut des utilisateurs livrés ; je ne les ai volontairement pas reproduits dans les fiches.
+
+### Lot V2 — vérification des fiches S/4HANA, RH, SU24, licences (8 fiches)
+Niveau avant → après (sources) :
+- s4-bp-auth : à vérifier → recherche (aide « Authorization Management » du partenaire d'affaires lue)
+- s4-cds-dcl : à vérifier → recherche (aide « CDS authorization concept » lue)
+- s4-rap-auth : à vérifier → recherche (aide RAP « Authorization Control » lue)
+- roles-hr-structural : à vérifier → recherche (aide « Structural Profiles » lue)
+- su22-vs-su24 : à vérifier → recherche (aide SU22 lue ; résumé de recherche USOBX/USOBT)
+- s4-obsolete-tcodes : à vérifier → recherche (résumé de recherche de la liste de simplification, PDF non lu)
+- s4-fue-licences : à vérifier → recherche (résumé de recherche des guides de description de service RISE ; PDF non lus)
+- su24-custom-tcode : à vérifier → à vérifier (aide SU22 lue, procédure non confirmée)
+
+Corrections (source qui contredit) : aucune.
+
+Points non confirmés (conservés) : V_KNA1_VKO/V_KNA1_BRG/M_LFM1_EKO ; limite de B_BUPA_FDG à la transaction BP ; effet de #NOT_REQUIRED (documentation ABAP citée) ; S_SERVICE et /IWFND/V4_ADMIN pour RAP ; HRP1000/HRP1001 ; correspondances ECC→BP détaillées ; ratios FUE à revérifier dans le guide en vigueur.
+
+Sources illisibles : blogs SAP Community cités par s4-bp-auth, sap-br-roles, role-from-usage (HTTP 403) ; PDF de la liste de simplification, de la conversion (CONV_OP2025.pdf) et des guides RISE non lus.
