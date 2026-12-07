@@ -12,8 +12,11 @@ tcodes: [SE38, SE93, SU24]
 objets: [S_DEVELOP, S_TCODE]
 tables: []
 liens_internes: [su24-custom-tcode, secu-code-scanner, critical]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/4ca0ac7a68243b9ee10000000a42189b.html?locale=en-US
+  - https://help.sap.com/doc/abapdocu_751_index_htm/7.51/en-us/abenauthority_scrty.htm
+confiance: recherche
+# À confirmer: AUTHORITY-CHECK au niveau programme lu dans l'aide SAP ; contrôle S_DEVELOP activité 16 pour les programmes sans groupe d'autorisation et absence de contrôle implicite sur SUBMIT / lecture SQL : confirmés par résumé de recherche ; auth/check/calltransaction et rôle de SU24 pour CALL TRANSACTION : non confirmés, conservés
 last_reviewed: '2026-12-07'
 ---
 
@@ -23,7 +26,7 @@ En revue de code d’un programme ou d’une transaction Z, ou pour expliquer po
 
 ## Diagnostic rapide
 
-- Sans instruction `AUTHORITY-CHECK`, un programme n’applique aucun contrôle d’autorisation propre.
+- Sans instruction `AUTHORITY-CHECK`, un programme n’applique aucun contrôle d’autorisation propre. L’aide SAP décrit le contrôle au niveau programme avec cette instruction ; la documentation de mots-clés signale que certaines opérations (lecture SQL de tables, `SUBMIT` d’un programme sans groupe d’autorisation) n’ont pas de contrôle implicite.
 - Un `CALL TRANSACTION` peut contourner le contrôle `S_TCODE` selon le paramètre `auth/check/calltransaction` et les données SU24.
 - `S_DEVELOP` avec activité de débogage/remplacement permet de modifier des valeurs à l’exécution : c’est un droit critique.
 

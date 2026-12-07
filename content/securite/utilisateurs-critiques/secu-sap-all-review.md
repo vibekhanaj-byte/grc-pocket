@@ -12,8 +12,10 @@ tcodes: [SUIM, RSUSR002, SU01]
 objets: [S_USER_PRO]
 tables: [UST04]
 liens_internes: [critical, secu-standard-users, mass-users]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/SAP_NETWEAVER_700/12a2bc096c53101493cef874af478673/787a553efd234644e10000000a114084.html
+confiance: recherche
+# À confirmer: SAP_ALL lu dans le guide de sécurité NetWeaver ; SAP_NEW (profil de transition, remplacé par un rôle généré sur les versions récentes), liste par profil via SUIM, table UST04 et RSUSR002 : confirmés seulement par résumé de recherche ou non confirmés
 last_reviewed: '2026-12-07'
 ---
 
@@ -23,7 +25,7 @@ Chaque trimestre, ou après un constat d’audit sur des profils trop larges. Ce
 
 ## Diagnostic rapide
 
-- Les profils `SAP_ALL` et `SAP_NEW` donnent des accès quasi illimités.
+- Les profils `SAP_ALL` et `SAP_NEW` donnent des accès quasi illimités. D’après le guide de sécurité SAP, `SAP_ALL` est un profil composite contenant toutes les autorisations : il ne devrait être attribué à aucun utilisateur courant ; au plus un seul compte l’aurait, mot de passe conservé au coffre et usage d’urgence uniquement.
 - `SUIM` permet de lister les utilisateurs par profil ; la table `UST04` associe utilisateurs et profils.
 - Les comptes d’urgence légitimes doivent être identifiés et encadrés.
 

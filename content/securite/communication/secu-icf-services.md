@@ -12,8 +12,11 @@ tcodes: [SICF, SMICM, STAUTHTRACE]
 objets: [S_ICF, S_SERVICE]
 tables: []
 liens_internes: [odata-activate, secu-rfc-hardening]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/ABAP_PLATFORM_NEW/753088fc00704d0a80e7fbd6803c8adb/48d4029a1904154ee10000000a421937.html
+  - https://help.sap.com/saphelp_ssb/helpdata/en/cc/2f66523817702de10000000a44176d/content.htm
+confiance: recherche
+# À confirmer: activation/désactivation, sous-nœuds indisponibles et services Fiori communs lus dans l'aide SAP ; objets S_ICF et S_SERVICE, données de connexion avec utilisateur fixe (accès anonyme), et recommandation « tous les services sont inactifs par défaut » confirmés seulement par résumé de recherche ou non confirmés
 last_reviewed: '2026-12-07'
 ---
 
@@ -23,7 +26,8 @@ Pour un inventaire des services web actifs avant mise en production, ou après u
 
 ## Diagnostic rapide
 
-- `SICF` liste les services HTTP du serveur ; seuls ceux activés répondent.
+- `SICF` liste les services HTTP du serveur ; seuls ceux activés répondent. Un service inactif affiche un message d’accès verrouillé, et tous ses sous-nœuds deviennent indisponibles ; on peut désactiver un service sans le supprimer (aide SAP).
+- Pour les applications Fiori, l’aide SAP liste des services communs à activer : anonymes `/sap/public/bc/ui5_ui5` et `/sap/public/bc/ui2` ; authentifiés `/sap/bc/ui2/start_up`, `/sap/bc/ui5_ui5/ui2/ushell`, `/sap/bc/ui2/iframe_logon` et `/sap/opu/odata/UI2/PAGE_BUILDER_PERS`.
 - Chaque service a des données de connexion : un utilisateur fixe permet un accès anonyme.
 - L’objet `S_ICF` contrôle les droits sur certains services ; les applications Fiori vérifient en plus `S_SERVICE`.
 

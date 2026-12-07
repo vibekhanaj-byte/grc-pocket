@@ -12,8 +12,10 @@ tcodes: [STRUST, SMICM, SM59]
 objets: []
 tables: []
 liens_internes: [secu-icf-services, secu-gateway-acl]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/help/e976e9e7cb1b41c18c5299021cb0ed70/5cf57884784a470fb7b5df83df0dacba.html
+confiance: recherche
+# À confirmer: import de certificats dans les PSE via STRUST et redémarrage des services ICM (SMICM) après ajout : confirmés par résumé de recherche, pages non lues ; liste des ports via SMICM et usage par SM59 : non confirmés, conservés
 last_reviewed: '2026-12-07'
 ---
 
@@ -23,7 +25,7 @@ Avant l’expiration d’un certificat, ou pour vérifier que les accès HTTP pa
 
 ## Diagnostic rapide
 
-- `STRUST` gère les environnements de sécurité (PSE) et les certificats associés.
+- `STRUST` gère les environnements de sécurité (PSE) et les certificats associés : on y importe les certificats (par exemple le certificat serveur d’un partenaire dans le PSE client SSL), puis l’aide SAP indique de redémarrer les services ICM avec `SMICM` (d’après un résumé de recherche).
 - `SMICM` montre les services actifs du serveur HTTP et leurs ports.
 - Les destinations `SM59` HTTPS s’appuient sur ces certificats.
 

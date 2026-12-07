@@ -12,8 +12,10 @@ tcodes: [SU01, SUIM, STAUTHTRACE]
 objets: [S_RFC]
 tables: [USR02]
 liens_internes: [user-types, secu-rfc-hardening, secu-sap-all-review]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/SAP_NETWEAVER_700/12a2bc096c53101493cef874af478673/3d3272396ace5534e10000000a11405a.html
+confiance: recherche
+# À confirmer: types d'utilisateur (Dialogue, Système, Communication, Service, Référence) lus dans l'aide SAP ; absence de connexion interactive pour Système/Communication : confirmée par la définition lue (« sans dialogue ») et par résumé de recherche ; expiration de mot de passe et propriétaire des comptes techniques : non confirmés, conservés
 last_reviewed: '2026-12-07'
 ---
 
@@ -23,7 +25,7 @@ Pour inventorier et assainir les comptes de type système ou communication utili
 
 ## Diagnostic rapide
 
-- Les types Système et Communication ne servent pas à la connexion interactive.
+- Les types Système et Communication ne servent pas à la connexion interactive. D’après l’aide SAP : Système = traitement en arrière-plan et communication au sein d’un système (utilisateurs RFC pour ALE, Workflow, TMS, CUA) ; Communication = communication sans dialogue pour des appels RFC externes ; Service = utilisateur de dialogue pour un grand groupe anonyme ; Référence = utilisateur sans personne, sans connexion possible.
 - Un compte technique sans propriétaire et sans trace d’usage est un risque.
 - Leur mot de passe ne suit pas toujours la même expiration que celui des comptes nominatifs.
 

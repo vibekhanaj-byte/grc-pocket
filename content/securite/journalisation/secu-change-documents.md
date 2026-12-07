@@ -12,8 +12,11 @@ tcodes: [SUIM, SCDO, SE16N]
 objets: []
 tables: [CDHDR, CDPOS, USH02, USH04]
 liens_internes: [secu-audit-log-setup, who-has]
-sources: []
-confiance: a-verifier
+sources:
+  - https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353523714.html
+  - https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/48/d8ff19f63a3e49e10000000a421937/content.htm
+confiance: recherche
+# À confirmer: CDHDR (en-tête) et CDPOS (ancienne/nouvelle valeur par champ), SCDO (objets de documents de modification), consultation via SE16 : confirmés par résumé de recherche, pages non lues ; USH02/USH04 et consultation par SUIM : non confirmés, conservés
 last_reviewed: '2026-12-07'
 ---
 

@@ -14,6 +14,7 @@ tables: []
 liens_internes: [secu-standard-users, secu-password-policy, secu-audit-log-setup]
 sources: []
 confiance: a-verifier
+# À confirmer: aucune source publique pertinente trouvée pour cette fiche de méthode (preuves d'audit) ; RSUSR003 (contrôle des utilisateurs livrés et de leurs mots de passe) et RSAU_READ_LOG à confirmer
 last_reviewed: '2026-12-07'
 ---
 
