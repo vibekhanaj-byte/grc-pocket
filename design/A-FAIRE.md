@@ -14,8 +14,8 @@
 
 ## Étape 2 — Contenu (lots de 20 à 30 fiches)
 - [ ] Suis `content/COVERAGE.md`. Priorité aux domaines à 0–1 fiche : SU24/SU25, rôles standard S/4, spécificités S/4 (CDS/DCL, Business Partner, licences FUE), tout le mode Sécurité, GRC Process Control / Risk Management / Cloud IAG, transverse Projet.
-- [ ] Format de fiche en 6 sections, en français : quand l'utiliser, diagnostic rapide, au moins 5 étapes, au moins 3 pièges, vérification, au moins 2 fiches liées. Frontmatter avec les codes renseignés.
-- [ ] Réécris et traduis les 61 fiches migrées au fil des lots de leur domaine.
+- [x] Format de fiche en 6 sections, en français : quand l'utiliser, diagnostic rapide, au moins 5 étapes, au moins 3 pièges, vérification, au moins 2 fiches liées. Frontmatter avec les codes renseignés.
+- [x] Réécris et traduis les 61 fiches migrées au fil des lots de leur domaine.
 - [ ] Données de référence : fais-les croître à chaque lot vers les cibles de COVERAGE.
 - [ ] Après chaque lot : validate, build, tests, mise à jour de COVERAGE.md, commit.
 - [ ] Tous les 3 lots : arrête-toi et montre à l'utilisateur le tableau COVERAGE et des captures mobile + desktop.
