@@ -13,9 +13,10 @@
 <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <title>GRC Pocket</title>
+<style>body{margin:0;background:#fbfbf2}@media(prefers-color-scheme:dark){body{background:#0d1c24}}.boot{padding:0}.boot i{display:block;background:#13242e;height:150px}.boot b{display:block;margin:16px 14px;height:150px;border-radius:16px;background:linear-gradient(90deg,#dcdccc,#bfe3ee,#dcdccc);background-size:200% 100%;animation:s 1.2s linear infinite}@keyframes s{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.boot b{animation:none}}</style>
 </head>
 <body>
-<div id="app"><p style="padding:24px;font-family:system-ui">Loading…</p></div>
+<div id="app"><div class="boot" aria-busy="true"><i></i><b></b><b></b></div></div>
 <noscript>GRC Pocket needs JavaScript.</noscript>
 <script type="module" src="/src/main.tsx"></script>
 </body>

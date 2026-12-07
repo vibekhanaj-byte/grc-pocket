@@ -1,10 +1,12 @@
 import raw from './generated/content.json'
-import type { Fiche, Mine, Lang, Mode, TCode, Obj, Tbl, Param, Actvt } from './types'
+import type { Fiche, Mine, Lang, Mode, TCode, Obj, Tbl, Param, Actvt, Domain } from './types'
 
 const c = raw as any
 export const BUILT: string = c.built
 export const ALL_FICHES: Fiche[] = c.fiches
-export const DATA = c.data as { tcodes: TCode[]; objets: Obj[]; tables: Tbl[]; parametres: Param[]; actvt: Actvt[] }
+export const DATA = c.data as { tcodes: TCode[]; objets: Obj[]; tables: Tbl[]; parametres: Param[]; actvt: Actvt[]; domaines: Domain[] }
+/** Decision trees shipped with the app (filled in a later step). */
+export const TREE_COUNT: number = c.data.arbres?.length ?? 0
 
 /** One fiche per id, in the requested language, falling back to English. */
 export function fichesFor(lang: Lang): Fiche[] {
@@ -22,23 +24,17 @@ export const MODES: { id: Mode; accent: string }[] = [
   { id: 'grc', accent: '#1b7a8c' },
 ]
 
-/** Domain labels. Domains appear in the UI only when they hold at least one fiche. */
-export const DOMAINS: Record<string, Record<Lang, string>> = {
-  fondamentaux: { en: 'Fundamentals', fr: 'Fondamentaux' },
-  utilisateurs: { en: 'Users', fr: 'Utilisateurs' },
-  pfcg: { en: 'PFCG roles', fr: 'Rôles PFCG' },
-  su24: { en: 'SU24 / SU22 / SU25', fr: 'SU24 / SU22 / SU25' },
-  fiori: { en: 'Fiori for security', fr: 'Fiori pour la sécurité' },
-  depannage: { en: 'Troubleshooting', fr: 'Dépannage' },
-  durcissement: { en: 'System hardening', fr: 'Durcissement' },
-  journalisation: { en: 'Logging & monitoring', fr: 'Journalisation' },
-  architecture: { en: 'Architecture', fr: 'Architecture' },
-  'access-control': { en: 'Access Control', fr: 'Access Control' },
-  ateliers: { en: 'Workshops', fr: 'Ateliers' },
-  equipe: { en: 'Team & governance', fr: 'Équipe et gouvernance' },
-  modeles: { en: 'Reply templates', fr: 'Modèles de réponse' },
-}
-export const domLabel = (d: string, l: Lang) => DOMAINS[d]?.[l] ?? d
+export const DOMAINS: Domain[] = DATA.domaines
+export const domainsFor = (m: Mode) => DOMAINS.filter((d) => d.modes.includes(m))
+export const domLabel = (id: string, l: Lang) => { const d = DOMAINS.find((x) => x.id === id); return d ? d[l] : id }
+export const domDesc = (id: string, l: Lang) => { const d = DOMAINS.find((x) => x.id === id); return d ? (l === 'fr' ? d.desc_fr : d.desc_en) : '' }
+
+/** code -> ids of fiches that cite it (t-codes, objects, tables) */
+export const CODE_INDEX: Map<string, string[]> = (() => {
+  const m = new Map<string, Set<string>>()
+  for (const f of ALL_FICHES) for (const k of [...f.tcodes, ...f.objets, ...f.tables]) { if (!m.has(k)) m.set(k, new Set()); m.get(k)!.add(f.id) }
+  return new Map([...m].map(([k, v]) => [k, [...v]]))
+})()
 
 export const mineToFiche = (m: Mine): Fiche => ({
   id: m.id, lang: 'en', modes: ['roles', 'securite', 'grc'], domaine: 'mine', titre: m.t, resume: m.s, mots_cles: m.k.split(/[\s,]+/).filter(Boolean),

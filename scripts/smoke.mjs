@@ -17,7 +17,7 @@ await page.waitForSelector('.modal')
 await page.click('.modal .btn')
 const overflow = async (name) => { const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (o > 0) fails.push(`${name}: horizontal overflow ${o}px`) }
 const small = async (name) => { const bad = await page.evaluate(() => [...document.querySelectorAll('a,button,input,select,textarea')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.height < 43.5 || r.width < 43.5) && !e.closest('.doc') && !(e.matches('input[type=checkbox]')) && !e.hidden && getComputedStyle(e).visibility !== 'hidden' }).map((e) => (e.textContent || e.id || e.tagName).trim().slice(0, 20) + ' ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height))); if (bad.length) fails.push(`${name}: small targets ${bad.join(' | ')}`) }
-for (const r of ['/home', '/lib', '/codes', '/saved', '/mine', '/settings', '/f/user-types', '/f/tpl-sod', '/f/ref-objects', '/f/critical']) {
+for (const r of ['/home', '/lib', '/codes', '/saved', '/mine', '/settings', '/f/user-types', '/f/tpl-sod', '/f/ref-objects', '/f/critical', '/trees', '/lib/pfcg']) {
   await page.evaluate((h) => (location.hash = h), r); await page.waitForTimeout(150)
   await overflow(r); await small(r)
 }
@@ -25,7 +25,7 @@ await page.fill('#q', 'tuile'); await page.waitForTimeout(300)
 const n = await page.locator('.it').count(); if (!n) fails.push('search "tuile" returned nothing'); await overflow('search')
 const mk = await page.locator('mark').count(); if (!mk) fails.push('no highlight')
 await page.fill('#q', '/UI2/FLIA'); await page.waitForTimeout(300)
-if (!(await page.locator('.tc code', { hasText: '/UI2/FLIA' }).count())) fails.push('exact code not found')
+if (!(await page.locator('.crow code', { hasText: '/UI2/FLIA' }).count())) fails.push('exact code not found')
 await page.fill('#q', '')
 await page.screenshot({ path: process.env.SHOT || 'smoke-home.png' })
 if (reqs.length) fails.push('external requests: ' + reqs.join(', '))

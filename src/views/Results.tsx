@@ -2,6 +2,7 @@ import { dict } from '../i18n'
 import { useUser } from '../store'
 import type { Fiche } from '../types'
 import { FicheItem, Code } from './Parts'
+import { Empty } from './Empty'
 import { highlight, snippet } from '../lib/highlight'
 import type { buildEngine, Hit } from '../search/engine'
 
@@ -26,7 +27,7 @@ export function Results({ q, engine, mode, allModes, setAll, byId }: { q: string
       {citing.length > 0 && <div class="list">{citing.map((h) => <FicheItem key={h.id} f={h.fiche} terms={terms} />)}</div>}
       {fiches.length > citing.length && <><h3>{t.fiches}</h3><div class="list">{fiches.filter((h) => !citing.includes(h)).map((h) => <FicheItem key={h.id} f={h.fiche} terms={terms} extra={h.fiche.titre.length + h.fiche.resume.length ? snippet(h.fiche.text, terms) : ''} />)}</div></>}
       {refs.length > 0 && <><h3>{t.refData}</h3><div class="crows">{refs.map(refRow)}</div></>}
-      {!total && <p class="small">{t.nothing}</p>}
+      {!total && <Empty title={t.empty_search} hint={t.empty_search_hint}>{!allModes && <button class="btn pri" onClick={() => setAll(true)}>{t.allModes}</button>}</Empty>}
       {void byId}
     </>
   )

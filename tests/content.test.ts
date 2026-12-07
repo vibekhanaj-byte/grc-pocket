@@ -34,7 +34,9 @@ describe('prototype migration loses nothing', () => {
 })
 
 describe('renderer', () => {
-  it('turns callouts into styled blocks', () => expect(renderBody('> [!TIP]\n> hello')).toContain('class="tip"'))
+  it('turns callouts into styled blocks', () => expect(renderBody('> [!TIP]\n> hello')).toContain('class="callout tip"'))
+  it('supports pitfall, s4 and audit callouts', () => { for (const k of ['PITFALL', 'S4', 'AUDIT']) expect(renderBody('> [!' + k + ']\n> x', 'fr')).toContain('callout ' + k.toLowerCase()) })
+  it('adds ids to h2 headings', () => expect(renderBody('## Quand l’utiliser')).toContain('id="s-quand-l-utiliser"'))
   it('never lets raw HTML through', () => expect(renderBody('<script>alert(1)</script>')).not.toContain('<script>'))
   it('resolves [[id]] links', () => expect(renderBody('see [[trace]]')).toContain('href="#/f/trace"'))
   it('labels table cells for the stacked mobile layout', () => expect(renderBody('| A | B |\n|---|---|\n| 1 | 2 |')).toContain('data-l="A"'))

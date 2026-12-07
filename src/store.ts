@@ -5,7 +5,7 @@ import type { UserData } from './types'
 const KEY = 'grcpocket.user.v1'
 export const DEFAULTS: UserData = {
   fav: [], notes: {}, mine: [], history: [], checks: {},
-  settings: { lang: 'en', textSize: 100, notesOn: true, mode: 'roles', ack: false },
+  settings: { lang: 'fr', textSize: 100, notesOn: true, mode: 'roles', ack: false, theme: 'auto' },
 }
 let data: UserData = structuredClone(DEFAULTS)
 const subs = new Set<() => void>()

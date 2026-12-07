@@ -16,6 +16,10 @@ export function SettingsView() {
         <select id="lg" class="in" value={s.lang} onChange={(e) => update((d) => { d.settings.lang = (e.target as HTMLSelectElement).value as any })}>
           <option value="en">English</option><option value="fr">Français</option>
         </select>
+        <label for="th">{t.theme}</label>
+        <select id="th" class="in" value={s.theme} onChange={(e) => update((d) => { d.settings.theme = (e.target as HTMLSelectElement).value as any })}>
+          <option value="auto">{t.theme_auto}</option><option value="light">{t.theme_light}</option><option value="dark">{t.theme_dark}</option>
+        </select>
         <label for="ts">{t.textSize}: {s.textSize}%</label>
         <input id="ts" class="in" type="range" min="90" max="140" step="5" value={s.textSize} onInput={(e) => update((d) => { d.settings.textSize = +(e.target as HTMLInputElement).value })} />
         <h3>{t.personalNotes}</h3>

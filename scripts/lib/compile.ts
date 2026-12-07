@@ -8,31 +8,50 @@ export const LEVELS = ['debutant', 'intermediaire', 'avance'] as const
 export const RELEASES = ['S/4 on-prem', 'RISE', 'Public Cloud', 'ECC', 'GRC 12.0', 'BTP'] as const
 export const REQUIRED = ['id', 'lang', 'modes', 'domaine', 'titre', 'resume', 'mots_cles', 'niveau', 'releases', 'tcodes', 'objets', 'tables', 'liens_internes', 'sources', 'verify', 'last_reviewed'] as const
 
+export type Section = { id: string; title: string }
 export type Fiche = {
   id: string; lang: string; modes: string[]; domaine: string; titre: string; resume: string
   mots_cles: string[]; niveau: string; releases: string[]; tcodes: string[]; objets: string[]; tables: string[]
   liens_internes: string[]; sources: string[]; verify: boolean; last_reviewed: string
-  html: string; text: string; file: string; body: string
+  html: string; text: string; file: string; body: string; sections: Section[]
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
-/** Markdown -> safe HTML. Callouts, template blocks, stacked tables, [[id]] links. */
-export function renderBody(md: string): string {
+const LABELS: Record<string, Record<string, string>> = {
+  en: { tip: 'Tip', pitfall: 'Pitfall', s4: 'S/4 vs ECC', audit: 'Audit note' },
+  fr: { tip: 'Astuce', pitfall: 'Piège', s4: 'S/4 vs ECC', audit: 'Note d’audit' },
+}
+const CALLOUTS: Record<string, string> = { TIP: 'tip', WARNING: 'pitfall', PITFALL: 'pitfall', S4: 'S4', AUDIT: 'audit', NOTE: 'note' }
+CALLOUTS.S4 = 's4'
+
+export const slug = (s: string) =>
+  s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+export const sectionsOf = (md: string): Section[] =>
+  [...md.matchAll(/^## +(.+)$/gm)].map((m) => ({ id: 's-' + slug(m[1].replace(/[*_`]/g, '')), title: m[1].replace(/[*_`]/g, '').trim() }))
+
+/** Markdown -> safe HTML. Typed callouts, template blocks, stacked tables, section ids, [[id]] links. */
+export function renderBody(md: string, lang = 'en'): string {
   const m = new Marked({ gfm: true, breaks: false })
   m.use({
     renderer: {
       html: ({ text }: { text: string }) => esc(text), // raw HTML is never passed through
-      code({ text, lang }: { text: string; lang?: string }) {
-        if (lang === 'template') return `<div class="tplw"><div class="tpl">${esc(text)}</div><button type="button" class="btn" data-copy-tpl></button></div>\n`
+      code({ text, lang: l }: { text: string; lang?: string }) {
+        if (l === 'template') return `<div class="tplw"><div class="tpl">${esc(text)}</div><button type="button" class="btn" data-copy-tpl></button></div>\n`
         return `<pre><code data-nocopy>${esc(text)}</code></pre>\n`
+      },
+      heading(this: any, { tokens, depth }: any) {
+        const inner = this.parser.parseInline(tokens) as string
+        return depth === 2 ? `<h2 id="s-${slug(inner)}">${inner}</h2>\n` : `<h${depth}>${inner}</h${depth}>\n`
       },
       blockquote(this: any, { tokens }: any) {
         const inner = this.parser.parse(tokens) as string
-        const mm = inner.match(/^<p>\[!(TIP|WARNING|NOTE)\]\s*(?:<br>|\n)?\s*([\s\S]*)$/)
+        const mm = inner.match(/^<p>\[!(TIP|WARNING|PITFALL|S4|AUDIT|NOTE)\]\s*(?:<br>|\n)?\s*([\s\S]*)$/)
         if (!mm) return `<blockquote>${inner}</blockquote>\n`
-        const cls = { TIP: 'tip', WARNING: 'warn', NOTE: 'note' }[mm[1] as 'TIP'] as string
-        return `<div class="${cls}"><p>${mm[2]}</div>\n`
+        const cls = CALLOUTS[mm[1]]
+        if (cls === 'note') return `<div class="note"><p>${mm[2]}</div>\n`
+        const label = (LABELS[lang] ?? LABELS.en)[cls]
+        return `<div class="callout ${cls}"><div class="ch"><svg viewBox="0 0 24 24" aria-hidden="true" data-i="${cls}"></svg>${label}</div><p>${mm[2]}</div>\n`
       },
       table(this: any, { header, rows }: any) {
         const p = this.parser
@@ -66,12 +85,19 @@ export function loadFiches(root: string): Fiche[] {
   return files.map((f) => {
     const { data, content } = matter(fs.readFileSync(f, 'utf8'))
     const fm = data as any
-    return { ...fm, file: path.relative(root, f).replace(/\\/g, '/'), body: content, html: renderBody(content), text: plain(content) } as Fiche
+    return {
+      ...fm,
+      file: path.relative(root, f).replace(/\\/g, '/'),
+      body: content,
+      html: renderBody(content, fm.lang),
+      text: plain(content),
+      sections: sectionsOf(content),
+    } as Fiche
   })
 }
 
 export function loadData(root: string) {
   const j = (n: string) => JSON.parse(fs.readFileSync(path.join(root, 'content/data', n), 'utf8'))
-  return { tcodes: j('tcodes.json'), objets: j('objets.json'), tables: j('tables.json'), parametres: j('parametres.json'), actvt: j('actvt.json') }
+  return { tcodes: j('tcodes.json'), objets: j('objets.json'), tables: j('tables.json'), parametres: j('parametres.json'), actvt: j('actvt.json'), domaines: j('domaines.json') }
 }
 export { esc }

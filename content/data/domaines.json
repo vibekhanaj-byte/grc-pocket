@@ -1,0 +1,33 @@
+[
+ {"id":"fondamentaux","modes":["roles"],"icon":"book","fr":"Fondamentaux","en":"Fundamentals","desc_fr":"Objets, champs, AUTHORITY-CHECK, ACTVT, codes retour","desc_en":"Objects, fields, AUTHORITY-CHECK, ACTVT, return codes"},
+ {"id":"utilisateurs","modes":["roles"],"icon":"user","fr":"Utilisateurs","en":"Users","desc_fr":"Types, cycle de vie, verrous, CUA, licences","desc_en":"Types, lifecycle, locks, CUA, licences"},
+ {"id":"pfcg","modes":["roles"],"icon":"layers","fr":"Rôles PFCG","en":"PFCG roles","desc_fr":"Simple, composite, dérivé, transports, qualité","desc_en":"Single, composite, derived, transports, quality"},
+ {"id":"su24","modes":["roles"],"icon":"sliders","fr":"SU24 / SU22 / SU25","en":"SU24 / SU22 / SU25","desc_fr":"Indicateurs de contrôle, propositions, conversion","desc_en":"Check indicators, proposals, conversion"},
+ {"id":"roles-standard","modes":["roles"],"icon":"copy","fr":"Rôles standard S/4","en":"Standard S/4 roles","desc_fr":"Modèles SAP_BR_*, copie, refonte Fiori-first","desc_en":"SAP_BR_* templates, copying, Fiori-first redesign"},
+ {"id":"fiori","modes":["roles"],"icon":"grid","fr":"Fiori pour la sécurité","en":"Fiori for security","desc_fr":"Catalogues, espaces, OData, caches, débogage","desc_en":"Catalogs, spaces, OData, caches, debugging"},
+ {"id":"s4","modes":["roles"],"icon":"diamond","fr":"Spécificités S/4","en":"S/4 specifics","desc_fr":"Business Partner, CDS/DCL, RAP, t-codes obsolètes","desc_en":"Business Partner, CDS/DCL, RAP, obsolete t-codes"},
+ {"id":"specialises","modes":["roles"],"icon":"cog","fr":"Domaines spécialisés","en":"Specialised areas","desc_fr":"HR, BW, développement, jobs, spool, Public Cloud","desc_en":"HR, BW, development, jobs, spool, Public Cloud"},
+ {"id":"depannage","modes":["roles","grc"],"icon":"wrench","fr":"Dépannage","en":"Troubleshooting","desc_fr":"SU53, traces, listes vides, contrôles silencieux","desc_en":"SU53, traces, empty lists, silent checks"},
+
+ {"id":"authentification","modes":["securite"],"icon":"key","fr":"Authentification","en":"Authentication","desc_fr":"Mots de passe, SSO, SNC, tickets","desc_en":"Passwords, SSO, SNC, tickets"},
+ {"id":"utilisateurs-critiques","modes":["securite"],"icon":"userwarn","fr":"Utilisateurs critiques","en":"Critical users","desc_fr":"SAP*, DDIC, EARLYWATCH, TMSADM, SAPCPIC","desc_en":"SAP*, DDIC, EARLYWATCH, TMSADM, SAPCPIC"},
+ {"id":"durcissement","modes":["securite"],"icon":"lock","fr":"Durcissement","en":"Hardening","desc_fr":"Paramètres de profil, SCC4, SE06, transports","desc_en":"Profile parameters, SCC4, SE06, transports"},
+ {"id":"communication","modes":["securite"],"icon":"plug","fr":"Communication","en":"Communication","desc_fr":"RFC, UCON, gateway, ICF/ICM, TLS","desc_en":"RFC, UCON, gateway, ICF/ICM, TLS"},
+ {"id":"journalisation","modes":["securite"],"icon":"eye","fr":"Journalisation","en":"Logging & monitoring","desc_fr":"Security Audit Log, RAL, documents de modification","desc_en":"Security Audit Log, RAL, change documents"},
+ {"id":"correctifs","modes":["securite"],"icon":"patch","fr":"Correctifs","en":"Patch management","desc_fr":"Security Patch Day, notes de sécurité, CVSS","desc_en":"Security Patch Day, security notes, CVSS"},
+ {"id":"code","modes":["securite"],"icon":"code","fr":"Sécurité du code","en":"Code security","desc_fr":"ATC, contrôles manquants, injection SQL","desc_en":"ATC, missing checks, SQL injection"},
+ {"id":"hana-btp","modes":["securite"],"icon":"cloud","fr":"HANA et BTP","en":"HANA & BTP","desc_fr":"Privilèges HANA, role collections, Cloud Connector","desc_en":"HANA privileges, role collections, Cloud Connector"},
+ {"id":"donnees","modes":["securite"],"icon":"filelock","fr":"Protection des données","en":"Data protection","desc_fr":"RGPD, ILM, blocage et suppression","desc_en":"GDPR, ILM, blocking and deletion"},
+ {"id":"audit","modes":["securite"],"icon":"clipcheck","fr":"Audit et conformité","en":"Audit & compliance","desc_fr":"ITGC/SOX, SoD par processus, preuves, KPI","desc_en":"ITGC/SOX, SoD by process, evidence, KPIs"},
+
+ {"id":"architecture","modes":["grc"],"icon":"sitemap","fr":"Architecture GRC","en":"GRC architecture","desc_fr":"Connecteurs, jobs, MSMP, BRF+, paramètres","desc_en":"Connectors, jobs, MSMP, BRF+, parameters"},
+ {"id":"access-control","modes":["grc"],"icon":"shieldcheck","fr":"Access Control","en":"Access Control","desc_fr":"ARA, ARM, BRM, EAM, UAR","desc_en":"ARA, ARM, BRM, EAM, UAR"},
+ {"id":"process-control","modes":["grc"],"icon":"checksquare","fr":"Process Control","en":"Process Control","desc_fr":"Contrôles, évaluations, surveillance continue","desc_en":"Controls, assessments, continuous monitoring"},
+ {"id":"risk-management","modes":["grc"],"icon":"activity","fr":"Risk Management","en":"Risk Management","desc_fr":"Catalogue de risques, KRI, plans de réponse","desc_en":"Risk catalogue, KRIs, response plans"},
+ {"id":"evolutions","modes":["grc"],"icon":"trend","fr":"Évolutions","en":"Roadmap & successors","desc_fr":"Cloud IAG, Audit Management, BIS","desc_en":"Cloud IAG, Audit Management, BIS"},
+
+ {"id":"projet","modes":["roles","securite","grc"],"icon":"flag","fr":"Projet S/4","en":"S/4 project","desc_fr":"Cadrage à hypercare, greenfield, brownfield","desc_en":"Scoping to hypercare, greenfield, brownfield"},
+ {"id":"ateliers","modes":["roles","securite","grc"],"icon":"users","fr":"Ateliers","en":"Workshops","desc_fr":"Agendas, questions, livrables, UAT","desc_en":"Agendas, questions, deliverables, UAT"},
+ {"id":"equipe","modes":["roles","securite","grc"],"icon":"team","fr":"Équipe et gouvernance","en":"Team & governance","desc_fr":"RACI, estimation, onboarding","desc_en":"RACI, estimation, onboarding"},
+ {"id":"modeles","modes":["roles","securite","grc"],"icon":"message","fr":"Modèles de réponse","en":"Reply templates","desc_fr":"Réponses de ticket prêtes à copier","desc_en":"Ready-to-copy ticket replies"}
+]
