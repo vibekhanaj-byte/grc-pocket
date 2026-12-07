@@ -12,7 +12,7 @@ export const setToast = (f: (m: string) => void) => { toastFn = f }
 export const toast = (m: string) => toastFn(m)
 
 export async function copyText(text: string, okMsg: string, failMsg: string) {
-  try { await navigator.clipboard.writeText(text); toast(okMsg + (text.length < 40 ? ': ' + text : '')) } catch {
+  try { await navigator.clipboard.writeText(text); toast(okMsg + (text.length < 40 ? ' : ' + text : '')) } catch {
     try {
       const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'
       document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove()

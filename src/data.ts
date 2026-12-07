@@ -18,11 +18,7 @@ export function fichesFor(lang: Lang): Fiche[] {
   return [...by.values()]
 }
 
-export const MODES: { id: Mode; accent: string }[] = [
-  { id: 'roles', accent: '#d6127e' },
-  { id: 'securite', accent: '#a8551b' },
-  { id: 'grc', accent: '#1b7a8c' },
-]
+export const MODES: { id: Mode }[] = [{ id: 'roles' }, { id: 'securite' }, { id: 'grc' }]
 
 export const DOMAINS: Domain[] = DATA.domaines
 export const domainsFor = (m: Mode) => DOMAINS.filter((d) => d.modes.includes(m))

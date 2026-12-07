@@ -1,76 +1,88 @@
-import { DATA, TREE_COUNT, ALL_FICHES, domainsFor, domDesc, domLabel } from '../data'
-import { dict } from '../i18n'
-import { ICONS } from '../icons'
+import { useEffect, useRef } from 'preact/hooks'
+import { DATA, domainsFor, domLabel, domDesc } from '../data'
 import { useUser } from '../store'
-import type { Fiche } from '../types'
-import { FicheItem } from './Parts'
-import { Icon } from './Icon'
-import { Illustration } from './Illustrations'
+import { TRACE, ui } from '../ui'
+import type { Fiche, Mode } from '../types'
+import { Row, domIcon } from './Parts'
+import { DomIcon, RIcon } from './Icon'
+import { openPalette } from '../lib/palette'
 
-const QUICK: [string, string, string, boolean][] = [
-  ['qa_su53', 'decode', '/tools/su53', false],
-  ['qa_trees', 'tree', '/trees', false],
-  ['qa_lists', 'checklist', '/checklists', false],
-  ['qa_codes', 'codes', '/codes', true],
-  ['qa_quiz', 'quiz', '/quiz', false],
-]
+function Trace({ mode }: { mode: Mode }) {
+  const body = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = body.current; if (!el) return
+    el.textContent = ''
+    const T = TRACE[mode]; let i = 0; const clock = new Date()
+    const add = () => {
+      const [o, f, rc] = T[i % T.length]; i++
+      clock.setSeconds(clock.getSeconds() + 1 + (i % 3))
+      const r = document.createElement('div'); r.className = 'trow'
+      const t = document.createElement('span'); t.className = 't'; t.textContent = clock.toTimeString().slice(0, 8)
+      const ob = document.createElement('span'); ob.className = 'o'; ob.append(o + ' ')
+      const em = document.createElement('em'); em.textContent = f; ob.append(em)
+      const c = document.createElement('span'); c.className = 'rc rc' + rc; c.textContent = 'RC ' + rc
+      r.append(t, ob, c); el.prepend(r)
+      while (el.children.length > 7) el.lastElementChild!.remove()
+    }
+    for (let k = 0; k < 6; k++) add()
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(add, 1800)
+    return () => clearInterval(id)
+  }, [mode])
+  return <div class="tbody" ref={body} />
+}
 
 export function Home({ fiches, byId }: { fiches: Fiche[]; byId: Map<string, Fiche> }) {
-  const u = useUser(), L = u.settings.lang, t = dict(L), mode = u.settings.mode
+  const u = useUser(), L = u.settings.lang, s = ui(L), mode = u.settings.mode, M = s.modes[mode]
   const inMode = fiches.filter((f) => f.modes.includes(mode))
-  const pins = u.fav.map((id) => byId.get(id)).filter(Boolean).slice(0, 5) as Fiche[]
-  const recent = u.history.map((id) => byId.get(id)).filter(Boolean).slice(0, 5) as Fiche[]
-  const triage = (t as any)['triage_' + mode] as string[]
-  const stats: [number, string][] = [[inMode.length, t.st_cards], [DATA.tcodes.filter((x) => x.modes.includes(mode)).length, t.st_codes], [DATA.objets.length, t.st_objects]]
-  if (TREE_COUNT) stats.push([TREE_COUNT, t.st_trees])
-  void ALL_FICHES
+  const recent = u.history.map((id) => byId.get(id)).filter(Boolean).slice(0, 4) as Fiche[]
+  const codesN = DATA.tcodes.filter((x) => x.modes.includes(mode)).length
+  const doms = domainsFor(mode).map((d) => ({ d, list: inMode.filter((f) => f.domaine === d.id).sort((a, b) => a.titre.localeCompare(b.titre, L)) }))
+  // domaines avec le plus de fiches d'abord : la première carte (mise en avant) est la plus utile
+  doms.sort((a, b) => b.list.length - a.list.length)
   return (
     <>
       <section class="hero">
-        <Illustration mode={mode} />
-        <div class="hero-txt">
-          <h1>{(t as any)['modeLong_' + mode]}</h1>
-          <p>{(t as any)['hero_' + mode]}</p>
+        <div>
+          <h1>{M.n}</h1>
+          <p class="lede">{M.lede}</p>
+          <button class="big" onClick={openPalette}><RIcon n="search" /><span>{s.heroSearch}</span><kbd>Ctrl K</kbd></button>
+          <div class="stats">
+            <div>{inMode.length}<small>{s.stCards}<span class="hide-sm">{s.stCardsMore}</span></small></div>
+            <div>{codesN}<small>{s.stCodes}</small></div>
+            <div>{u.fav.length}<small>{s.stPins}</small></div>
+          </div>
+        </div>
+        <div class="trace" role="img" aria-label={s.traceAria}>
+          <div class="thead"><span><b>STAUTHTRACE</b> · TEST_USER01</span><span class="live"><i></i>{s.traceLive}</span></div>
+          <Trace mode={mode} />
+          <div class="tfoot"><span><span class="rc rc0">RC 0</span>{s.rc0}</span><span><span class="rc rc4">RC 4</span>{s.rc4}</span><span><span class="rc rc12">RC 12</span>{s.rc12}</span></div>
         </div>
       </section>
 
-      <div class="quick">
-        {QUICK.map(([k, ic, href, live]) => (
-          <a key={k} class={'qa' + (live ? '' : ' soon')} href={'#' + href}>
-            <span class="qi"><Icon d={ICONS[ic]} /></span>
-            <b>{(t as any)[k]}</b>
-            {!live && <small>{t.soon}</small>}
-          </a>
-        ))}
-      </div>
-
-      <div class="stats">{stats.map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}</div>
-
-      <section class="tri" aria-labelledby="tri-t">
-        <h2 id="tri-t">{(t as any)['triageTitle_' + mode]}</h2>
-        <ol>{triage.map((x, i) => <li key={i} dangerouslySetInnerHTML={{ __html: x }} />)}</ol>
+      <section class="sec">
+        <h2>{s.triage}</h2><p>{s.triageSub}</p>
+        <div class="steps">{M.tri.map((t, i) => <div class="step" key={i} dangerouslySetInnerHTML={{ __html: t }} />)}</div>
       </section>
 
-      <h2>{t.areas}</h2>
-      <div class="legend">
-        {domainsFor(mode).map((d) => {
-          const cards = inMode.filter((f) => f.domaine === d.id).sort((a, b) => a.titre.localeCompare(b.titre, L))
-          return (
-            <div class="cat" key={d.id}>
-              <a class="cat-h" href={'#/lib/' + d.id}>
-                <span class="ci"><Icon d={ICONS[d.icon]} /></span>
-                <span class="cn"><b>{domLabel(d.id, L)}</b><small>{domDesc(d.id, L)}</small></span>
+      <section class="sec">
+        <h2>{s.domains}</h2><p>{s.domSub}</p>
+        <div class="doms">
+          {doms.map(({ d, list }) => (
+            <div class="dom" key={d.id}>
+              <a class="dh" href={'#/lib/' + d.id}>
+                <DomIcon name={domIcon(d.id)} />
+                <span><b>{domLabel(d.id, L)}</b><small>{domDesc(d.id, L)} · {s.nCards(list.length)}</small></span>
               </a>
-              {cards.length >= 3 ? <span class="count">{t.cardsN(cards.length)}</span> : <span class="count muted">{t.comingSoon}{cards.length ? ' · ' + t.cardsN(cards.length) : ''}</span>}
-              {cards.length > 0 && <ul class="cat-links">{cards.slice(0, 3).map((f) => <li key={f.id}><a href={'#/f/' + f.id}>{f.titre}</a></li>)}</ul>}
+              {list.length > 0 ? <ul class="dl">{list.slice(0, 3).map((f) => <li key={f.id}><a href={'#/f/' + f.id}>{f.titre}</a></li>)}</ul> : <p class="soon">{s.soon}</p>}
+              {list.length > 3 && <a class="more" href={'#/lib/' + d.id}>{s.seeAll(list.length)}</a>}
             </div>
-          )
-        })}
-      </div>
+          ))}
+        </div>
+      </section>
 
-      {pins.length > 0 && <><h2>{t.pinned}</h2><div class="list">{pins.map((f) => <FicheItem key={f.id} f={f} />)}</div></>}
-      {recent.length > 0 && <><h2>{t.recent}</h2><div class="list">{recent.map((f) => <FicheItem key={f.id} f={f} />)}</div></>}
-      <p class="small foot">{t.disclaimer}</p>
+      {recent.length > 0 && <section class="sec"><h2>{s.recent}</h2><div class="rowlist">{recent.map((f) => <Row key={f.id} f={f} />)}</div></section>}
+      <p class="small foot">{s.disclaimer}</p>
     </>
   )
 }

@@ -1,96 +1,75 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { domLabel } from '../data'
-import { dict } from '../i18n'
-import { ICONS } from '../icons'
 import { update, useUser } from '../store'
 import type { Fiche } from '../types'
-import { copyText, go } from '../lib/util'
-import { FicheItem, VerifyBadge, LevelPill, Code } from './Parts'
-import { Icon } from './Icon'
+import { copyText, go, toast } from '../lib/util'
+import { ui } from '../ui'
+import { Code, usefulCodes, VerifyPill } from './Parts'
+import { RIcon } from './Icon'
 
 export function FicheView({ id, byId }: { id?: string; byId: Map<string, Fiche> }) {
-  const u = useUser(), L = u.settings.lang, t = dict(L)
+  const u = useUser(), L = u.settings.lang, s = ui(L)
   const f = id ? byId.get(id) : undefined
   const body = useRef<HTMLDivElement>(null)
   const [sure, setSure] = useState(false)
-  const [active, setActive] = useState('')
   useEffect(() => { if (f) update((d) => { d.history = [f.id, ...d.history.filter((x) => x !== f.id)].slice(0, 20) }) }, [f?.id])
   useEffect(() => {
-    const el = body.current; if (!el) return
-    el.querySelectorAll<HTMLButtonElement>('[data-copy-tpl]').forEach((b) => (b.textContent = t.copy))
-    el.querySelectorAll<SVGElement>('svg[data-i]').forEach((s) => { s.innerHTML = `<path d="${ICONS[s.dataset.i === 's4' ? 'swap' : s.dataset.i!] ?? ''}"/>` })
-    const hs = [...el.querySelectorAll<HTMLElement>('h2[id]')]
-    if (!hs.length || !('IntersectionObserver' in window)) return
-    const io = new IntersectionObserver((es) => { const v = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]; if (v) setActive(v.target.id) }, { rootMargin: '-120px 0px -65% 0px' })
-    hs.forEach((h) => io.observe(h)); return () => io.disconnect()
+    body.current?.querySelectorAll<HTMLButtonElement>('[data-copy-tpl]').forEach((b) => (b.textContent = s.copyEtc === 'Copié' ? 'Copier' : 'Copy'))
   }, [f?.id, L])
-  if (!f) return <><button class="back" onClick={() => go('/lib')}>{t.back}</button><p>{t.nothing}</p></>
+  if (!f) return <><a class="crumb" href="#/lib">‹ {s.back}</a><p>{s.notFound}</p></>
 
   const pinned = u.fav.includes(f.id)
+  const copy = (t: string) => copyText(t, s.copyEtc, s.copyBlocked)
   const onBody = (e: MouseEvent) => {
     const el = e.target as HTMLElement
     const cb = el.closest('[data-copy-tpl]')
-    if (cb) { copyText(cb.previousElementSibling!.textContent ?? '', t.copied, t.copyBlocked); return }
+    if (cb) { copy(cb.previousElementSibling!.textContent ?? ''); return }
     const c = el.closest('code')
-    if (c && !c.hasAttribute('data-nocopy')) copyText(c.textContent ?? '', t.copied, t.copyBlocked)
+    if (c) copy(c.textContent ?? '')
   }
   const related = f.liens_internes.map((x) => byId.get(x)).filter(Boolean) as Fiche[]
-  const sib = f.own ? [] : [...byId.values()].filter((x) => x.domaine === f.domaine && !x.own && x.modes.some((m) => f.modes.includes(m))).sort((a, b) => a.titre.localeCompare(b.titre, L))
-  const at = sib.findIndex((x) => x.id === f.id)
-  const prev = at > 0 ? sib[at - 1] : undefined, next = at >= 0 && at < sib.length - 1 ? sib[at + 1] : undefined
-  const secs = f.sections ?? []
-  const copyAll = () => copyText(f.own ? f.raw! : body.current?.innerText ?? f.text, t.copied, t.copyBlocked)
-  const toSec = (sid: string) => { document.getElementById(sid)?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); setActive(sid) }
-  const codes = [...f.tcodes, ...f.objets, ...f.tables]
-  const index = secs.length >= 3 && (
-    <>{secs.map((s) => <button key={s.id} class={'sec' + (active === s.id ? ' on' : '')} onClick={() => toSec(s.id)}>{s.title}</button>)}</>
-  )
+  const sib = f.own ? [] : [...byId.values()].filter((x) => x.domaine === f.domaine && !x.own && x.id !== f.id && x.modes.some((m) => f.modes.includes(m))).sort((a, b) => a.titre.localeCompare(b.titre, L))
+  const all = f.own ? [] : [...byId.values()].filter((x) => x.domaine === f.domaine && !x.own && x.modes.some((m) => f.modes.includes(m))).sort((a, b) => a.titre.localeCompare(b.titre, L))
+  const at = all.findIndex((x) => x.id === f.id)
+  const prev = at > 0 ? all[at - 1] : undefined, next = at >= 0 && at < all.length - 1 ? all[at + 1] : undefined
+  const codes = usefulCodes(f).slice(0, 12)
+  const copyAll = () => copy(f.own ? f.raw! : body.current?.innerText ?? f.text)
+  const togglePin = () => { update((d) => { d.fav = pinned ? d.fav.filter((x) => x !== f.id) : [f.id, ...d.fav] }); toast(pinned ? s.pinOff : s.pinOn) }
   return (
-    <div class="fgrid">
+    <div class="entry">
       <article>
-        <button class="back" onClick={() => (history.length > 1 ? history.back() : go('/lib'))}>{t.back}</button>
-        <div class="meta big">
-          <em>{f.own ? t.myEntry : domLabel(f.domaine, L)}</em>
-          {!f.own && <LevelPill n={f.niveau} />}
-          {f.verify && <VerifyBadge />}
+        <div class="crumb" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">{f.own ? <a href="#/mine">{s.nav.mine}</a> : <a href={'#/lib/' + f.domaine}>{domLabel(f.domaine, L)}</a>}{f.verify && <VerifyPill />}</div>
+        <div class="ph" style="margin-bottom:0"><h1>{f.titre}</h1>{f.resume && <p>{f.resume}</p>}</div>
+        {codes.length > 0 && <div class="codes">{codes.map((c) => <Code key={c} c={c} />)}</div>}
+        <div class="acts" style="margin-bottom:18px">
+          <button class={'btn' + (pinned ? ' on' : '')} aria-pressed={pinned} onClick={togglePin}><RIcon n="pin" />{pinned ? s.pinned : s.pin}</button>
+          <button class="btn" onClick={copyAll}><RIcon n="copy" />{s.copyText}</button>
+                    {f.own && <button class="btn danger" onClick={() => { if (sure) { update((d) => { d.mine = d.mine.filter((m) => m.id !== f.id) }); go('/mine') } else setSure(true) }}>{sure ? s.delSure : s.del}</button>}
         </div>
-        <h1>{f.titre}</h1>
-        {f.resume && <p class="lede">{f.resume}</p>}
-        {codes.length > 0 && (
-          <div class="codebar"><span>{t.codesInCard}</span><div class="codes">{codes.map((c) => <Code key={c} c={c} />)}</div></div>
-        )}
-        {index && <nav class="secbar" aria-label={t.onThisPage}>{index}</nav>}
-        <div class="acts">
-          <button class={'btn' + (pinned ? ' pri' : '')} aria-pressed={pinned} onClick={() => update((d) => { d.fav = pinned ? d.fav.filter((x) => x !== f.id) : [f.id, ...d.fav] })}>{pinned ? t.pinnedBtn : t.pin}</button>
-          <button class="btn" onClick={copyAll}>{t.copySteps}</button>
-          {f.own && <button class="btn" onClick={() => { if (sure) { update((d) => { d.mine = d.mine.filter((m) => m.id !== f.id) }); go('/mine') } else setSure(true) }}>{sure ? t.tapAgain : t.delete}</button>}
-        </div>
-        {f.verify && <div class="callout pitfall plain"><div class="ch"><Icon d={ICONS.pitfall} size={18} />{t.tobeverified}</div><p>{t.verifyHelp}</p></div>}
-        {f.own ? <div class="doc"><div class="tplw"><div class="tpl">{f.raw}</div></div></div>
+                {f.own ? <div class="doc"><div class="tpl">{f.raw}</div></div>
           : <div class="doc" ref={body} onClick={onBody} dangerouslySetInnerHTML={{ __html: f.html }} />}
         {(prev || next) && (
           <div class="pn">
-            {prev ? <a href={'#/f/' + prev.id}><small>‹ {t.prev}</small><b>{prev.titre}</b></a> : <span />}
-            {next ? <a class="r" href={'#/f/' + next.id}><small>{t.next} ›</small><b>{next.titre}</b></a> : <span />}
+            {prev ? <a href={'#/f/' + prev.id}><small>‹ {s.prev}</small><b>{prev.titre}</b></a> : <span />}
+            {next ? <a class="r" href={'#/f/' + next.id}><small>{s.next} ›</small><b>{next.titre}</b></a> : <span />}
           </div>
         )}
-        {u.settings.notesOn && (
-          <>
-            <label for="nt">{t.myNote}</label>
-            <textarea id="nt" placeholder={t.notePh} value={u.notes[f.id] ?? ''} onInput={(e) => { const v = (e.target as HTMLTextAreaElement).value; update((d) => { if (v.trim()) d.notes[f.id] = v; else delete d.notes[f.id] }) }} />
-            <p class="small">{t.noteSaved}</p>
-          </>
-        )}
-        {f.sources.length > 0 && <><h2>{t.sources}</h2><ul class="src">{f.sources.map((s) => <li key={s}><a href={s} target="_blank" rel="noopener noreferrer">{s.replace(/^https?:\/\//, '')}</a></li>)}</ul></>}
+        {f.sources.length > 0 && <section class="sec"><h2>{s.sources}</h2><ul class="src">{f.sources.map((x) => <li key={x}><a href={x} target="_blank" rel="noopener noreferrer">{x.replace(/^https?:\/\//, '')}</a></li>)}</ul></section>}
         <p class="small foot">
-          {f.releases.length > 0 && <>{t.releases} : {f.releases.join(', ')} · </>}
-          {f.last_reviewed && <>{t.reviewed} {f.last_reviewed} · </>}
-          {t.disclaimer}
+          {f.releases.length > 0 && <>{f.releases.join(', ')} · </>}
+          {f.last_reviewed && <>{f.last_reviewed} · </>}
+          {s.disclaimer}
         </p>
       </article>
       <aside class="rail">
-        {secs.length >= 3 && <div class="rail-box"><h3>{t.onThisPage}</h3><nav class="sidx">{index}</nav></div>}
-        {related.length > 0 && <div class="rail-box"><h3>{t.related}</h3><div class="list">{related.map((r) => <FicheItem key={r.id} f={r} />)}</div></div>}
+        {u.settings.notesOn && (
+          <div class="card"><h3>{s.myNote}</h3>
+            <textarea id="nt" aria-label={s.myNote} placeholder={s.notePh} value={u.notes[f.id] ?? ''} onInput={(e) => { const v = (e.target as HTMLTextAreaElement).value; update((d) => { if (v.trim()) d.notes[f.id] = v; else delete d.notes[f.id] }) }} />
+            <p class="small">{s.noteSaved}</p>
+          </div>
+        )}
+        {related.length > 0 && <div class="card"><h3>{s.related}</h3><ul class="dl">{related.map((r) => <li key={r.id}><a href={'#/f/' + r.id}>{r.titre}</a></li>)}</ul></div>}
+        {sib.length > 0 && <div class="card"><h3>{s.sameDomain}</h3><ul class="dl">{sib.slice(0, 5).map((r) => <li key={r.id}><a href={'#/f/' + r.id}>{r.titre}</a></li>)}</ul></div>}
       </aside>
     </div>
   )

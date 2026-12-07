@@ -1,43 +1,45 @@
 import type { Fiche } from '../types'
-import { dict } from '../i18n'
-import { domLabel } from '../data'
+import { domLabel, DOMAINS } from '../data'
+import { ICONS } from '../icons'
 import { highlight } from '../lib/highlight'
 import { useUser } from '../store'
 import { copyText } from '../lib/util'
+import { ui } from '../ui'
+import { DomIcon } from './Icon'
 
-export function VerifyBadge() {
-  const t = dict(useUser().settings.lang)
-  return <span class="pill verify" title={t.verifyHelp}>{t.tobeverified}</span>
+/** Codes worth showing as chips: no wildcard, no single character. */
+export const usefulCodes = (f: Fiche) => [...new Set([...f.tcodes, ...f.objets, ...f.tables])].filter((c) => c !== '*' && c.length > 1 && !c.includes('*'))
+export const domIcon = (id: string) => DOMAINS.find((d) => d.id === id)?.icon ?? 'book'
+void ICONS
+
+export function VerifyPill() {
+  const s = ui(useUser().settings.lang)
+  return <span class="pill" title={s.verifyHelp}>{s.toVerify}</span>
 }
-export function LevelPill({ n }: { n: string }) {
-  const t = dict(useUser().settings.lang)
-  return <span class={'pill lvl ' + n}>{(t as any)['level_' + n]}</span>
+
+/** Tap-to-copy code chip. */
+export function Code({ c }: { c: string }) {
+  const L = useUser().settings.lang, s = ui(L)
+  const act = () => copyText(c, s.copyEtc, s.copyBlocked)
+  return <code onClick={act} role="button" tabIndex={0} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), act())}>{c}</code>
 }
 
-/** Inserts <wbr> after "/" and "_" so long codes wrap only there. */
-export const wrapCode = (c: string) => c.split(/(?<=[/_])/).flatMap((p, i) => (i ? [<wbr key={i} />, p] : [p]))
-
-export function FicheItem({ f, terms = [], extra }: { f: Fiche; terms?: string[]; extra?: string }) {
-  const L = useUser().settings.lang
-  const chips = [...f.tcodes, ...f.objets].slice(0, 3)
+/** Library / list row: domain icon, title, summary, category + up to 3 code chips. */
+export function Row({ f, terms = [] }: { f: Fiche; terms?: string[] }) {
+  const L = useUser().settings.lang, s = ui(L)
+  const chips = usefulCodes(f).slice(0, 3)
   return (
-    <a class="it" href={'#/f/' + f.id}>
-      <div class="meta">
-        <em>{f.own ? dict(L).myEntry : domLabel(f.domaine, L)}</em>
-        {!f.own && <LevelPill n={f.niveau} />}
-        {f.verify && <VerifyBadge />}
+    <a class="row" href={'#/f/' + f.id}>
+      <DomIcon name={f.own ? 'note' : domIcon(f.domaine)} />
+      <div>
+        <b>{highlight(f.titre, terms)}</b>
+        {f.resume && <p>{f.resume}</p>}
+        <div class="meta">
+          <span class="cat">{f.own ? s.nav.mine : domLabel(f.domaine, L)}</span>
+          {chips.map((c) => <code key={c} data-nocopy>{c}</code>)}
+          {f.verify && <VerifyPill />}
+        </div>
       </div>
-      <b>{highlight(f.titre, terms)}</b>
-      <span class="sum">{highlight(f.resume, terms)}</span>
-      {extra && <small class="snip">{highlight(extra, terms)}</small>}
-      {chips.length > 0 && <div class="mini">{chips.map((c) => <i key={c}>{wrapCode(c)}</i>)}</div>}
     </a>
   )
-}
-
-/** Tap-to-copy code. */
-export function Code({ c }: { c: string }) {
-  const t = dict(useUser().settings.lang)
-  const act = () => copyText(c, t.copied, t.copyBlocked)
-  return <code onClick={act} role="button" tabIndex={0} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), act())}>{wrapCode(c)}</code>
 }

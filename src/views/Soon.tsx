@@ -1,8 +1,8 @@
-import { dict } from '../i18n'
+import { ui } from '../ui'
 import { useUser } from '../store'
 import { Empty } from './Empty'
 
 export function Soon({ title }: { title: string }) {
-  const t = dict(useUser().settings.lang)
-  return <><h1>{title}</h1><Empty title={t.soonTitle} hint={t.soonHint}><a class="btn pri" href="#/lib">{t.goLibrary}</a></Empty></>
+  const s = ui(useUser().settings.lang)
+  return <><div class="ph"><h1>{title}</h1></div><Empty title={s.soonT} hint={s.soonHint}><a class="btn on" href="#/lib">{s.library}</a></Empty></>
 }

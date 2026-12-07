@@ -10,7 +10,7 @@ export function SettingsView() {
   const [sure, setSure] = useState(false)
   return (
     <>
-      <h1>{t.settings}</h1>
+      <div class="ph"><h1>{t.settings}</h1></div>
       <div class="doc">
         <label for="lg">{t.language}</label>
         <select id="lg" class="in" value={s.lang} onChange={(e) => update((d) => { d.settings.lang = (e.target as HTMLSelectElement).value as any })}>
@@ -25,7 +25,7 @@ export function SettingsView() {
         <h3>{t.personalNotes}</h3>
         <label class="check"><input type="checkbox" checked={s.notesOn} onChange={(e) => update((d) => { d.settings.notesOn = (e.target as HTMLInputElement).checked })} /> {t.notesOnLabel}</label>
       </div>
-      <h2>{t.backup}</h2>
+      <section class="sec"><h2>{t.backup}</h2>
       <p class="small">{t.backupHelp}</p>
       <div class="acts">
         <button class="btn" onClick={() => download('grc-pocket-backup.json', exportJson())}>{t.exportBtn}</button>
@@ -36,7 +36,7 @@ export function SettingsView() {
         }} />
       </div>
       <div class="acts"><button class="btn danger" onClick={async () => { if (sure) { await wipeAll(); setSure(false); toast(t.wiped) } else setSure(true) }}>{sure ? t.wipeAsk : t.wipe}</button></div>
-      <p class="small foot">{t.about}: GRC Pocket · {t.version} {BUILT}<br />{t.disclaimer}</p>
+      </section><p class="small foot">{t.about}: GRC Pocket · {t.version} {BUILT}<br />{t.disclaimer}</p>
     </>
   )
 }
