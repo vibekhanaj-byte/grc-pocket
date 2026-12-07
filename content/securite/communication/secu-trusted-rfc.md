@@ -26,7 +26,7 @@ Quand une interface « sans mot de passe » existe entre deux systèmes et que v
 
 ## Diagnostic rapide
 
-- Une relation de confiance est déclarée dans le système appelé, dit « trusting », avec `SMT1` ; le système appelant est le « trusted » (aide SAP). Les entrées sont stockées dans la table `RFCSYSACL` (d’après des résultats de recherche). Une destination doit exister pour ce système.
+- Une relation de confiance est déclarée dans le système appelé, dit « trusting », avec `SMT1` ; le système appelant est le « trusted » (aide SAP). Les entrées sont stockées dans la table `RFCSYSACL` (d’après des résultats de recherche). Le système appelant utilise une destination `SM59` vers le système appelé.
 - L’objet `S_RFCACL` décide quels systèmes, clients et utilisateurs sont acceptés ; un `*` dans ces champs élargit fortement la confiance.
 - Le risque : compromettre un système de confiance donne accès à tous ceux qui lui font confiance.
 - L’aide SAP signale la fonction `AUTHORITY_CHECK_TRUSTED_SYSTEM` pour contrôler à l’avance les droits des utilisateurs connectés.

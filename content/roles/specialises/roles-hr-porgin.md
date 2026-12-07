@@ -35,7 +35,7 @@ Pour construire ou revoir un rôle RH qui limite l’accès aux données personn
 1. Recueillez auprès des RH les infotypes à ouvrir, avec le niveau lecture ou écriture.
 2. Partez de la transaction du rôle (par exemple `PA30`) et des propositions `SU24`.
 3. Renseignez `P_ORGIN` infotype par infotype, sans `*` : `INFTY`, `SUBTY` et `AUTHC` (niveau d’accès) définissent ce qui est lisible ou modifiable.
-4. Limitez le périmètre avec `PERSA`, `PERSG`, `PERSK` ou `VDSK1` selon le besoin.
+4. Limitez le périmètre avec `PERSA`, `PERSG`, `PERSK` ou `VDSK1` (groupe de personnel, unité organisationnelle) selon le besoin.
 5. Vérifiez l’état des interrupteurs dans `OOAC`.
 6. Testez avec un utilisateur de test sur des données fictives.
 7. Faites valider par les RH et archivez la conception.

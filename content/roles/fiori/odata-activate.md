@@ -36,7 +36,7 @@ last_reviewed: '2026-12-07'
 1.  `/IWFND/MAINT_SERVICE` → **Add Service** → system alias (LOCAL for embedded) → search the technical service name from the apps library → Add selected.
 2.  Package: `$TMP` for local test, a transportable package for real use.
 3.  Check the **ICF node** is active (green) in the service list or `SICF`.
-4.  Assign the service in the role: on the front-end/hub, PFCG role menu → Authorization Default **TADIR Service**, object type **IWSG** (name `<technical name>_<four-digit version>`), or add the catalog, which brings the start authorizations automatically; the alternative `S_SERVICE = *` is possible but broad. (IWSV on the back end: not confirmed in the sources read.)
+4.  Assign the service in the role: on the front-end/hub, PFCG role menu → Authorization Default **TADIR Service**, object type **IWSG** (name `<technical name>_<four-digit version>`), or add the catalog, which brings the start authorizations automatically; the alternative `S_SERVICE = *` is possible but broad. Then generate the role. (IWSV on the back end: not confirmed in the sources read.)
 
 > [!TIP]
 > Usually Basis/Fiori admins activate services; the security referee verifies authorizations and roles.

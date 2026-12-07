@@ -27,7 +27,7 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | Authentification | 1 | 1 | 0 | 0 | 1 | partiel |
 | Utilisateurs critiques | 4 | 4 | 0 | 1 | 3 | ok |
 | Durcissement | 2 | 1 | 0 | 1 | 1 | partiel |
-| Communication | 5 | 5 | 2 | 1 | 2 | ok |
+| Communication | 5 | 5 | 0 | 3 | 2 | ok |
 | Journalisation | 3 | 2 | 0 | 1 | 2 | à réécrire |
 | Correctifs | 1 | 1 | 0 | 1 | 0 | partiel |
 | Sécurité du code | 2 | 2 | 0 | 1 | 1 | partiel |
@@ -46,8 +46,8 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | Dépannage | 1 | 0 | 0 | 0 | 1 | partiel |
 | Architecture GRC | 4 | 0 | 0 | 1 | 3 | à réécrire |
 | Access Control | 6 | 0 | 0 | 1 | 5 | à réécrire |
-| Process Control | 2 | 2 | 1 | 1 | 0 | partiel |
-| Risk Management | 2 | 2 | 1 | 0 | 1 | partiel |
+| Process Control | 2 | 2 | 0 | 2 | 0 | partiel |
+| Risk Management | 2 | 2 | 0 | 1 | 1 | partiel |
 | Évolutions | 2 | 2 | 0 | 1 | 1 | partiel |
 | Projet S/4 | 1 | 1 | 0 | 0 | 1 | partiel |
 | Ateliers | 4 | 0 | 0 | 0 | 4 | à réécrire |
@@ -67,6 +67,6 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 | équivalences ECC → S/4 | ≥ 100 | 18 |
 | risques SoD génériques | ≥ 60 | 0 |
 
-**Total** : 102 fiches (41 au format complet). Confiance : 4 vérifiées (page lue), 19 confirmées par recherche, 79 à vérifier.
+**Total** : 102 fiches (41 au format complet). Confiance : 0 vérifiées (page lue), 23 confirmées par recherche, 79 à vérifier.
 
 Règle : aucune entrée sans certitude ; sans source lue ou confirmée, `confiance: a-verifier`.

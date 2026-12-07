@@ -17,7 +17,7 @@ describe('prototype migration loses nothing', () => {
     expect(fiches.length).toBeGreaterThanOrEqual(E.length)
   })
   // Codes deliberately removed or corrected after web verification (see the card's sources / « À confirmer » comment).
-  const CORRECTED = new Set(['rfc-auth:RSUSR_S_RFC', 'eam:SAP_GRAC_SPM_FFID', 'spaces:SPACES', 'spaces:SPACES_ENABLE_USER', 'tile-missing:/UI2/FLPD_CUST', 'tile-missing:/UI2/FLPAM'])
+  const CORRECTED = new Set<string>([])
   it('every code written in the prototype bodies survives in the migrated body', () => {
     for (const e of E) {
       const f = fiches.find((x) => x.id === e.id)!
