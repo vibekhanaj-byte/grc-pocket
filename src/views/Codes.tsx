@@ -25,11 +25,11 @@ export function Codes() {
       <p class="lede">{t.tapCopy}</p>
       <div class="chips" role="tablist">{tabs.map((x) => <button key={x} class="chip" role="tab" aria-selected={tab === x} aria-pressed={tab === x} onClick={() => setTab(x)}>{t[x]}</button>)}</div>
       <input class="in" type="search" placeholder={t.filterList} aria-label={t.filterList} value={f} onInput={(e) => setF((e.target as HTMLInputElement).value)} />
-      <table class="tc"><tbody>
+      <div class="crows">
         {rows.map(([c, d, g, v]) => (
-          <tr key={c + g}><td>{tab === 'actvt' ? <b>{c}</b> : <Code c={c} />}</td><td>{d}{g && <small>{g}</small>}{v && <> <VerifyBadge /></>}</td></tr>
+          <div class="crow" key={c + g}><div class="cc">{tab === 'actvt' ? <b>{c}</b> : <Code c={c} />}</div><div class="cd">{d}{g && <small>{g}</small>}{v && <> <VerifyBadge /></>}</div></div>
         ))}
-      </tbody></table>
+      </div>
       {!rows.length && <p class="small">{t.nothing}</p>}
     </>
   )
