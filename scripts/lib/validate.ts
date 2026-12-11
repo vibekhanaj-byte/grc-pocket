@@ -136,7 +136,10 @@ export function validateAll(root: string) {
   }
   if ((data.quiz as any[]).length < 25) errors.push('moins de 25 questions de quiz')
   for (const l of data.lexique as any[]) { if (!l.t || !l.d) errors.push('lexique: entrée incomplète ' + JSON.stringify(l)); refs('lexique', l.t, l.f ? [l.f] : []) }
-  for (const e of data.equivalences as any[]) if (!e.old || !e.new || !e.note_fr) errors.push('équivalence incomplète ' + JSON.stringify(e))
+  for (const e of data.equivalences as any[]) {
+    if (!e.old || !e.new || !e.note_fr) errors.push('équivalence incomplète ' + JSON.stringify(e))
+    else if (!e.verify && !/^Simplification List S\/4HANA 20\d\d, élément \d+(\.\d+)+/.test(e.source ?? '')) errors.push(`équivalence ${e.old}: source « Simplification List S/4HANA <année>, élément <n°> » ou verify: true requis`)
+  }
   for (const t of data.tcodes) if (!t.code || !t.desc) errors.push('tcodes.json: entrée incomplète ' + JSON.stringify(t))
   const dup = (arr: string[], what: string) => { const s = new Set<string>(); for (const a of arr) { if (s.has(a)) errors.push(`${what} dupliqué « ${a} »`); s.add(a) } }
   dup(data.tcodes.map((x: any) => x.code), 't-code'); dup(data.objets.map((x: any) => x.name), 'objet'); dup(data.tables.map((x: any) => x.name), 'table')

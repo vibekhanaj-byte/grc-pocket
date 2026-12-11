@@ -1,6 +1,6 @@
 # COVERAGE
 
-_Généré par `npm run coverage` le 2026-12-10. « Format 6 sections » = fiche rédigée au format complet (≥5 étapes, ≥3 pièges, vérification, ≥2 liens)._
+_Généré par `npm run coverage` le 2026-12-11. « Format 6 sections » = fiche rédigée au format complet (≥5 étapes, ≥3 pièges, vérification, ≥2 liens)._
 
 ## Mode 1 — Rôles & autorisations
 
@@ -65,7 +65,7 @@ Pas de cible chiffrée : chaque t-code, objet, table ou paramètre cité dans un
 | tables | 36 | 22 | 0 |
 | paramètres de profil | 17 | 17 | 0 |
 | ACTVT | 15 | | |
-| équivalences ECC → S/4 | 21 | | |
+| équivalences ECC → S/4 | 40 | | |
 
 **Total** : 102 fiches (92 au format complet). Confiance : 0 vérifiées (page lue), 85 confirmées par recherche, 17 à vérifier.
 

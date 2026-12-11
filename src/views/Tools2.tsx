@@ -14,14 +14,14 @@ export function Equiv() {
   const rows = EQUIV.filter((e) => !f || fold(e.old + ' ' + e.new + ' ' + e.note_fr).includes(f))
   return (
     <>
-      <div class="ph"><h1>Équivalences ECC → S/4HANA</h1><p>Retrouvez le remplaçant d’un ancien code. {EQUIV.length} équivalences, toutes à confirmer sur la liste de simplification de votre release.</p></div>
+      <div class="ph"><h1>Équivalences ECC → S/4HANA</h1><p>Retrouvez le remplaçant d’un ancien code. {EQUIV.length} équivalences, issues de la Simplification List S/4HANA 2025 (l’élément est cité sur chaque ligne) ; à confirmer sur la liste de votre release.</p></div>
       <div class="filter"><input class="in" type="search" placeholder="Ancien ou nouveau code : XD01, BP, KONV…" aria-label="Filtrer les équivalences" value={q} onInput={(e) => setQ((e.target as HTMLInputElement).value)} /></div>
       <div class="ctable">
         {rows.map((e) => (
           <div class="crow eq" key={e.old + e.new + e.action}>
             <span><Code c={e.old} /> → <Code c={e.new} /></span>
             <span>{e.note_fr}</span>
-            <small>{e.type === 'table' ? 'table' : 't-code'}{e.verify ? ' · à vérifier' : ''}</small>
+            <small>{({ table: 'table', object: 'objet', concept: 'concept' } as Record<string, string>)[e.type] ?? 't-code'}{e.source ? ' · ' + e.source.replace('Simplification List S/4HANA ', 'SL ') : ''}{e.verify ? ' · à vérifier' : ''}</small>
           </div>
         ))}
         {!rows.length && <p class="pempty">Aucune équivalence pour « {q} ». La liste est volontairement courte : seules les équivalences confirmées par une source SAP y figurent.</p>}
