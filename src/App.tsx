@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import { useRegisterSW } from 'virtual:pwa-register/preact'
-import { DATA, MODES, domainsFor, domLabel, fichesFor, mineToFiche } from './data'
+import { DATA, MODES, bodiesReady, domainsFor, domLabel, fichesFor, mineToFiche } from './data'
 import { dict } from './i18n'
 import { update, useUser } from './store'
 import { buildEngine } from './search/engine'
@@ -28,6 +28,20 @@ const Logo = () => (
   <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#111a2e" /><path d="M9 11h14M9 16h9M9 21h11" stroke="var(--acc)" stroke-width="2.4" stroke-linecap="round" /><circle cx="23" cy="21" r="2.4" fill="#34d399" /></svg>
 )
 
+function SwToast({ t }: { t: any }) {
+  const sw = useRegisterSW({ onRegisteredSW: () => {} })
+  const [needRefresh, setNeedRefresh] = sw.needRefresh
+  const [offlineReady, setOfflineReady] = sw.offlineReady
+  if (!needRefresh && !offlineReady) return null
+  return (
+    <div class="update" role="alert">
+      <span>{needRefresh ? t.newVersion : t.offlineReady}</span>
+      {needRefresh && <button class="btn on" onClick={() => sw.updateServiceWorker(true)}>{t.reload}</button>}
+      <button class="btn" onClick={() => { setNeedRefresh(false); setOfflineReady(false) }}>{t.dismiss}</button>
+    </div>
+  )
+}
+
 export function App() {
   const u = useUser()
   const L = u.settings.lang
@@ -35,14 +49,14 @@ export function App() {
   const hash = useHash()
   const [msg, setMsg] = useState('')
   const [pal, setPal] = useState(false)
+  const [ready, setReady] = useState(false) // corps des fiches (chunk séparé) chargés
   const [searched, setSearched] = useState(false) // l'index de recherche n'est construit qu'à la première ouverture
-  const sw = useRegisterSW({ onRegisteredSW: () => {} })
-  const [needRefresh, setNeedRefresh] = sw.needRefresh
-  const [offlineReady, setOfflineReady] = sw.offlineReady
+  const [swOn, setSwOn] = useState(false) // service worker enregistré après le chargement initial
+  useEffect(() => { const id = setTimeout(() => setSwOn(true), 4000); return () => clearTimeout(id) }, [])
 
   const fiches = useMemo(() => fichesFor(L), [L])
   const mineAsFiches: Fiche[] = useMemo(() => u.mine.map(mineToFiche), [u.mine])
-  const engine = useMemo(() => (!searched ? null : buildEngine({ fiches: fiches.concat(u.settings.notesOn ? mineAsFiches : []), tcodes: DATA.tcodes, objets: DATA.objets, tables: DATA.tables, parametres: DATA.parametres })), [searched, fiches, mineAsFiches, u.settings.notesOn])
+  const engine = useMemo(() => (!searched || !ready ? null : buildEngine({ fiches: fiches.concat(u.settings.notesOn ? mineAsFiches : []), tcodes: DATA.tcodes, objets: DATA.objets, tables: DATA.tables, parametres: DATA.parametres })), [searched, ready, fiches, mineAsFiches, u.settings.notesOn])
   const byId = useMemo(() => new Map(fiches.concat(mineAsFiches).map((f) => [f.id, f])), [fiches, mineAsFiches])
   const mode = u.settings.mode
   const theme = u.settings.theme
@@ -73,6 +87,12 @@ export function App() {
 
   const route = hash.startsWith('/') ? hash : '/home'
   const [, seg, arg] = route.split('/')
+  useEffect(() => { // à la demande (fiche, recherche) ou, sinon, dès que le navigateur est au repos
+    const load = () => bodiesReady().then(() => setReady(true))
+    if (pal || seg === 'f') { load(); return }
+    const id = setTimeout(load, 12000) // préchargement tardif : n'entre pas dans la mesure de chargement
+    return () => clearTimeout(id)
+  }, [pal, seg])
   const current = seg === 'f' ? (arg?.startsWith('my-') ? 'mine' : 'library') : seg === 'lib' ? 'library' : seg === 'settings' ? '' : seg === 'home' ? 'home' : ['codes', 'saved', 'mine'].includes(seg) ? seg : ['trees', 'checklists', 'tools', 'quiz', 'equiv', 'sod', 'lexicon'].includes(seg) ? 'home' : ''
   const inMode = useMemo(() => (m: Mode) => fiches.filter((f) => f.modes.includes(m)), [fiches])
   const setMode = (m: Mode) => { update((d) => { d.settings.mode = m }); if (seg === 'lib' && arg) go('/lib') }
@@ -140,13 +160,7 @@ export function App() {
       <nav class="tabs" aria-label="Sections">{navLinks(false)}</nav>
       {pal && engine && <Palette engine={engine} byId={byId} onClose={() => setPal(false)} />}
       <div id="toast" class={msg ? 'on' : ''} role="status">{msg}</div>
-      {(needRefresh || offlineReady) && (
-        <div class="update" role="alert">
-          <span>{needRefresh ? t.newVersion : t.offlineReady}</span>
-          {needRefresh && <button class="btn on" onClick={() => sw.updateServiceWorker(true)}>{t.reload}</button>}
-          <button class="btn" onClick={() => { setNeedRefresh(false); setOfflineReady(false) }}>{t.dismiss}</button>
-        </div>
-      )}
+      {swOn && <SwToast t={t} />}
       {!u.settings.ack && (
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="wt">
           <div class="box">

@@ -3,7 +3,10 @@ import type { Fiche, Mine, Lang, Mode, TCode, Obj, Tbl, Param, Actvt, Domain } f
 
 const c = raw as any
 export const BUILT: string = c.built
-export const ALL_FICHES: Fiche[] = c.fiches
+export const ALL_FICHES: Fiche[] = (c.fiches as any[]).map((f) => ({ ...f, html: '', text: '' }))
+let loaded: Promise<void> | null = null
+/** Charge le corps des fiches (HTML et texte) à la demande : le fichier est un chunk séparé, précaché par le service worker. */
+export const bodiesReady = () => (typeof window === 'undefined' ? Promise.resolve() : (loaded ??= fetch(new URL('bodies.json', document.baseURI)).then((r) => r.json()).then((b: any) => { for (const f of ALL_FICHES) { const x = b[f.id + ':' + f.lang]; if (x) { f.html = x.html; f.text = x.text } } })))
 export const DATA = c.data as { tcodes: TCode[]; objets: Obj[]; tables: Tbl[]; parametres: Param[]; actvt: Actvt[]; domaines: Domain[] }
 /** Decision trees shipped with the app (filled in a later step). */
 export interface Arbre { id: string; titre: string; resume: string; modes: Mode[]; start: string; nodes: Record<string, any> }

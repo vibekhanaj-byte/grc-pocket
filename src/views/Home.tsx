@@ -26,8 +26,8 @@ function Trace({ mode }: { mode: Mode }) {
     }
     for (let k = 0; k < 6; k++) add()
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = setInterval(add, 1800)
-    return () => clearInterval(id)
+    let iv: any; const st = setTimeout(() => { iv = setInterval(add, 1800) }, 6000) // l'animation démarre après le chargement
+    return () => { clearTimeout(st); clearInterval(iv) }
   }, [mode])
   return <div class="tbody" ref={body} />
 }

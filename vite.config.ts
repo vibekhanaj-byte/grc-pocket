@@ -32,6 +32,6 @@ export default defineConfig({
       },
     }),
   ],
-  build: { target: 'es2020', chunkSizeWarningLimit: 900 },
+  build: { target: 'es2020', chunkSizeWarningLimit: 900, outDir: process.env.OUT_DIR || 'dist' },
   test: { environment: 'node', include: ['tests/**/*.test.ts'] },
 } as any)

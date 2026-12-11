@@ -1,6 +1,6 @@
 ---
 id: role-design-principles
-type: procedure
+type: methode
 lang: fr
 modes: [roles]
 domaine: pfcg
@@ -19,40 +19,37 @@ confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 
-## Quand utiliser cette fiche
+## Objectif
 
-Lors de la revue d’un nouveau rôle ou d’un rôle modifié, avant son transport en production.
+Disposer d’une liste de contrôle commune pour relire chaque rôle nouveau ou modifié avant son transport en production.
 
-## Diagnostic rapide
+## Préparation
 
-- Le moindre privilège : valeurs exactes, jokers seulement s’ils sont justifiés et documentés.
-- Rôles simples par tâche, composites (ou rôles métier) par fonction.
-- Pas de conflit de séparation des tâches à l’intérieur d’un rôle simple.
-- Les niveaux organisationnels passent par la dérivation, pas par des copies de rôles.
+- Le rôle à relire, son ticket de changement et le nom de son propriétaire.
+- L’accès à l’analyse de séparation des tâches et des accès critiques.
+- La convention de nommage et les principes de gouvernance de votre organisation.
 
-## Procédure pas à pas
+## Déroulé minuté
 
-1. Vérifiez que le rôle est lié à une tâche précise et qu’il a un propriétaire nommé.
-2. Relisez les valeurs : aucun `*` non justifié, activités minimales.
-3. Contrôlez la séparation de la consultation et de la maintenance ([[display-role]]).
-4. Comptez les objets « Manual » : s’ils sont nombreux, corrigez `SU24` plutôt que le rôle ([[su24]]).
-5. Lancez l’analyse de séparation des tâches et des accès critiques.
-6. Vérifiez que Fiori et SAP GUI donnent les mêmes droits back-end pour la même tâche.
-7. Rattachez la demande de changement à un ticket avant transport.
+1. **5 min** : vérifier que le rôle est lié à une tâche précise et qu’il a un propriétaire nommé.
+2. **10 min** : relire les valeurs : aucun `*` non justifié, activités minimales (moindre privilège).
+3. **5 min** : contrôler la séparation de la consultation et de la maintenance ([[display-role]]).
+4. **10 min** : compter les objets « Manual » ; s’ils sont nombreux, corriger `SU24` plutôt que le rôle ([[su24]]).
+5. **10 min** : lancer l’analyse de séparation des tâches et des accès critiques.
+6. **5 min** : vérifier que Fiori et SAP GUI donnent les mêmes droits back-end pour la même tâche.
+7. **5 min** : rattacher la demande de changement à un ticket avant le transport.
 
-## Pièges fréquents
+## Livrables
+
+- Rôle relu, avec un propriétaire documenté.
+- Analyse SoD propre, ou conflits mitigés et documentés.
+- Trace écrite de chaque exception acceptée.
+
+## Pièges
 
 - Valider un rôle parce qu’il fonctionne, sans relire ses valeurs.
-- Copier un rôle par société au lieu de dériver.
+- Copier un rôle par société au lieu de dériver : les niveaux organisationnels passent par la dérivation ([[derived]]).
 - Rôle sans propriétaire : personne ne peut approuver un changement.
 - Accepter des exceptions sans trace écrite.
 
-## Vérification
-
-- Le propriétaire du rôle est documenté.
-- L’analyse SoD est propre ou les conflits sont mitigés et documentés.
-- Chaque changement est traçable jusqu’à un ticket.
-
-## Fiches liées
-
-[[composite]] · [[derived]] · [[pfcg-single]] · [[su24]]
+Ces principes sont des bonnes pratiques de gouvernance, non des règles énoncées par SAP : à valider avec votre gouvernance. Voir aussi [[composite]] et [[pfcg-single]].

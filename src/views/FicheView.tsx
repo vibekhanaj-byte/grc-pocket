@@ -47,7 +47,7 @@ export function FicheView({ id, byId }: { id?: string; byId: Map<string, Fiche> 
                     {f.own && <button class="btn danger" onClick={() => { if (sure) { update((d) => { d.mine = d.mine.filter((m) => m.id !== f.id) }); go('/mine') } else setSure(true) }}>{sure ? s.delSure : s.del}</button>}
         </div>
                 {f.own ? <div class="doc"><div class="tpl">{f.raw}</div></div>
-          : <div class="doc" ref={body} onClick={onBody} dangerouslySetInnerHTML={{ __html: f.html }} />}
+          : <div class="doc" ref={body} onClick={onBody} dangerouslySetInnerHTML={{ __html: f.html || '<p class="small">Chargement…</p>' }} />}
         {(prev || next) && (
           <div class="pn">
             {prev ? <a href={'#/f/' + prev.id}><small>‹ {s.prev}</small><b>{prev.titre}</b></a> : <span />}

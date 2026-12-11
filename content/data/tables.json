@@ -1,7 +1,12 @@
 [
  {
   "name": "USR02",
-  "desc": "Logon data: type, lock, validity, last logon"
+  "desc": "Logon data: type, lock, validity, last logon",
+  "sources": [
+   "https://help.sap.com/docs/SUPPORT_CONTENT/basis/3354611388.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/4ca0ac7a68243b9ee10000000a42189b.html?locale=en-US"
+  ],
+  "via": "fiches"
  },
  {
   "name": "USR21",
@@ -13,7 +18,11 @@
  },
  {
   "name": "UST04",
-  "desc": "User → profiles"
+  "desc": "User → profiles",
+  "sources": [
+   "https://help.sap.com/docs/SAP_NETWEAVER_700/12a2bc096c53101493cef874af478673/787a553efd234644e10000000a114084.html"
+  ],
+  "via": "fiches"
  },
  {
   "name": "AGR_USERS",
@@ -57,11 +66,21 @@
  },
  {
   "name": "USOBX_C",
-  "desc": "SU24 check indicators / proposals"
+  "desc": "SU24 check indicators / proposals",
+  "sources": [
+   "https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/9c/6a76e9725b4b12a11064bd0d083b00/content.htm",
+   "https://help.sap.com/doc/saphelp_scm700_ehp02/7.0.2/en-US/06/fbb0a3f1110a4eaa55105c46536a41/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "name": "USOBT_C",
-  "desc": "SU24 check indicators / proposals"
+  "desc": "SU24 check indicators / proposals",
+  "sources": [
+   "https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/9c/6a76e9725b4b12a11064bd0d083b00/content.htm",
+   "https://help.sap.com/doc/saphelp_scm700_ehp02/7.0.2/en-US/06/fbb0a3f1110a4eaa55105c46536a41/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "name": "TSTC",
@@ -73,54 +92,152 @@
  },
  {
   "name": "USH02",
-  "desc": "Change docs: logon data / authorizations"
+  "desc": "Change docs: logon data / authorizations",
+  "sources": [
+   "https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353523714.html",
+   "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/48/d8ff19f63a3e49e10000000a421937/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "name": "USH04",
-  "desc": "Change docs: logon data / authorizations"
+  "desc": "Change docs: logon data / authorizations",
+  "sources": [
+   "https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353523714.html",
+   "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/48/d8ff19f63a3e49e10000000a421937/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "name": "USR40",
-  "desc": "Forbidden passwords"
+  "desc": "Forbidden passwords",
+  "sources": [
+   "https://help.sap.com/docs/SAP_NETWEAVER_750/f7dd32926c1c4fcf889a4303d833a22b/4ac3f18f8c352470e10000000a42189c.html"
+  ],
+  "via": "fiches"
  },
  {
   "name": "TDDAT",
-  "desc": "Table → authorization group"
+  "desc": "Table → authorization group",
+  "sources": [
+   "https://help.sap.com/docs/SUPPORT_CONTENT/basis/3354611388.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/4ca0ac7a68243b9ee10000000a42189b.html?locale=en-US"
+  ],
+  "via": "fiches"
  },
  {
   "name": "PRGN_CUST",
-  "desc": "PFCG customizing switches"
+  "desc": "PFCG customizing switches",
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/6d7c8cfd410ea040aadf92e1f78107a4.html"
+  ],
+  "via": "fiches"
  },
  {
   "name": "RFCDES",
-  "desc": "RFC destinations (SM59)"
+  "desc": "RFC destinations (SM59)",
+  "sources": [
+   "https://help.sap.com/docs/SAP_NETWEAVER_700/108f625f6c53101491e88dc4cf51a6cc/4895128d94cc73eae10000000a42189b.html",
+   "https://help.sap.com/docs/SAP_NETWEAVER_700/108f625f6c53101491e88dc4cf51a6cc/48956eb194cc73e9e10000000a42189b.html"
+  ],
+  "via": "fiches"
  },
  {
   "name": "RFCSYSACL",
-  "desc": "Trusted RFC: trusting relationships"
+  "desc": "Trusted RFC: trusting relationships",
+  "sources": [
+   "https://help.sap.com/docs/SAP_NETWEAVER_700/108f625f6c53101491e88dc4cf51a6cc/48956eb194cc73e9e10000000a42189b.html",
+   "https://help.sap.com/docs/SAP_NETWEAVER_700/108f625f6c53101491e88dc4cf51a6cc/4895128d94cc73eae10000000a42189b.html"
+  ],
+  "via": "fiches"
  },
  {
   "name": "T000",
-  "desc": "Clients"
+  "desc": "Clients",
+  "sources": [
+   "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/describing-system-change-options-and-client-change-options-1",
+   "https://help.sap.com/docs/SAP_NETWEAVER_700/12a2bc096c53101493cef874af478673/3ecdaccbedc411d3a6510000e835363f.html"
+  ],
+  "via": "fiches"
  },
  {
   "name": "CDHDR",
-  "desc": "Change document headers"
+  "desc": "Change document headers",
+  "sources": [
+   "https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353523714.html",
+   "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/48/d8ff19f63a3e49e10000000a421937/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "name": "CDPOS",
-  "desc": "Change document items"
+  "desc": "Change document items",
+  "sources": [
+   "https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353523714.html",
+   "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/48/d8ff19f63a3e49e10000000a421937/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "name": "HRP1000",
-  "desc": "HR planning objects"
+  "desc": "HR planning objects",
+  "sources": [
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/5d03dd5321e8424de10000000a174cb4.html"
+  ],
+  "via": "fiches"
  },
  {
   "name": "HRP1001",
-  "desc": "HR planning relationships"
+  "desc": "HR planning relationships",
+  "sources": [
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/5d03dd5321e8424de10000000a174cb4.html"
+  ],
+  "via": "fiches"
  },
  {
   "name": "PA0001",
-  "desc": "HR master record: organizational assignment"
+  "desc": "HR master record: organizational assignment",
+  "sources": [
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/9603dd5321e8424de10000000a174cb4.html",
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/5b04dd5321e8424de10000000a174cb4.html"
+  ],
+  "via": "fiches"
+ },
+ {
+  "name": "TACT",
+  "desc": "All possible activities (ACTVT)",
+  "sources": [
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/explaining-elements-and-terminology-of-the-abap-authorization-concept"
+  ]
+ },
+ {
+  "name": "TACTZ",
+  "desc": "Valid activities per authorization object",
+  "sources": [
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/explaining-elements-and-terminology-of-the-abap-authorization-concept"
+  ]
+ },
+ {
+  "name": "USOBT",
+  "desc": "SAP defaults: transaction to authorization object",
+  "sources": [
+   "https://help.sap.com/docs/SUPPORT_CONTENT/basis/3354611388.html"
+  ]
+ },
+ {
+  "name": "USOBX",
+  "desc": "SAP defaults: check indicators per transaction",
+  "sources": [
+   "https://help.sap.com/docs/SUPPORT_CONTENT/basis/3354611388.html"
+  ]
+ },
+ {
+  "name": "TSTCA",
+  "desc": "Authorization objects assigned to a transaction",
+  "sources": [
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/identifying-authorization-checks-in-the-sap-system",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/4ca0ac7a68243b9ee10000000a42189b.html?locale=en-US"
+  ],
+  "via": "fiches"
  }
 ]

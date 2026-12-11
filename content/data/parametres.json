@@ -1,62 +1,149 @@
 [
  {
   "name": "login/min_password_lng",
-  "desc": "Minimum password length"
+  "desc": "Minimum password length",
+  "sources": [
+   "https://help.sap.com/docs/SAP_NETWEAVER_750/f7dd32926c1c4fcf889a4303d833a22b/4ac3f18f8c352470e10000000a42189c.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ad77b44570314f6d8c3a8a807273084c/526717e0439b11d1896f0000e8322d00.html"
+  ],
+  "via": "fiches"
  },
  {
   "name": "login/fails_to_user_lock",
-  "desc": "Failed logons before lock"
+  "desc": "Failed logons before lock",
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/e815bb97839a4d83be6c4fca48ee5777/4cb5f7ac9cb33c94e10000000a42189c.html",
+   "https://help.sap.com/docs/SAP_NETWEAVER_750/f7dd32926c1c4fcf889a4303d833a22b/4ac3f18f8c352470e10000000a42189c.html"
+  ],
+  "via": "fiches"
  },
  {
   "name": "login/failed_user_auto_unlock",
-  "desc": "Auto-unlock at midnight (0 = no)"
+  "desc": "Auto-unlock at midnight (0 = no)",
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/e815bb97839a4d83be6c4fca48ee5777/4cb5f7ac9cb33c94e10000000a42189c.html",
+   "https://help.sap.com/docs/SAP_NETWEAVER_750/f7dd32926c1c4fcf889a4303d833a22b/4ac3f18f8c352470e10000000a42189c.html"
+  ],
+  "via": "fiches"
  },
  {
   "name": "login/password_expiration_time",
-  "desc": "Days until password change"
+  "desc": "Days until password change",
+  "sources": [
+   "https://help.sap.com/docs/SAP_NETWEAVER_750/f7dd32926c1c4fcf889a4303d833a22b/4ac3f18f8c352470e10000000a42189c.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ad77b44570314f6d8c3a8a807273084c/526717e0439b11d1896f0000e8322d00.html"
+  ],
+  "via": "fiches"
  },
  {
   "name": "login/disable_multi_gui_login",
-  "desc": "Block parallel logons"
+  "desc": "Block parallel logons",
+  "sources": [
+   "https://help.sap.com/docs/SAP_NETWEAVER_750/f7dd32926c1c4fcf889a4303d833a22b/4ac3f18f8c352470e10000000a42189c.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ad77b44570314f6d8c3a8a807273084c/526717e0439b11d1896f0000e8322d00.html"
+  ],
+  "via": "fiches"
  },
  {
   "name": "auth/rfc_authority_check",
-  "desc": "S_RFC checks on/off"
+  "desc": "S_RFC checks on/off",
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/4ca0ac7a68243b9ee10000000a42189b.html?locale=en-US",
+   "https://help.sap.com/docs/SAP_NETWEAVER_700/108f625f6c53101491e88dc4cf51a6cc/48956eb194cc73e9e10000000a42189b.html"
+  ],
+  "via": "fiches"
  },
  {
   "name": "auth/no_check_in_some_cases",
-  "desc": "Enables SU24 check indicators"
+  "desc": "Enables SU24 check indicators",
+  "sources": [
+   "https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/9c/6a76e9725b4b12a11064bd0d083b00/content.htm",
+   "https://help.sap.com/doc/saphelp_scm700_ehp02/7.0.2/en-US/06/fbb0a3f1110a4eaa55105c46536a41/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "name": "auth/object_disabling_active",
-  "desc": "Allows global object disabling (AUTH_SWITCH_OBJECTS)"
+  "desc": "Allows global object disabling (AUTH_SWITCH_OBJECTS)",
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ad77b44570314f6d8c3a8a807273084c/526717e0439b11d1896f0000e8322d00.html",
+   "https://help.sap.com/doc/saphelp_nw75/7.5.5/en-US/52/671463439b11d1896f0000e8322d00/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "name": "auth/check/calltransaction",
-  "desc": "S_TCODE check on CALL TRANSACTION"
+  "desc": "S_TCODE check on CALL TRANSACTION",
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/4ca0ac7a68243b9ee10000000a42189b.html?locale=en-US",
+   "https://help.sap.com/doc/abapdocu_751_index_htm/7.51/en-us/abenauthority_scrty.htm"
+  ],
+  "via": "fiches"
  },
  {
   "name": "rdisp/gui_auto_logout",
-  "desc": "Idle session timeout"
+  "desc": "Idle session timeout",
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ad77b44570314f6d8c3a8a807273084c/526717e0439b11d1896f0000e8322d00.html",
+   "https://help.sap.com/doc/saphelp_nw75/7.5.5/en-US/52/671463439b11d1896f0000e8322d00/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "name": "rsau/enable",
-  "desc": "Security audit log active"
+  "desc": "Security audit log active",
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ad77b44570314f6d8c3a8a807273084c/526717e0439b11d1896f0000e8322d00.html",
+   "https://help.sap.com/doc/saphelp_nw75/7.5.5/en-US/52/671463439b11d1896f0000e8322d00/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "name": "gw/sec_info",
-  "desc": "Gateway security file (secinfo)"
+  "desc": "Gateway security file (secinfo)",
+  "sources": [
+   "https://help.sap.com/doc/saphelp_nw75/7.5.5/en-US/e2/16d0427a2440fc8bfc25e786b8e11c/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "name": "gw/reg_info",
-  "desc": "Gateway registration file (reginfo)"
+  "desc": "Gateway registration file (reginfo)",
+  "sources": [
+   "https://help.sap.com/doc/saphelp_nw75/7.5.5/en-US/e2/16d0427a2440fc8bfc25e786b8e11c/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "name": "login/no_automatic_user_sapstar",
-  "desc": "Disables the automatic SAP* behaviour when the user is missing"
+  "desc": "Disables the automatic SAP* behaviour when the user is missing",
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ad77b44570314f6d8c3a8a807273084c/526717e0439b11d1896f0000e8322d00.html",
+   "https://help.sap.com/doc/saphelp_nw75/7.5.5/en-US/52/671463439b11d1896f0000e8322d00/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "name": "auth/auth_user_trace",
-  "desc": "Activates the user authorization trace (STUSERTRACE)"
+  "desc": "Activates the user authorization trace (STUSERTRACE)",
+  "sources": [
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/identifying-authorization-checks-in-the-sap-system",
+   "https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/ca/c80adc77a440e0a855364a4267079f/content.htm"
+  ],
+  "via": "fiches"
+ },
+ {
+  "name": "auth/su53_buffer_entries",
+  "desc": "Size of the SU53 buffer of failed authorization checks",
+  "sources": [
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/troubleshouting-authorization-checks"
+  ]
+ },
+ {
+  "name": "login/fails_to_session_end",
+  "desc": "Failed logons before the session is closed",
+  "sources": [
+   "https://help.sap.com/docs/SAP_NETWEAVER_750/f7dd32926c1c4fcf889a4303d833a22b/4ac3f18f8c352470e10000000a42189c.html"
+  ]
  }
 ]

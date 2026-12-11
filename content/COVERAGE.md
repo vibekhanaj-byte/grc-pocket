@@ -1,6 +1,6 @@
 # COVERAGE
 
-_Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche rédigée au format complet (≥5 étapes, ≥3 pièges, vérification, ≥2 liens)._
+_Généré par `npm run coverage` le 2026-12-10. « Format 6 sections » = fiche rédigée au format complet (≥5 étapes, ≥3 pièges, vérification, ≥2 liens)._
 
 ## Mode 1 — Rôles & autorisations
 
@@ -56,16 +56,16 @@ _Généré par `npm run coverage` le 2026-12-07. « Format 6 sections » = fiche
 
 ## Données de référence
 
-| Jeu | Cible | État |
-|---|---|---|
-| t-codes | ≥ 400 | 112 |
-| objets d'autorisation | ≥ 200 | 56 |
-| tables | ≥ 100 | 31 |
-| paramètres de profil | ≥ 60 | 15 |
-| rapports SA38 | ≥ 80 | 0 |
-| ACTVT | complet | 15 |
-| équivalences ECC → S/4 | ≥ 100 | 21 |
-| risques SoD génériques | ≥ 60 | 0 |
+Pas de cible chiffrée : chaque t-code, objet, table ou paramètre cité dans une fiche doit exister ici avec une source ou un drapeau « à vérifier » (règle contrôlée par `npm run validate`). Les sources de certains codes sont celles des fiches qui les citent (champ `via: "fiches"`).
+
+| Jeu | Entrées | Avec source | À vérifier |
+|---|---|---|---|
+| t-codes et rapports | 120 | 109 | 23 |
+| objets d'autorisation | 61 | 35 | 0 |
+| tables | 36 | 22 | 0 |
+| paramètres de profil | 17 | 17 | 0 |
+| ACTVT | 15 | | |
+| équivalences ECC → S/4 | 21 | | |
 
 **Total** : 102 fiches (92 au format complet). Confiance : 0 vérifiées (page lue), 85 confirmées par recherche, 17 à vérifier.
 

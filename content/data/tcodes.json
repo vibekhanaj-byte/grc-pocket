@@ -6,7 +6,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/89f1e44fc5c54a59e10000000a445394.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/6d7c8cfd410ea040aadf92e1f78107a4.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SU01D",
@@ -24,7 +29,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/saphelp_snc70/helpdata/en/59/333a5224ecb810e10000000a44176d/content.htm",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/88c6b8647c8d40b39eb554e2d7b6bda1/4f4f8a64246c28a3e10000000a42189e.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SU3",
@@ -51,7 +61,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ad77b44570314f6d8c3a8a807273084c/526716b3439b11d1896f0000e8322d00.html",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/troubleshouting-authorization-checks"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SM04",
@@ -60,7 +75,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_NETWEAVER_750/f7dd32926c1c4fcf889a4303d833a22b/4ac3f18f8c352470e10000000a42189c.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_BW4HANA/280f016edb8049e998237fcbd80558e7/74406e80420e483fba6107bbc56718af.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "AL08",
@@ -69,7 +89,11 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_BW4HANA/280f016edb8049e998237fcbd80558e7/74406e80420e483fba6107bbc56718af.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SCUA",
@@ -105,7 +129,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/4f956da32dee3359e10000000a421937.html?version=12.0.16",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/6d7c8cfd410ea040aadf92e1f78107a4.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "PFUD",
@@ -114,7 +143,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ad77b44570314f6d8c3a8a807273084c/526716b3439b11d1896f0000e8322d00.html",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/troubleshouting-authorization-checks"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SUPC",
@@ -123,7 +157,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/6d7c8cfd410ea040aadf92e1f78107a4.html",
+   "https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SU24",
@@ -132,7 +171,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/creating-business-roles-for-sap-fiori-content",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/implementing-a-derived-role-strategy"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SU25",
@@ -141,7 +185,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf",
+   "https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/9c/6a76e9725b4b12a11064bd0d083b00/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SU22",
@@ -150,7 +199,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/9c/6a76e9725b4b12a11064bd0d083b00/content.htm",
+   "https://help.sap.com/doc/saphelp_scm700_ehp02/7.0.2/en-US/06/fbb0a3f1110a4eaa55105c46536a41/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SU21",
@@ -159,7 +213,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/48/8d1c05ae444e6ee10000000a421937/content.htm",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/explaining-elements-and-terminology-of-the-abap-authorization-concept"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SU02",
@@ -187,7 +246,11 @@
   "kind": "table",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/6d7c8cfd410ea040aadf92e1f78107a4.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SU53",
@@ -196,7 +259,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ad77b44570314f6d8c3a8a807273084c/526716b3439b11d1896f0000e8322d00.html",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/troubleshouting-authorization-checks"
+  ],
+  "via": "fiches"
  },
  {
   "code": "STAUTHTRACE",
@@ -205,7 +273,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ad77b44570314f6d8c3a8a807273084c/526716b3439b11d1896f0000e8322d00.html",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/troubleshouting-authorization-checks"
+  ],
+  "via": "fiches"
  },
  {
   "code": "ST01",
@@ -214,7 +287,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/identifying-authorization-checks-in-the-sap-system",
+   "https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/ca/c80adc77a440e0a855364a4267079f/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "code": "STUSERTRACE",
@@ -223,7 +301,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/identifying-authorization-checks-in-the-sap-system",
+   "https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/ca/c80adc77a440e0a855364a4267079f/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SUIM",
@@ -232,7 +315,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/ad77b44570314f6d8c3a8a807273084c/526716b3439b11d1896f0000e8322d00.html",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/troubleshouting-authorization-checks"
+  ],
+  "via": "fiches"
  },
  {
   "code": "RSUSR002",
@@ -241,7 +329,12 @@
   "kind": "report",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/evaluate-users-and-authorizations",
+   "https://help.sap.com/docs/SAP_NETWEAVER_700/12a2bc096c53101493cef874af478673/787a553efd234644e10000000a114084.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "RSUSR050",
@@ -250,7 +343,11 @@
   "kind": "report",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/12342a299bb21847863aac7894d90564.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "RSUSR008_009_NEW",
@@ -259,7 +356,11 @@
   "kind": "report",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/evaluate-users-and-authorizations"
+  ],
+  "via": "fiches"
  },
  {
   "code": "ST03N",
@@ -268,7 +369,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/evaluate-users-and-authorizations",
+   "https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/ca/c80adc77a440e0a855364a4267079f/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "code": "STAD",
@@ -277,7 +383,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/4f5faf0595052892e10000000a42189b.html",
+   "https://help.sap.com/doc/759acdedc98b4997bbba4f9fb15c9b1a/12.0.33/en-US/loio8354d295b56443c1aea86223a78565cf_en.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SLG1",
@@ -286,7 +397,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/89f1e44fc5c54a59e10000000a445394.html",
+   "https://help.sap.com/docs/SAP_PROCESS_CONTROL/74fc088a06694c7cad380378ce809cd4/8d7b629aded1461f8fd381a44b50e955.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "RSAU_CONFIG",
@@ -296,7 +412,12 @@
   "modes": [
    "securite",
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_BW4HANA/280f016edb8049e998237fcbd80558e7/74406e80420e483fba6107bbc56718af.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_BW4HANA/280f016edb8049e998237fcbd80558e7/9751acc340474445ade287ff397706b9.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "RSAU_READ_LOG",
@@ -306,7 +427,12 @@
   "modes": [
    "securite",
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/4f5faf0595052892e10000000a42189b.html",
+   "https://help.sap.com/doc/759acdedc98b4997bbba4f9fb15c9b1a/12.0.33/en-US/loio8354d295b56443c1aea86223a78565cf_en.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "RZ11",
@@ -316,7 +442,12 @@
   "modes": [
    "securite",
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/e815bb97839a4d83be6c4fca48ee5777/4cb5f7ac9cb33c94e10000000a42189c.html",
+   "https://help.sap.com/docs/SAP_NETWEAVER_700/12a2bc096c53101493cef874af478673/3ecdaccbedc411d3a6510000e835363f.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SM59",
@@ -326,7 +457,12 @@
   "modes": [
    "securite",
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/doc/c517c8a4954640da8cdeca0a4b0709c5/10.1.18/en-US/loiob00ebfe8b67642f2bf854e7425840de3_EN.pdf",
+   "https://help.sap.com/doc/759acdedc98b4997bbba4f9fb15c9b1a/12.0.33/en-US/loio8354d295b56443c1aea86223a78565cf_en.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SE16N",
@@ -336,7 +472,12 @@
   "modes": [
    "securite",
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SUPPORT_CONTENT/basis/3354611388.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/4ca0ac7a68243b9ee10000000a42189b.html?locale=en-US"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SE54",
@@ -346,7 +487,12 @@
   "modes": [
    "securite",
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/4ca0ac7a68243b9ee10000000a42189b.html?locale=en-US",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/maintaining-access-control-and-user-administration"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SCC4",
@@ -356,7 +502,11 @@
   "modes": [
    "securite",
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/describing-system-change-options-and-client-change-options-1"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SE06",
@@ -366,7 +516,11 @@
   "modes": [
    "securite",
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/describing-system-change-options-and-client-change-options-1"
+  ],
+  "via": "fiches"
  },
  {
   "code": "STMS",
@@ -376,7 +530,12 @@
   "modes": [
    "securite",
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/6d7c8cfd410ea040aadf92e1f78107a4.html",
+   "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/describing-system-change-options-and-client-change-options-1"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SM37",
@@ -386,7 +545,12 @@
   "modes": [
    "securite",
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/4f5faf0595052892e10000000a42189b.html",
+   "https://help.sap.com/doc/759acdedc98b4997bbba4f9fb15c9b1a/12.0.33/en-US/loio8354d295b56443c1aea86223a78565cf_en.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/UI2/FLP",
@@ -404,7 +568,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/fa9344533d2e6757e10000000a44538d.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/1b023c1cad774eeb8b85b25c86d94f87.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/UI2/FLPD_CONF",
@@ -413,7 +582,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/22bbe89ef68b4d0e98d05f0d56a7f6c8/3c49e1a27806488689b2ad7c67e77291.html",
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/22bbe89ef68b4d0e98d05f0d56a7f6c8/fa9344533d2e6757e10000000a44538d.html?version=2023.latest"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/UI2/FLPCM_CUST",
@@ -422,7 +596,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_FIORI_OVERVIEW/47d8a2e60bf2442c8e0675961953eef6/900486cbf1234b638289d41d5fbb5366.html?version=5_OVERVIEW",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/explaining-sap-fiori-authorization-model"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/UI2/FLPCM_CONF",
@@ -431,7 +610,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_FIORI_OVERVIEW/47d8a2e60bf2442c8e0675961953eef6/900486cbf1234b638289d41d5fbb5366.html?version=5_OVERVIEW",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/explaining-sap-fiori-authorization-model"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/UI2/FLPAM",
@@ -440,7 +624,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/22bbe89ef68b4d0e98d05f0d56a7f6c8/3c49e1a27806488689b2ad7c67e77291.html",
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/22bbe89ef68b4d0e98d05f0d56a7f6c8/fa9344533d2e6757e10000000a44538d.html?version=2023.latest"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/UI2/FLIA",
@@ -449,7 +638,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_FIORI_OVERVIEW/47d8a2e60bf2442c8e0675961953eef6/900486cbf1234b638289d41d5fbb5366.html?version=5_OVERVIEW",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/explaining-sap-fiori-authorization-model"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/UI2/FLC",
@@ -458,7 +652,11 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_FIORI_OVERVIEW/47d8a2e60bf2442c8e0675961953eef6/900486cbf1234b638289d41d5fbb5366.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/UI2/SEMOBJ",
@@ -476,7 +674,12 @@
   "kind": "report",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/f6822b34d71c45af844618be00c81c21.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/a1e56ed27d2f48b8bfed95bd80a23d88.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/UI2/INVALIDATE_CLIENT_CACHES",
@@ -485,7 +688,12 @@
   "kind": "report",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/f6822b34d71c45af844618be00c81c21.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/a1e56ed27d2f48b8bfed95bd80a23d88.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/UI5/APP_INDEX_CALCULATE",
@@ -494,7 +702,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_FIORI_OVERVIEW/47d8a2e60bf2442c8e0675961953eef6/900486cbf1234b638289d41d5fbb5366.html?version=5_OVERVIEW",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/explaining-sap-fiori-authorization-model"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/IWFND/MAINT_SERVICE",
@@ -503,7 +716,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/fa9344533d2e6757e10000000a44538d.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/1b023c1cad774eeb8b85b25c86d94f87.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/IWFND/ERROR_LOG",
@@ -512,7 +730,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_FIORI_OVERVIEW/47d8a2e60bf2442c8e0675961953eef6/900486cbf1234b638289d41d5fbb5366.html?version=5_OVERVIEW",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/explaining-sap-fiori-authorization-model"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/IWBEP/ERROR_LOG",
@@ -521,7 +744,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_FIORI_OVERVIEW/47d8a2e60bf2442c8e0675961953eef6/900486cbf1234b638289d41d5fbb5366.html?version=5_OVERVIEW",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/explaining-sap-fiori-authorization-model"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/IWFND/GW_CLIENT",
@@ -530,7 +758,11 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_FIORI_OVERVIEW/47d8a2e60bf2442c8e0675961953eef6/900486cbf1234b638289d41d5fbb5366.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/IWFND/TRACES",
@@ -539,7 +771,11 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_FIORI_OVERVIEW/47d8a2e60bf2442c8e0675961953eef6/900486cbf1234b638289d41d5fbb5366.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/IWFND/CACHE_CLEANUP",
@@ -548,7 +784,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/f6822b34d71c45af844618be00c81c21.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/a1e56ed27d2f48b8bfed95bd80a23d88.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/IWBEP/CACHE_CLEANUP",
@@ -557,7 +798,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/f6822b34d71c45af844618be00c81c21.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/a1e56ed27d2f48b8bfed95bd80a23d88.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SICF",
@@ -566,7 +812,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/fa9344533d2e6757e10000000a44538d.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/cc0c305d2fab47bd808adcad3ca7ee9d/1b023c1cad774eeb8b85b25c86d94f87.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "NWBC",
@@ -575,7 +826,12 @@
   "kind": "tcode",
   "modes": [
    "grc"
-  ]
+  ],
+  "sources": [
+   "https://learning.sap.com/courses/exploring-the-fundamentals-of-sap-system-security/describing-sap-access-control_d8e2aac1-e2ff-4d2e-ae86-d06fcfaa1f85",
+   "https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/4f956da32dee3359e10000000a421937.html?version=12.0.16"
+  ],
+  "via": "fiches"
  },
  {
   "code": "GRAC_EAM",
@@ -584,7 +840,12 @@
   "kind": "tcode",
   "modes": [
    "grc"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/4f5faf0595052892e10000000a42189b.html",
+   "https://help.sap.com/doc/759acdedc98b4997bbba4f9fb15c9b1a/12.0.33/en-US/loio8354d295b56443c1aea86223a78565cf_en.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SPRO",
@@ -593,7 +854,12 @@
   "kind": "tcode",
   "modes": [
    "grc"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/4f956da32dee3359e10000000a421937.html?version=12.0.16",
+   "https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/4f5faf0595052892e10000000a42189b.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "BRF+",
@@ -602,7 +868,11 @@
   "kind": "tcode",
   "modes": [
    "grc"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SUPPORT_CONTENT/grc/3362386908.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SWI1",
@@ -611,7 +881,12 @@
   "kind": "tcode",
   "modes": [
    "grc"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/89f1e44fc5c54a59e10000000a445394.html",
+   "https://help.sap.com/docs/SAP_PROCESS_CONTROL/74fc088a06694c7cad380378ce809cd4/8d7b629aded1461f8fd381a44b50e955.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SWIA",
@@ -620,7 +895,11 @@
   "kind": "tcode",
   "modes": [
    "grc"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/89f1e44fc5c54a59e10000000a445394.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SWU3",
@@ -629,7 +908,11 @@
   "kind": "tcode",
   "modes": [
    "grc"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/89f1e44fc5c54a59e10000000a445394.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "BP",
@@ -638,7 +921,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d31005aa10649649041a0b205f5f4f7/00673b5856de0846e10000000a441470.html",
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "STC01",
@@ -647,7 +935,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/021b182b0c47416c8fafed67ebfd78a9/3a739dda36f144ceb151ff0cacb55b48.html",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/explaining-sap-fiori-authorization-model"
+  ],
+  "via": "fiches"
  },
  {
   "code": "/IWFND/V4_ADMIN",
@@ -656,7 +949,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/abap-cloud/abap-rap/authorization-control",
+   "https://help.sap.com/doc/abapdocu_cp_index_htm/CLOUD/en-US/abenbdl_authorization.htm"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SE11",
@@ -665,7 +963,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SUPPORT_CONTENT/basis/3354611388.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/4ca0ac7a68243b9ee10000000a42189b.html?locale=en-US"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SE38",
@@ -674,7 +977,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/f6822b34d71c45af844618be00c81c21.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/a7b390faab1140c087b8926571e942b7/a1e56ed27d2f48b8bfed95bd80a23d88.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SA38",
@@ -683,7 +991,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/4ca0ac7a68243b9ee10000000a42189b.html?locale=en-US",
+   "https://help.sap.com/doc/abapdocu_751_index_htm/7.51/en-us/abenauthority_scrty.htm"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SE93",
@@ -692,7 +1005,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/1ece3075dd4e4116b23e006552374ffc.html",
+   "https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/9c/6a76e9725b4b12a11064bd0d083b00/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "code": "RSUSR003",
@@ -702,7 +1020,12 @@
   "modes": [
    "securite",
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_NETWEAVER_700/12a2bc096c53101493cef874af478673/3ecdaccbedc411d3a6510000e835363f.html",
+   "https://help.sap.com/docs/ABAP_PLATFORM_BW4HANA/280f016edb8049e998237fcbd80558e7/74406e80420e483fba6107bbc56718af.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "XD01",
@@ -712,7 +1035,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "XD02",
@@ -722,7 +1049,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "XD03",
@@ -732,7 +1063,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "XK01",
@@ -742,7 +1077,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "XK02",
@@ -752,7 +1091,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "XK03",
@@ -762,7 +1105,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "FD01",
@@ -772,7 +1119,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "FD02",
@@ -782,7 +1133,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "FD03",
@@ -792,7 +1147,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "FK01",
@@ -802,7 +1161,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "FK02",
@@ -812,7 +1175,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "FK03",
@@ -822,7 +1189,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "MK01",
@@ -832,7 +1203,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "MK02",
@@ -842,7 +1217,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "MK03",
@@ -852,7 +1231,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "VD01",
@@ -862,7 +1245,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "VD02",
@@ -872,7 +1259,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "VD03",
@@ -882,7 +1273,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/doc/c34b5ef72430484cb4d8895d5edd12af/2023/en-US/SIMPL_OP2023.pdf"
+  ],
+  "via": "fiches"
  },
  {
   "code": "STRUST",
@@ -891,7 +1286,11 @@
   "kind": "tcode",
   "modes": [
    "securite"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/help/e976e9e7cb1b41c18c5299021cb0ed70/5cf57884784a470fb7b5df83df0dacba.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SMICM",
@@ -900,7 +1299,12 @@
   "kind": "tcode",
   "modes": [
    "securite"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/753088fc00704d0a80e7fbd6803c8adb/48d4029a1904154ee10000000a421937.html",
+   "https://help.sap.com/saphelp_ssb/helpdata/en/cc/2f66523817702de10000000a44176d/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SMGW",
@@ -909,7 +1313,11 @@
   "kind": "tcode",
   "modes": [
    "securite"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/doc/saphelp_nw75/7.5.5/en-US/e2/16d0427a2440fc8bfc25e786b8e11c/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SMT1",
@@ -918,7 +1326,12 @@
   "kind": "tcode",
   "modes": [
    "securite"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_NETWEAVER_700/108f625f6c53101491e88dc4cf51a6cc/48956eb194cc73e9e10000000a42189b.html",
+   "https://help.sap.com/docs/SAP_NETWEAVER_700/108f625f6c53101491e88dc4cf51a6cc/4895128d94cc73eae10000000a42189b.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SNOTE",
@@ -927,7 +1340,11 @@
   "kind": "tcode",
   "modes": [
    "securite"
-  ]
+  ],
+  "sources": [
+   "https://support.sap.com/en/my-support/knowledge-base/security-notes-news.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "ATC",
@@ -936,7 +1353,11 @@
   "kind": "tcode",
   "modes": [
    "securite"
-  ]
+  ],
+  "sources": [
+   "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/improving-code-quality-using-abap-test-cockpit_dd1d868f-a539-49ee-8e49-e57563131058"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SCI",
@@ -945,7 +1366,11 @@
   "kind": "tcode",
   "modes": [
    "securite"
-  ]
+  ],
+  "sources": [
+   "https://learning.sap.com/courses/deepening-your-abap-programming-knowledge/improving-code-quality-using-abap-test-cockpit_dd1d868f-a539-49ee-8e49-e57563131058"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SCDO",
@@ -954,7 +1379,12 @@
   "kind": "tcode",
   "modes": [
    "securite"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353523714.html",
+   "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/48/d8ff19f63a3e49e10000000a421937/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SRALMANAGER",
@@ -964,7 +1394,12 @@
   "modes": [
    "securite"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/4db1676c3f114f119b500bd80ccd944d/5d609e2f991240908bda968b5bcaefef.html",
+   "https://help.sap.com/doc/saphelp_snc70/7.0/en-US/bc/3f1713911841208ab712b07e97db39/content.htm"
+  ],
+  "via": "fiches"
  },
  {
   "code": "RSUSR200",
@@ -974,7 +1409,11 @@
   "modes": [
    "securite",
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/88c6b8647c8d40b39eb554e2d7b6bda1/4f4f8a64246c28a3e10000000a42189e.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SM21",
@@ -992,7 +1431,12 @@
   "kind": "tcode",
   "modes": [
    "roles"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/9603dd5321e8424de10000000a174cb4.html",
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/5b04dd5321e8424de10000000a174cb4.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "OOAC",
@@ -1002,7 +1446,12 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/9603dd5321e8424de10000000a174cb4.html",
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/5b04dd5321e8424de10000000a174cb4.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "OOSP",
@@ -1012,7 +1461,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/5d03dd5321e8424de10000000a174cb4.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "OOSB",
@@ -1022,7 +1475,11 @@
   "modes": [
    "roles"
   ],
-  "verify": true
+  "verify": true,
+  "sources": [
+   "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c6c3ffd90792427a9fee1a19df5b0925/5d03dd5321e8424de10000000a174cb4.html"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SM30",
@@ -1032,7 +1489,12 @@
   "modes": [
    "roles",
    "securite"
-  ]
+  ],
+  "sources": [
+   "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/48/8d1c05ae444e6ee10000000a421937/content.htm",
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/explaining-elements-and-terminology-of-the-abap-authorization-concept"
+  ],
+  "via": "fiches"
  },
  {
   "code": "SE10",
@@ -1041,6 +1503,114 @@
   "kind": "tcode",
   "modes": [
    "roles"
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/6d7c8cfd410ea040aadf92e1f78107a4.html"
+  ],
+  "via": "fiches"
+ },
+ {
+  "code": "SE16",
+  "desc": "Data Browser",
+  "group": "Tables",
+  "kind": "tcode",
+  "modes": [
+   "roles",
+   "securite"
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SUPPORT_CONTENT/basis/3354611388.html"
+  ]
+ },
+ {
+  "code": "SM19",
+  "desc": "Security Audit Log configuration (older)",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite"
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_BW4HANA/280f016edb8049e998237fcbd80558e7/74406e80420e483fba6107bbc56718af.html"
+  ],
+  "via": "fiches"
+ },
+ {
+  "code": "SM20",
+  "desc": "Security Audit Log analysis (older)",
+  "group": "Audit",
+  "kind": "tcode",
+  "modes": [
+   "securite"
+  ],
+  "sources": [
+   "https://help.sap.com/docs/SAP_ACCESS_CONTROL/5cae1bc9a72348389e91183714220e30/4f5faf0595052892e10000000a42189b.html",
+   "https://help.sap.com/doc/759acdedc98b4997bbba4f9fb15c9b1a/12.0.33/en-US/loio8354d295b56443c1aea86223a78565cf_en.pdf"
+  ],
+  "via": "fiches"
+ },
+ {
+  "code": "RSUSR070",
+  "desc": "Roles by complex selection criteria (also lists SAP role templates)",
+  "group": "SUIM",
+  "kind": "report",
+  "modes": [
+   "roles"
+  ],
+  "sources": [
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/creating-standard-roles"
+  ]
+ },
+ {
+  "code": "AUTH_SWITCH_OBJECTS",
+  "desc": "Global deactivation of authorization checks for chosen objects",
+  "group": "Authorizations",
+  "kind": "tcode",
+  "modes": [
+   "securite",
+   "roles"
+  ],
+  "sources": [
+   "https://help.sap.com/doc/saphelp_nw75/7.5.5/en-US/52/671463439b11d1896f0000e8322d00/content.htm"
+  ]
+ },
+ {
+  "code": "PRGN_COMPARE_ROLE_MENU",
+  "desc": "Find roles to update after a Fiori catalog change",
+  "group": "Fiori",
+  "kind": "report",
+  "modes": [
+   "roles"
+  ],
+  "sources": [
+   "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/creating-business-roles-for-sap-fiori-content"
+  ]
+ },
+ {
+  "code": "PFCG_TIME_DEPENDENCY",
+  "desc": "Apply role validity dates (user comparison)",
+  "group": "PFCG",
+  "kind": "report",
+  "modes": [
+   "roles"
+  ],
+  "sources": [
+   "https://help.sap.com/docs/ABAP_PLATFORM_NEW/c6e6d078ab99452db94ed7b3b7bbcccf/6d7c8cfd410ea040aadf92e1f78107a4.html",
+   "https://help.sap.com/docs/SAP_NETWEAVER_740/c6e6d078ab99452db94ed7b3b7bbcccf/42271d24d86211d2961a0000e82de14a.html"
+  ],
+  "via": "fiches"
+ },
+ {
+  "code": "STUSOBTRACE",
+  "desc": "Long-term authorization trace by object, cross-client",
+  "group": "Trace",
+  "kind": "tcode",
+  "modes": [
+   "roles",
+   "securite"
+  ],
+  "sources": [
+   "https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/ca/c80adc77a440e0a855364a4267079f/content.htm"
   ]
  }
 ]

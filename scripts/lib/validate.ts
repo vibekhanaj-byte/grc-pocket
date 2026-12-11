@@ -70,6 +70,32 @@ export function validateAll(root: string) {
     const hay = [f.titre, f.resume, f.body].join('\n')
     for (const [name, re] of PATTERNS) { const m = hay.match(re); if (m) at(`motif de donnée réelle (${name}) : « ${m[0]} »`) }
   }
+  // Règle de référence : tout t-code, objet, table ou paramètre cité dans une fiche existe dans les données, avec une source (ou verify: true)
+  {
+    const pm = new Map<string, any>(data.parametres.map((x: any) => [x.name, x]))
+    const tm = new Map<string, any>(data.tcodes.map((x: any) => [x.code, x]))
+    const om = new Map<string, any>(data.objets.map((x: any) => [x.name, x]))
+    const bm = new Map<string, any>(data.tables.map((x: any) => [x.name, x]))
+    const cited = new Map<string, { map: Map<string, any>; what: string; by: Set<string> }>()
+    const cite = (map: Map<string, any>, what: string, code: string, by: string) => {
+      const k = what + ':' + code
+      if (!map.has(code)) { errors.push(`${by}: ${what} « ${code} » cité mais absent des données de référence`); return }
+      if (!cited.has(k)) cited.set(k, { map, what, by: new Set() }); cited.get(k)!.by.add(by)
+    }
+    const TBL = /^(USR\d+|UST\d+|USH\d+|USOB[TX](_C)?|AGR_[A-Z0-9_]+|TACTZ?|TSTCA?|TDDAT|PRGN_CUST)$/
+    for (const f of fiches) {
+      for (const c of f.tcodes ?? []) cite(tm, 't-code', c, f.file)
+      for (const c of f.objets ?? []) cite(om, 'objet', c, f.file)
+      for (const c of f.tables ?? []) cite(bm, 'table', c, f.file)
+      for (const m of f.body.matchAll(/`([^`\s]+)`/g)) {
+        const c = m[1]
+        if (/^(login|auth|rdisp|rsau|icm|ssl|rfc|gw|snc|sec|abap)\/[a-z0-9_\/.]+$/i.test(c)) cite(pm, 'paramètre', c, f.file)
+        else if (/^S_[A-Z0-9_]{2,}$/.test(c) && !/_$/.test(c)) cite(om, 'objet', c, f.file)
+        else if (TBL.test(c)) cite(bm, 'table', c, f.file)
+      }
+    }
+    for (const [k, { map, by }] of cited) { const e = map.get(k.split(':').slice(1).join(':')); if (!e.sources?.length && !e.verify) errors.push(`donnée ${k} (citée par ${[...by][0]}) : source ou verify: true requis`); for (const s of e.sources ?? []) if (!ALLOWED_HOSTS.test(s)) errors.push(`donnée ${k}: source non sap.com`) }
+  }
   // Arbres de décision et checklists
   const ficheIds = ids
   const refs = (what: string, id: string, fl: string[] = [], tl: string[] = []) => {

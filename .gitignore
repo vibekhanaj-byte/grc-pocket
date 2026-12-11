@@ -6,3 +6,5 @@ smoke-*.png
 .env
 design/checks/
 sources-cache/
+dist-pages
+public/bodies.json

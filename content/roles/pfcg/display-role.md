@@ -1,6 +1,6 @@
 ---
 id: display-role
-type: procedure
+type: methode
 lang: fr
 modes: [roles]
 domaine: pfcg
@@ -20,39 +20,36 @@ confiance: a-verifier
 last_reviewed: '2026-12-07'
 ---
 
-## Quand utiliser cette fiche
+## Objectif
 
-Quand vous devez livrer un rôle « consultation seule » à des auditeurs, des contrôleurs ou une équipe support, sans risque de modification.
+Livrer à des auditeurs, des contrôleurs ou une équipe support un rôle « consultation seule » qui ne permet réellement aucune modification.
 
-## Diagnostic rapide
+## Préparation
 
-- Un rôle de consultation ne doit contenir que l’activité 03 (afficher), et 08 (afficher les documents de modification) si nécessaire.
-- Certaines transactions de consultation permettent aussi de modifier selon l’autorisation d’objets complémentaires (par exemple `SE16N`, `SM30`).
-- Certains objets n’ont pas de champ `ACTVT` : `S_TCODE` seul autorise le démarrage, d’autres contrôles dépendent d’autres champs.
-- Un rôle étiqueté « display » mais contenant 01, 02 ou 06 est le défaut le plus fréquent.
+- La liste des transactions ou applications de consultation à ouvrir (par exemple FB03, ME23N, VA03).
+- Un utilisateur de test (par exemple TEST_USER01) qui ne porte que ce rôle.
+- L’accès à l’analyse de séparation des tâches et des accès critiques.
 
-## Procédure pas à pas
+## Déroulé minuté
 
-1. Ne mettez au menu que des transactions de consultation (par exemple FB03, ME23N, VA03).
-2. Dans l’arbre des autorisations, fixez `ACTVT` à 03 (et 08 si besoin) et retirez 01, 02 et 06 partout.
-3. Cherchez les transactions « consultation » qui permettent de modifier (`SE16N`, `SM30`, certains rapports) et vérifiez les objets associés comme `S_TABU_DIS`.
-4. Contrôlez les objets sans champ `ACTVT` et leurs champs propres.
-5. Testez avec un utilisateur de test (par exemple TEST_USER01) en tentant volontairement une modification, avec une trace `STAUTHTRACE`.
-6. Lancez l’analyse de séparation des tâches et des accès critiques : le résultat doit être propre.
+1. **10 min** : ne mettre au menu que des transactions de consultation.
+2. **15 min** : fixer `ACTVT` à 03 (et 08 si besoin) et retirer 01, 02 et 06 partout dans l’arbre des autorisations.
+3. **15 min** : chercher les transactions « consultation » qui permettent aussi de modifier (`SE16N`, `SM30`, certains rapports) et contrôler les objets associés comme `S_TABU_DIS`.
+4. **10 min** : contrôler les objets sans champ `ACTVT` (`S_TCODE` seul autorise le démarrage ; d’autres contrôles dépendent d’autres champs).
+5. **15 min** : tester avec l’utilisateur de test en tentant volontairement une modification, avec une trace `STAUTHTRACE`.
+6. **10 min** : lancer l’analyse de séparation des tâches : le résultat doit être propre.
 
-## Pièges fréquents
+## Livrables
+
+- Le rôle de consultation, avec un propriétaire nommé.
+- La preuve du test négatif (tentative de modification refusée).
+- Le résultat de l’analyse d’accès critiques.
+
+## Pièges
 
 - Laisser 02 ou 06 dans un objet « parce que ça n’a pas d’effet ».
 - Oublier l’accès table : un droit de modification via `S_TABU_DIS` contourne l’intention du rôle.
-- Se fier au nom du rôle sans relire les valeurs.
+- Se fier au nom du rôle sans relire les valeurs : un rôle étiqueté « display » qui contient 01, 02 ou 06 est le défaut le plus fréquent.
 - Ne pas tester la tentative de modification.
 
-## Vérification
-
-- Aucune activité autre que 03 et 08 dans le rôle.
-- La tentative de modification de l’utilisateur de test échoue.
-- L’analyse d’accès critiques ne remonte rien.
-
-## Fiches liées
-
-[[pfcg-single]] · [[role-design-principles]] · [[table-access]]
+Bonne pratique de conception : aucune page SAP publique ne la prescrit, elle est à valider avec votre gouvernance. Voir aussi [[pfcg-single]], [[role-design-principles]] et [[table-access]].
